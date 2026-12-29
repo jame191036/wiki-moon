@@ -1,0 +1,67 @@
+import { MapPin } from 'lucide-react';
+import { getGameOverview, getLocations } from '@/lib/api';
+import { GameSubNav } from '@/components/GameSubNav';
+import { LocationsExplorer } from '@/components/LocationsExplorer';
+import { CommentSection } from '@/components/CommentSection';
+import { ApiErrorState } from '@/components/ApiErrorState';
+
+export const dynamic = 'force-dynamic';
+
+export default async function GameLocationsPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  let locRes;
+  let overview;
+  try {
+    [locRes, overview] = await Promise.all([
+      getLocations(slug),
+      getGameOverview(slug),
+    ]);
+  } catch (err) {
+    return (
+      <ApiErrorState
+        message={err instanceof Error ? err.message : 'ไม่สามารถโหลดข้อมูลสถานที่ได้'}
+      />
+    );
+  }
+
+  return (
+    <div>
+      <GameSubNav
+        gameSlug={overview.slug}
+        gameTitle={overview.titleEn}
+        counts={overview.counts}
+      />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div className="mb-6 flex items-start gap-3.5">
+          <div className="w-12 h-12 rounded-2xl bg-[#e6f3d8] border-2 border-[#5c3d22] text-[#2f5414] flex items-center justify-center shrink-0">
+            <MapPin className="w-6 h-6" />
+          </div>
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#3b2614]">
+              แนะนำสถานที่ต่างๆ & เวลาเปิด-ปิดร้าน — {overview.titleEn}
+            </h1>
+            <p className="text-sm text-[#765638] mt-1">
+              เช็กเวลาเปิดทำการ วันปิดทำการ เจ้าของร้าน และบริการของทุกสถานที่ในหมู่บ้าน
+            </p>
+          </div>
+        </div>
+
+        <LocationsExplorer locations={locRes.data} />
+
+        <CommentSection
+          gameId={overview.id}
+          gameSlug={overview.slug}
+          targetType="LOCATION"
+          targetKey="locations-directory"
+          title="พูดคุยเรื่องสถานที่และร้านค้าในหมู่บ้าน"
+        />
+      </div>
+    </div>
+  );
+}

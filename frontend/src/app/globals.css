@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --bg-parchment: #f5ecdc;
+  --surface-cream: #fffaf0;
+  --surface-tan: #efe2ca;
+  --wood-dark: #4c2e16;
+  --wood-border: #5c3d22;
+  --wood-mid: #7b4f2b;
+  --wood-soft: #b89468;
+  --ink-dark: #3b2614;
+  --ink-muted: #765638;
+  --leaf-green: #4e8d32;
+  --leaf-dark: #2f5414;
+  --gold-accent: #f5c451;
+}
+
+body {
+  background-color: var(--bg-parchment);
+  background-image: radial-gradient(rgba(123, 79, 43, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink-dark);
+  font-family: var(--font-noto-thai), system-ui, -apple-system, sans-serif;
+}
+
+.almanac-card {
+  background-color: var(--surface-cream);
+  border: 2px solid var(--wood-border);
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0px var(--wood-soft);
+}
+
+.almanac-card-deep {
+  background-color: var(--surface-cream);
+  border: 2px solid var(--wood-dark);
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0px var(--wood-border);
+}
+
+.almanac-btn-primary {
+  background-color: var(--leaf-green);
+  color: #ffffff;
+  border: 2px solid var(--leaf-dark);
+  box-shadow: 3px 3px 0px var(--leaf-dark);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.almanac-btn-primary:hover {
+  background-color: #427a29;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--leaf-dark);
+}
+
+.almanac-btn-primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--leaf-dark);
+}
+
+.almanac-btn-gold {
+  background-color: var(--gold-accent);
+  color: var(--wood-dark);
+  border: 2px solid var(--wood-border);
+  box-shadow: 3px 3px 0px var(--wood-border);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.almanac-btn-gold:hover {
+  background-color: #f8cf6b;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--wood-border);
+}
+
+.almanac-btn-cream {
+  background-color: var(--surface-cream);
+  color: var(--ink-dark);
+  border: 2px solid var(--wood-border);
+  box-shadow: 2px 2px 0px var(--wood-soft);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.almanac-btn-cream:hover {
+  background-color: #fef3d8;
+}
+
+.wiki-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 2px solid #5c3d22;
+  background-color: #ffffff;
+}
+
+.wiki-prose thead {
+  background-color: #ead8b8;
+}
+
+.wiki-prose th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  color: #3b2614;
+  border-bottom: 2px solid #5c3d22;
+}
+
+.wiki-prose td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #e3d2b6;
+  color: #4a311b;
+}
+
+.wiki-prose tbody tr:nth-child(even) {
+  background-color: #faf3e4;
+}
+
+.wiki-prose blockquote {
+  border-left: 4px solid #4e8d32;
+  background-color: #ebf5df;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-style: normal;
+  color: #2c4c15;
+  border-top: 1px solid #c5dfa7;
+  border-right: 1px solid #c5dfa7;
+  border-bottom: 1px solid #c5dfa7;
+}

@@ -1,0 +1,81 @@
+export enum Season {
+  SPRING = 'SPRING',
+  SUMMER = 'SUMMER',
+  FALL = 'FALL',
+  WINTER = 'WINTER',
+  ALL = 'ALL',
+}
+
+export enum GuideCategory {
+  GETTING_STARTED = 'GETTING_STARTED',
+  FARMING = 'FARMING',
+  LIVESTOCK = 'LIVESTOCK',
+  RECIPES = 'RECIPES',
+  LOCATIONS = 'LOCATIONS',
+  VILLAGERS = 'VILLAGERS',
+  FARM_MANAGEMENT = 'FARM_MANAGEMENT',
+  ITEMS_AND_TOOLS = 'ITEMS_AND_TOOLS',
+  EVENTS = 'EVENTS',
+  FESTIVALS = 'FESTIVALS',
+  ROMANCE = 'ROMANCE',
+  CHEATS_AND_TIPS = 'CHEATS_AND_TIPS',
+}
+
+export enum ItemCategory {
+  CROP = 'CROP',
+  SEED = 'SEED',
+  ANIMAL_PRODUCT = 'ANIMAL_PRODUCT',
+  TOOL = 'TOOL',
+  UPGRADE = 'UPGRADE',
+  FORAGE = 'FORAGE',
+  FISH = 'FISH',
+  DISH = 'DISH',
+  GIFT = 'GIFT',
+  SPECIAL = 'SPECIAL',
+}
+
+export enum NpcRole {
+  BACHELORETTE = 'BACHELORETTE',
+  BACHELOR = 'BACHELOR',
+  VILLAGER = 'VILLAGER',
+  RIVAL = 'RIVAL',
+  MERCHANT = 'MERCHANT',
+  SPECIAL = 'SPECIAL',
+}
+
+export enum PreferenceLevel {
+  LOVE = 'LOVE',
+  LIKE = 'LIKE',
+  NEUTRAL = 'NEUTRAL',
+  DISLIKE = 'DISLIKE',
+  HATE = 'HATE',
+}
+
+export enum QuestType {
+  QUEST = 'QUEST',
+  FESTIVAL = 'FESTIVAL',
+  HEART_EVENT = 'HEART_EVENT',
+  PHOTO_EVENT = 'PHOTO_EVENT',
+  POWER_BERRY = 'POWER_BERRY',
+  RANDOM_EVENT = 'RANDOM_EVENT',
+  SECRET = 'SECRET',
+}
+
+export enum LocationCategory {
+  SHOP = 'SHOP',
+  FARM = 'FARM',
+  TOWN = 'TOWN',
+  NATURE = 'NATURE',
+  HOUSE = 'HOUSE',
+  SPECIAL = 'SPECIAL',
+}
+
+export enum CommentTargetType {
+  GAME = 'GAME',
+  GUIDE = 'GUIDE',
+  ITEM = 'ITEM',
+  NPC = 'NPC',
+  QUEST = 'QUEST',
+  LOCATION = 'LOCATION',
+  RECIPE = 'RECIPE',
+}

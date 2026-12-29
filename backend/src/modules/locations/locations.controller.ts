@@ -1,0 +1,54 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { LocationsService } from './locations.service';
+import {
+  CreateLocationDto,
+  QueryLocationDto,
+  UpdateLocationDto,
+} from './dto/location.dto';
+
+@ApiTags('Locations')
+@Controller()
+export class LocationsController {
+  constructor(private readonly locationsService: LocationsService) {}
+
+  @Get('games/:gameSlug/locations')
+  @ApiOperation({ summary: 'ดึงตารางสถานที่ เวลาเปิด-ปิด วันหยุด และบริการต่างๆ ในเกม' })
+  findByGame(
+    @Param('gameSlug') gameSlug: string,
+    @Query() query: QueryLocationDto,
+  ) {
+    return this.locationsService.findByGameSlug(gameSlug, query);
+  }
+
+  @Post('locations')
+  @ApiOperation({ summary: 'เพิ่มสถานที่ใหม่' })
+  create(@Body() dto: CreateLocationDto) {
+    return this.locationsService.create(dto);
+  }
+
+  @Patch('locations/:id')
+  @ApiOperation({ summary: 'แก้ไขข้อมูลสถานที่' })
+  update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateLocationDto,
+  ) {
+    return this.locationsService.update(id, dto);
+  }
+
+  @Delete('locations/:id')
+  @ApiOperation({ summary: 'ลบสถานที่' })
+  remove(@Param('id', ParseUUIDPipe) id: string) {
+    return this.locationsService.remove(id);
+  }
+}
