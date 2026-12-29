@@ -281,6 +281,7 @@ export interface CalendarEvent {
   day: number;
   dayLabel: string;
   scope: 'FIXED' | 'WINDOW';
+  isReminder: boolean;
   years: number[];
   yearBadge: string;
   slotNote: string | null;
@@ -290,6 +291,18 @@ export interface CalendarEvent {
   conditions: string;
   reward: string;
   missable: boolean;
+}
+
+export interface CalendarCropDeadline {
+  itemId: string;
+  slug: string;
+  nameTh: string;
+  nameEn: string;
+  season: CalendarSeason;
+  lastPlantDay: number;
+  growthDays: number;
+  regrowDays: number | null;
+  sellPrice: number | null;
 }
 
 export interface CalendarShopSchedule {
@@ -308,6 +321,7 @@ export interface GameCalendarResponse {
   daysPerSeason: number;
   birthdays: CalendarBirthday[];
   events: CalendarEvent[];
+  cropDeadlines: CalendarCropDeadline[];
   seasonalHighlights: Record<
     CalendarSeason,
     {

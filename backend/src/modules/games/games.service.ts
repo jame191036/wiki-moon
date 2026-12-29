@@ -14,7 +14,7 @@ import { Quest } from '../quests/entities/quest.entity';
 import { Location } from '../locations/entities/location.entity';
 import { Recipe } from '../recipes/entities/recipe.entity';
 import { Comment } from '../comments/entities/comment.entity';
-import { PreferenceLevel, Season } from '../../common/enums/wiki.enums';
+import { ItemCategory, PreferenceLevel, Season } from '../../common/enums/wiki.enums';
 
 type CalendarSeason = Exclude<Season, Season.ALL>;
 
@@ -40,6 +40,7 @@ export interface CalendarEvent {
   day: number;
   dayLabel: string;
   scope: 'FIXED' | 'WINDOW';
+  isReminder: boolean;
   years: number[];
   yearBadge: string;
   slotNote: string | null;
@@ -49,6 +50,18 @@ export interface CalendarEvent {
   conditions: string;
   reward: string;
   missable: boolean;
+}
+
+export interface CalendarCropDeadline {
+  itemId: string;
+  slug: string;
+  nameTh: string;
+  nameEn: string;
+  season: CalendarSeason;
+  lastPlantDay: number;
+  growthDays: number;
+  regrowDays: number | null;
+  sellPrice: number | null;
 }
 
 interface MetadataCalendarSlot {
@@ -164,7 +177,7 @@ export class GamesService {
 
   async getCalendarBySlug(slug: string) {
     const game = await this.findBySlug(slug);
-    const [npcs, quests, locations] = await Promise.all([
+    const [npcs, quests, locations, crops] = await Promise.all([
       this.npcRepo.find({
         where: { gameId: game.id },
         relations: ['preferences', 'preferences.item'],
@@ -178,6 +191,10 @@ export class GamesService {
       this.locationRepo.find({
         where: { gameId: game.id },
         order: { nameEn: 'ASC' },
+      }),
+      this.itemRepo.find({
+        where: { gameId: game.id, category: ItemCategory.CROP },
+        order: { growthDays: 'DESC', nameEn: 'ASC' },
       }),
     ]);
 
@@ -227,6 +244,7 @@ export class GamesService {
     for (const q of quests) {
       const questYears = this.extractYears(q.metadata);
       const questYearBadge = this.formatYearBadge(questYears);
+      const isReminder = Boolean(q.metadata && q.metadata.isReminder === true);
       const explicitSlots = this.extractMetadataCalendarSlots(q.metadata);
       if (explicitSlots.length > 0) {
         for (const slot of explicitSlots) {
@@ -247,6 +265,7 @@ export class GamesService {
               day: d,
               dayLabel: q.day ?? '',
               scope: slot.scope ?? 'FIXED',
+              isReminder,
               years: slotYears,
               yearBadge: slotYearBadge,
               slotNote: slot.note ?? null,
@@ -294,6 +313,7 @@ export class GamesService {
             day: slot.day,
             dayLabel: q.day ?? '',
             scope: 'FIXED',
+            isReminder,
             years: questYears,
             yearBadge: questYearBadge,
             slotNote: null,
@@ -321,6 +341,28 @@ export class GamesService {
       }
     }
 
+    const cropDeadlines: CalendarCropDeadline[] = crops
+      .filter(
+        (c) =>
+          c.season !== Season.ALL &&
+          c.season !== Season.WINTER &&
+          c.growthDays !== null &&
+          c.growthDays > 0 &&
+          c.growthDays < 30 &&
+          !c.obtainMethod.includes('เรือนกระจก'),
+      )
+      .map((c) => ({
+        itemId: c.id,
+        slug: c.slug,
+        nameTh: c.nameTh,
+        nameEn: c.nameEn,
+        season: c.season as CalendarSeason,
+        lastPlantDay: 30 - (c.growthDays as number),
+        growthDays: c.growthDays as number,
+        regrowDays: c.regrowDays,
+        sellPrice: c.sellPrice,
+      }));
+
     const shops: CalendarShopSchedule[] = locations.map((loc) => ({
       id: loc.id,
       slug: loc.slug,
@@ -337,6 +379,7 @@ export class GamesService {
       daysPerSeason: 30,
       birthdays,
       events,
+      cropDeadlines,
       seasonalHighlights,
       shops,
     };
