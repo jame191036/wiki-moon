@@ -109,6 +109,7 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
   const [expandedHighlightIds, setExpandedHighlightIds] = useState<
     Record<string, boolean>
   >({});
+  const [isHighlightsCollapsed, setIsHighlightsCollapsed] = useState(false);
 
   const checklistStorageKey = `wiki-moon-checklist-${gameSlug}`;
   const currentDateStorageKey = `wiki-moon-current-date-${gameSlug}`;
@@ -158,12 +159,16 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
     }
   }
 
-  function handleAdvanceOneDay() {
-    const next = advanceGameDate(currentDate, 1);
+  function handleSetCurrentDateAndSync(next: CurrentGameDate) {
     updateCurrentDate(next);
     setSelectedYear(next.year);
     setSeason(next.season);
     setSelectedDay(next.day);
+  }
+
+  function handleStepDay(delta: number) {
+    const next = advanceGameDate(currentDate, delta);
+    handleSetCurrentDateAndSync(next);
   }
 
   function handleJumpToDate(target: CurrentGameDate) {
@@ -480,11 +485,13 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
     <div className="space-y-6">
       {/* Companion Mode Bar: Current Game Day + Upcoming 5 Days + Player Birthday */}
       <CalendarCompanionBar
+        gameSlug={gameSlug}
         calendar={calendar}
         currentDate={currentDate}
         playerBirthdaySeason={playerBirthdaySeason}
         completedIds={completedIds}
-        onAdvanceOneDay={handleAdvanceOneDay}
+        onSetCurrentDate={handleSetCurrentDateAndSync}
+        onStepDay={handleStepDay}
         onJumpToDate={handleJumpToDate}
         onChangePlayerBirthday={handleChangePlayerBirthday}
       />
@@ -1210,15 +1217,35 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
                 รายละเอียดเงื่อนไข สถานที่ และขั้นตอนการทำแบบครบถ้วน พร้อมติ๊ก Checklist ได้ทันที
               </p>
             </div>
-            <Link
-              href={`/games/${gameSlug}/quests`}
-              className="text-xs font-bold text-[#4e8d32] hover:underline inline-flex items-center gap-1"
-            >
-              <span>ดูทั้งหมด (รวมเหตุการณ์สุ่ม) & ติ๊ก Checklist</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href={`/games/${gameSlug}/quests`}
+                className="text-xs font-bold text-[#4e8d32] hover:underline inline-flex items-center gap-1"
+              >
+                <span>ดูทั้งหมด & ติ๊ก Checklist</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setIsHighlightsCollapsed((v) => !v)}
+                className="almanac-btn-cream inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold cursor-pointer"
+              >
+                {isHighlightsCollapsed ? (
+                  <>
+                    <ChevronDown className="w-3.5 h-3.5" />
+                    <span>ขยาย</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronUp className="w-3.5 h-3.5" />
+                    <span>พับเก็บ</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
+          {!isHighlightsCollapsed && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {seasonHighlights.map((item) => {
               const typeInfo = QUEST_TYPE_LABELS[item.type];
@@ -1357,6 +1384,7 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
               );
             })}
           </div>
+          )}
         </section>
       )}
     </div>
