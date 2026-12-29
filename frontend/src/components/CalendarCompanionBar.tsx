@@ -102,16 +102,15 @@ export function CalendarCompanionBar({
 
   const upcomingAlerts = useMemo<UpcomingAlert[]>(() => {
     const alerts: UpcomingAlert[] = [];
+    let prevKey = `${currentDate.year}-${currentDate.season}-${currentDate.day}`;
 
     for (let offset = 1; offset <= 5; offset += 1) {
       const target = advanceGameDate(currentDate, offset);
-      if (
-        target.year === currentDate.year &&
-        target.season === currentDate.season &&
-        target.day === currentDate.day
-      ) {
+      const targetKey = `${target.year}-${target.season}-${target.day}`;
+      if (targetKey === prevKey) {
         break;
       }
+      prevKey = targetKey;
 
       if (
         playerBirthdaySeason &&

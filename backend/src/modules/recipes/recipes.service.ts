@@ -35,7 +35,7 @@ export class RecipesService {
       );
     }
 
-    qb.orderBy('recipe.name_en', 'ASC');
+    qb.orderBy('recipe.slug', 'ASC');
     const data = await qb.getMany();
     return { game, total: data.length, data };
   }

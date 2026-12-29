@@ -3,14 +3,18 @@ import {
   CakeSlice,
   Calendar,
   Clock,
+  Compass,
   Crown,
+  Fish,
   FlaskConical,
   Flower2,
   Gamepad2,
+  Hammer,
   Heart,
   HeartHandshake,
   Home,
   Leaf,
+  Mail,
   MapPin,
   MinusCircle,
   Package,
@@ -135,6 +139,8 @@ export function ItemCategoryIcon({
       return <Wrench className={className} />;
     case 'FORAGE':
       return <Trees className={className} />;
+    case 'FISH':
+      return <Fish className={className} />;
     case 'DISH':
       return <Utensils className={className} />;
     case 'SPECIAL':
@@ -157,25 +163,42 @@ export function NpcEmblemIcon({
     case 'maria':
       return <BookOpen className={className} />;
     case 'popuri':
+    case 'lillia':
       return <Flower2 className={className} />;
     case 'elli':
+    case 'jeff':
       return <CakeSlice className={className} />;
     case 'ann':
+    case 'gray':
       return <Wheat className={className} />;
     case 'karen':
+    case 'duke':
+    case 'kai':
       return <Wine className={className} />;
+    case 'harris':
+      return <Mail className={className} />;
+    case 'cliff':
+      return <Compass className={className} />;
     case 'rick':
       return <Wrench className={className} />;
+    case 'saibara':
+    case 'carpenters':
+      return <Hammer className={className} />;
     case 'doug':
       return <HeartHandshake className={className} />;
     case 'mayor-thomas':
       return <Crown className={className} />;
+    case 'greg-fisherman':
+      return <Fish className={className} />;
     case 'harvest-sprites':
+    case 'harvest-goddess':
+    case 'kappa':
       return <Sparkles className={className} />;
     case 'potion-shop-dealer':
       return <FlaskConical className={className} />;
     default:
       if (role === 'BACHELORETTE') return <Heart className={className} />;
+      if (role === 'RIVAL') return <Compass className={className} />;
       if (role === 'MERCHANT') return <Store className={className} />;
       if (role === 'SPECIAL') return <Sparkles className={className} />;
       return <Users className={className} />;

@@ -54,7 +54,11 @@ export default async function GameRecipesPage({
           </div>
         </div>
 
-        <RecipesExplorer recipes={recipesRes.data} initialQuery={q ?? ''} />
+        <RecipesExplorer
+          gameSlug={overview.slug}
+          recipes={recipesRes.data}
+          initialQuery={q ?? ''}
+        />
 
         <CommentSection
           gameId={overview.id}

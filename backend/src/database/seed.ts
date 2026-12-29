@@ -224,7 +224,13 @@ async function runSeed() {
   await locationRepo.save(locsToSave);
   console.log(`🗺️  Seeded Locations: ${locsToSave.length} สถานที่`);
 
-  // 7. Batch Upsert Recipes
+  // 7. Batch Upsert Recipes + Clean up old unnumbered slugs
+  const validRecipeSlugs = HM64_RECIPES.map((r) => r.slug);
+  await recipeRepo.delete({
+    gameId: game.id,
+    slug: Not(In(validRecipeSlugs)),
+  });
+
   const existingRecipes = await recipeRepo.find({ where: { gameId: game.id } });
   const recMap = new Map(existingRecipes.map((r) => [r.slug, r]));
   const recsToSave = HM64_RECIPES.map((recData) => {

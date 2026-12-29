@@ -16,7 +16,9 @@ export interface ItemSeed {
 }
 
 export const HM64_ITEMS: ItemSeed[] = [
-  // Crops
+  // =========================================================================
+  // 1. พืชผัก & ดอกไม้ (Crops & Flowers)
+  // =========================================================================
   {
     slug: 'turnip',
     nameTh: 'หัวไชเท้า',
@@ -28,7 +30,8 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: 4,
     regrowDays: null,
     obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ (Flower Shop) ในฤดูใบไม้ผลิ',
-    description: 'พืชเริ่มต้นที่โตเร็วที่สุด (4 วัน) เหมาะสำหรับปั่นเงินต้นฤดูใบไม้ผลิและใช้ปลดล็อกสูตรสตูว์',
+    description:
+      'พืชเริ่มต้นที่โตเร็วที่สุด (4 วัน) เหมาะสำหรับปั่นเงินต้นฤดูใบไม้ผลิ และใช้แลกสูตรอาหารจากแอนนาและคุณตาร้านอาหารบนภูเขา',
   },
   {
     slug: 'potato',
@@ -41,7 +44,8 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: 6,
     regrowDays: null,
     obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ (Flower Shop) ในฤดูใบไม้ผลิ',
-    description: 'ขายได้ราคาดีกว่าหัวไชเท้า และเป็นของโปรดของแอน (Ann) กับชาวเมืองหลายคน',
+    description:
+      'ขายได้ราคาดีกว่าหัวไชเท้า เป็นของโปรดมากของแอน (Ann) และใช้แลกสูตรอาหารถึง 4 สูตร (แอน, นายกเทศมนตรี, เมย์, แฮร์ริส)',
   },
   {
     slug: 'cabbage',
@@ -54,7 +58,8 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: 7,
     regrowDays: null,
     obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ (Flower Shop) ในฤดูใบไม้ผลิ',
-    description: 'พืชที่ราคาขายสูงที่สุดในฤดูใบไม้ผลิ และเป็นของโปรดอันดับต้นๆ ของมาเรีย (Maria)',
+    description:
+      'พืชราคาขายสูงที่สุดในฤดูใบไม้ผลิ เป็นของโปรดอันดับ 1 ของมาเรีย (Maria) และใช้ปลดล็อกสูตร Rolled Cabbage',
   },
   {
     slug: 'moondrop-flower',
@@ -66,8 +71,9 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: null,
     growthDays: 6,
     regrowDays: null,
-    obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ หรือเก็บได้ตามธรรมชาติบนภูเขา',
-    description: 'ดอกไม้สีเหลืองสดใส ขายไม่ได้แต่เป็นของขวัญชั้นดีสำหรับโปปุริ (Popuri) และสาวๆ หลายคน',
+    obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ หรือเก็บได้ฟรีตามธรรมชาติบนภูเขา',
+    description:
+      'ดอกไม้สีเหลืองสดใส ขายไม่ได้แต่เป็นของขวัญชั้นดีสำหรับโปปุริ และต้องปลูก 1 แปลงในฟาร์มเพื่อเริ่มเควสต์ลูกแก้วกับสตู',
   },
   {
     slug: 'tomato',
@@ -80,7 +86,8 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: 9,
     regrowDays: 3,
     obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ในฤดูร้อน',
-    description: 'พืชฤดูร้อนที่เก็บเกี่ยวซ้ำได้ทุก 3 วัน และใช้ทำศึกปามะเขือเทศในเทศกาลได้ด้วย',
+    description:
+      'พืชฤดูร้อนเก็บเกี่ยวซ้ำได้ทุก 3 วัน คาเรนชอบมาก และใช้แลกสูตรอาหารได้ถึง 4 สูตร (แซ็ค, ซาช่า, บาทหลวง, ลิลเลีย)',
   },
   {
     slug: 'corn',
@@ -93,7 +100,8 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: 13,
     regrowDays: 3,
     obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ในฤดูร้อน',
-    description: 'พืชทำเงินชั้นยอดของฤดูร้อน เก็บซ้ำได้ทุก 3 วัน และเป็นของโปรดมากของแอน (Ann)',
+    description:
+      'พืชทำเงินหลักของฤดูร้อน เก็บซ้ำได้ทุก 3 วัน ของโปรดมากของแอน และใช้ปลดล็อกสูตรจากดั๊กและบาซิล',
   },
   {
     slug: 'pink-cat-mint',
@@ -105,8 +113,9 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: null,
     growthDays: 8,
     regrowDays: null,
-    obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ในฤดูร้อน (หรือเก็บในภูเขา)',
-    description: 'ดอกไม้สีชมพูสำหรับมอบให้โปปุริและใช้ในอีเวนต์ผีเสื้อสีน้ำเงิน (Blue Mist / Butterfly)',
+    obtainMethod: 'ซื้อเมล็ดที่เทศกาลดอกไม้ (23 ฤดูใบไม้ผลิ) หรือเก็บตามภูเขาในฤดูร้อน',
+    description:
+      'ต้องปลูก 4 แปลงในฟาร์ม (หลังปลูก Moondrop) เพื่อให้สตูมามอบ "ลูกแก้ว (Marbles)" ไปแลก Power Berry #8 กับภูติเก็บเกี่ยว!',
   },
   {
     slug: 'eggplant',
@@ -115,11 +124,12 @@ export const HM64_ITEMS: ItemSeed[] = [
     category: ItemCategory.CROP,
     season: Season.FALL,
     buyPrice: 300,
-    sellPrice: 60,
+    sellPrice: 80,
     growthDays: 7,
     regrowDays: 3,
     obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ในฤดูใบไม้ร่วง',
-    description: 'พืชหลักของฤดูใบไม้ร่วง เก็บซ้ำได้เรื่อยๆ และมาเรีย (Maria) ชอบมาก',
+    description:
+      'พืชหลักของฤดูใบไม้ร่วง เก็บซ้ำได้ทุก 3 วัน มาเรียชอบ และใช้ปลดล็อกสูตร Eggplant with Miso Paste จากหมอตำแย',
   },
   {
     slug: 'strawberry',
@@ -131,11 +141,74 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: 500,
     growthDays: 6,
     regrowDays: 3,
-    obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ในฤดูหนาว (ต้องปลูกในเรือนกระจก Greenhouse)',
-    description: 'ราชาแห่งพืชทำเงินใน Harvest Moon 64! ขายได้ลูกละ 500G เก็บซ้ำได้ทุก 3 วัน โปปุริชอบที่สุด',
+    obtainMethod: 'ซื้อเมล็ดที่ร้านดอกไม้ในฤดูหนาว (ปลูกในเรือนกระจก Greenhouse)',
+    description:
+      'ราชาพืชทำเงินใน Harvest Moon 64! ขายได้ลูกละ 500G เก็บซ้ำทุก 3 วัน โปปุริและคาเรนชอบที่สุด ใช้ปลดล็อกสูตรได้ 3 เมนู (โปปุริ, คาเรน, สตู)',
   },
 
-  // Animal Products
+  // =========================================================================
+  // 2. เมล็ดพิเศษ & วัสดุเลี้ยงสัตว์ (Seeds & Farm Supplies)
+  // =========================================================================
+  {
+    slug: 'grass-seed',
+    nameTh: 'เมล็ดหญ้าเลี้ยงสัตว์',
+    nameEn: 'Grass Seeds',
+    category: ItemCategory.SEED,
+    season: Season.ALL,
+    buyPrice: 500,
+    sellPrice: null,
+    growthDays: 9,
+    regrowDays: 9,
+    obtainMethod: 'ซื้อที่ร้านดอกไม้ (Flower Shop) ได้ในฤดูใบไม้ผลิ–ใบไม้ร่วง',
+    description:
+      'หว่านได้ 3×3 ช่อง โตแล้วใช้เคียวเกี่ยวเป็นอาหารวัว/แกะ (Fodder) หรือปล่อยสัตว์ออกมากินฟรีกลางแจ้ง',
+  },
+  {
+    slug: 'blue-mist-seed',
+    nameTh: 'เมล็ดดอกบลูมิสต์',
+    nameEn: 'Blue Mist Flower Seed',
+    category: ItemCategory.SEED,
+    season: Season.SPRING,
+    buyPrice: 500,
+    sellPrice: null,
+    growthDays: 10,
+    regrowDays: null,
+    obtainMethod: 'ซื้อจากลิลเลียที่ร้านดอกไม้ตั้งแต่วันที่ 25 ฤดูใบไม้ผลิ (ปีที่ 2 เป็นต้นไป)',
+    description:
+      'เมล็ดพิเศษสำหรับปลดล็อกอัลบั้มรูป #15 ของโปปุริ ต้องปลูกข้างบ่อเทพธิดาบนภูเขาและรดน้ำทุกวันห้ามขาด!',
+  },
+  {
+    slug: 'animal-medicine',
+    nameTh: 'ยารักษาสัตว์',
+    nameEn: 'Animal Medicine',
+    category: ItemCategory.GIFT,
+    season: Season.ALL,
+    buyPrice: 1000,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ซื้อที่ร้านขายยา (Potion Shop) หรือ Green Ranch',
+    description:
+      'ใช้รักษาอาการป่วยของวัว แกะ หรือไก่ ควรซื้อติดตู้เก็บของไว้ 1–2 ขวดเสมอเผื่อสัตว์ป่วยวันร้านปิด',
+  },
+  {
+    slug: 'miracle-potion',
+    nameTh: 'ยาผสมพันธุ์สัตว์',
+    nameEn: 'Cow / Sheep Miracle Potion',
+    category: ItemCategory.GIFT,
+    season: Season.ALL,
+    buyPrice: 3000,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ซื้อที่ Green Ranch (วัว 3,000G / แกะ 2,000G)',
+    description:
+      'ใช้ทำให้วัวหรือแกะโตเต็มวัยตั้งท้องและคลอดลูกตัวใหม่ในคอก (ประหยัดกว่าซื้อตัวใหม่)',
+  },
+
+  // =========================================================================
+  // 3. ผลผลิตจากสัตว์ (Animal Products)
+  // =========================================================================
   {
     slug: 'egg',
     nameTh: 'ไข่ไก่',
@@ -147,7 +220,8 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: null,
     regrowDays: null,
     obtainMethod: 'เก็บจากแม่ไก่ในเล้าวันละ 1 ฟอง',
-    description: 'ผลผลิตพื้นฐานที่หาได้ทุกวัน เอลลี่ (Elli) และโปปุริชอบมาก ใช้ฟักลูกเจี๊ยบใหม่ได้ด้วย',
+    description:
+      'ผลผลิตหาง่ายทุกวัน เอลลี่ คลิฟฟ์ เกรย์ และเคนท์ชอบมาก ใช้ฟักลูกเจี๊ยบใหม่ในตู้ฟักไข่ได้ฟรี และปลดล็อกสูตรอาหารได้ถึง 4 สูตร',
   },
   {
     slug: 'milk-s',
@@ -159,8 +233,22 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: 100,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'รีดจากวัวโตเต็มวัย (0–3 หัวใจ) ด้วยเครื่องรีดนม (Milker)',
-    description: 'นมวัวระดับเริ่มต้น ใช้ขายหรือมอบให้เอลลี่และมาเรียเป็นของขวัญ',
+    obtainMethod: 'รีดจากวัวโตเต็มวัย (0–3 หัวใจ) ด้วยเครื่องรีดนม',
+    description:
+      'นมวัวระดับเริ่มต้น เอลลี่ เจฟฟ์ และริคชอบมาก ใช้ปลดล็อกสูตร Bread Pudding, Cinnamon Milk Tea และ Homemade Butter',
+  },
+  {
+    slug: 'milk-m',
+    nameTh: 'นมวัว (ขนาดกลาง)',
+    nameEn: 'Milk M',
+    category: ItemCategory.ANIMAL_PRODUCT,
+    season: Season.ALL,
+    buyPrice: null,
+    sellPrice: 150,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'รีดจากวัวโตเต็มวัยที่มี 4–6 หัวใจ',
+    description: 'นมวัวคุณภาพปานกลางจากวัวที่ดูแลสม่ำเสมอ',
   },
   {
     slug: 'milk-l',
@@ -186,7 +274,7 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: null,
     regrowDays: null,
     obtainMethod: 'รีดจากวัวที่ชนะรางวัลชนะเลิศเทศกาลประกวดวัว (Cow Festival)',
-    description: 'นมวัวระดับสูงสุดของเกม ขายได้ขวดละ 500G ทุกวัน!',
+    description: 'นมวัวระดับสูงสุดของเกม ขายได้ขวดละ 500G ทุกวัน และเจฟฟ์กับเอลลี่ชอบที่สุด!',
   },
   {
     slug: 'wool',
@@ -199,10 +287,53 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: null,
     regrowDays: 7,
     obtainMethod: 'ตัดจากแกะโตเต็มวัยทุกๆ 7 วันด้วยกรรไกรตัดขน (Clippers)',
-    description: 'ขายได้ราคาสูงมาก (900G–1,800G สำหรับขนสีทอง) และแอน (Ann) ชอบขนแกะมาก',
+    description: 'ขายได้ราคาสูงมากและเป็นของโปรดมากของแอน (Ann)',
+  },
+  {
+    slug: 'good-wool',
+    nameTh: 'ขนแกะคุณภาพสูง (ขนทอง)',
+    nameEn: 'Good Wool / Gold Wool',
+    category: ItemCategory.ANIMAL_PRODUCT,
+    season: Season.ALL,
+    buyPrice: null,
+    sellPrice: 1800,
+    growthDays: null,
+    regrowDays: 7,
+    obtainMethod: 'ตัดจากแกะที่มีระดับหัวใจสูงมาก (8–10 ดวง)',
+    description: 'ขนแกะระดับพรีเมียม ขายได้ถึง 1,800G ต่อครั้ง!',
   },
 
-  // Forage & Fish
+  // =========================================================================
+  // 4. ของป่า & แร่เหมืองฤดูหนาว (Forage & Winter Mine Minerals)
+  // =========================================================================
+  {
+    slug: 'edible-herb',
+    nameTh: 'สมุนไพรกินได้',
+    nameEn: 'Edible Herb',
+    category: ItemCategory.FORAGE,
+    season: Season.ALL,
+    buyPrice: null,
+    sellPrice: 30,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'เก็บได้ฟรีบนภูเขาตลอดฤดูใบไม้ผลิ–ใบไม้ร่วง',
+    description:
+      'กินฟื้นพลังกายเล็กน้อย และใช้ปลดล็อกสูตร Miso Soup with Sprouts (เจ้าของร้านยา) และ Herb Rice Cake (คุณยายร้านอาหารบนเขา เฉพาะฤดูใบไม้ผลิ)',
+  },
+  {
+    slug: 'medicinal-herb',
+    nameTh: 'สมุนไพรรักษาโรค',
+    nameEn: 'Medicinal Herb',
+    category: ItemCategory.FORAGE,
+    season: Season.ALL,
+    buyPrice: null,
+    sellPrice: 70,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'เก็บได้ฟรีบนภูเขาตลอดฤดูใบไม้ผลิ–ใบไม้ร่วง',
+    description:
+      'กินแก้เหนื่อยล้า (Fatigue) ราคาขายดี และใช้ปลดล็อกสูตร Sesame Dandelion Greens จากไซบาระ (Saibara)',
+  },
   {
     slug: 'veryberry',
     nameTh: 'เวรีเบอร์รี',
@@ -213,47 +344,22 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: 40,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'เก็บได้ฟรีตามพื้นดินบนภูเขา (Mountain) ในฤดูใบไม้ผลิ',
-    description: 'ผลไม้ป่าสีแดง กินฟื้นพลังได้เล็กน้อย และเป็นของโปรดหาง่ายของคาเรน (Karen)',
+    obtainMethod: 'เก็บได้ฟรีตามพื้นดินบนภูเขาในฤดูใบไม้ผลิ',
+    description:
+      'ผลไม้ป่าสีแดง ของโปรดหาง่ายของคาเรน ไค และดยุค ใช้ปลดล็อกสูตร Veryberry Wine และ Hot Spicy Wine',
   },
   {
-    slug: 'wild-grapes',
-    nameTh: 'องุ่นป่า',
-    nameEn: 'Wild Grapes',
+    slug: 'tropical-fruit',
+    nameTh: 'ผลไม้เมืองร้อน',
+    nameEn: 'Tropical Fruit',
     category: ItemCategory.FORAGE,
-    season: Season.FALL,
+    season: Season.SUMMER,
     buyPrice: null,
-    sellPrice: 50,
+    sellPrice: 40,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'เก็บได้ฟรีบนภูเขาในฤดูใบไม้ร่วง',
-    description: 'องุ่นป่าสีม่วง ของโปรดของคาเรนและใช้ปลดล็อกสูตรเครื่องดื่ม',
-  },
-  {
-    slug: 'mushroom',
-    nameTh: 'เห็ดป่า',
-    nameEn: 'Mushroom',
-    category: ItemCategory.FORAGE,
-    season: Season.FALL,
-    buyPrice: null,
-    sellPrice: 60,
-    growthDays: null,
-    regrowDays: null,
-    obtainMethod: 'เก็บได้บนภูเขาในฤดูใบไม้ร่วง',
-    description: 'เห็ดกินได้ ราคาดี แอน (Ann) และภูติเก็บเกี่ยว (Harvest Sprites) ชอบมาก',
-  },
-  {
-    slug: 'poisonous-mushroom',
-    nameTh: 'เห็ดพิษ',
-    nameEn: 'Poisonous Mushroom',
-    category: ItemCategory.FORAGE,
-    season: Season.FALL,
-    buyPrice: null,
-    sellPrice: 100,
-    growthDays: null,
-    regrowDays: null,
-    obtainMethod: 'เก็บได้บนภูเขาในฤดูใบไม้ร่วง (สีแดงจุดขาว)',
-    description: 'ห้ามกินเด็ดขาด! แต่ขายได้ 100G และเจ้าของร้านยา (Potion Shop Dealer) ชอบมาก',
+    obtainMethod: 'เก็บได้ฟรีบนภูเขาในฤดูร้อน',
+    description: 'ผลไม้ป่าฤดูร้อนกินเติมพลังได้ดี ใช้ให้เป็นของขวัญชาวเมืองและดยุคได้',
   },
   {
     slug: 'walnut',
@@ -262,11 +368,153 @@ export const HM64_ITEMS: ItemSeed[] = [
     category: ItemCategory.FORAGE,
     season: Season.SUMMER,
     buyPrice: null,
+    sellPrice: 70,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'เก็บได้ฟรีบนภูเขาในฤดูร้อน',
+    description:
+      'ถั่วป่าราคาดี ต้องรีบนำไปให้คุณยายเอลเลน (Ellen) ในปีที่ 1 เพื่อเก็บสูตร Walnut Cake ก่อนปีที่ 2!',
+  },
+  {
+    slug: 'wild-grapes',
+    nameTh: 'องุ่นป่า',
+    nameEn: 'Wild Grapes',
+    category: ItemCategory.FORAGE,
+    season: Season.FALL,
+    buyPrice: null,
     sellPrice: 40,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'เก็บได้บนภูเขาในฤดูร้อน',
-    description: 'ถั่วป่าใช้ทำเค้กวอลนัตและเป็นของขวัญให้ชาวเมืองหลายคน',
+    obtainMethod: 'เก็บได้ฟรีบนภูเขาในฤดูใบไม้ร่วง',
+    description:
+      'ของโปรดคาเรนและไค และใช้มอบให้กอตซ์ (Gotz) เมื่อสนิทแล้วเพื่อปลดล็อกสูตร Steamed Clam with Wine',
+  },
+  {
+    slug: 'mushroom',
+    nameTh: 'เห็ดป่า',
+    nameEn: 'Mushroom',
+    category: ItemCategory.FORAGE,
+    season: Season.FALL,
+    buyPrice: null,
+    sellPrice: 70,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'เก็บได้บนภูเขาในฤดูใบไม้ร่วง',
+    description:
+      'เห็ดกินได้ราคาดี ภูติเก็บเกี่ยวและช่างไม้ชอบมาก ใช้ปลดล็อกสูตรได้ถึง 3 เมนู (หัวหน้าช่างไม้, ลูกมือช่างไม้, ภูติเก็บเกี่ยว)',
+  },
+  {
+    slug: 'poisonous-mushroom',
+    nameTh: 'เห็ดพิษ',
+    nameEn: 'Poisonous Mushroom',
+    category: ItemCategory.FORAGE,
+    season: Season.FALL,
+    buyPrice: null,
+    sellPrice: 30,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'เก็บได้บนภูเขาในฤดูใบไม้ร่วง (สีแดงจุดขาว)',
+    description:
+      'ห้ามกินเด็ดขาด! แต่เจ้าของร้านยา (Potion Shop Dealer) ชอบมากสำหรับเอาไปปรุงยา',
+  },
+  {
+    slug: 'fullmoon-berry',
+    nameTh: 'ฟูลมูนเบอร์รี',
+    nameEn: 'Fullmoon Berry',
+    category: ItemCategory.FORAGE,
+    season: Season.FALL,
+    buyPrice: null,
+    sellPrice: 300,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'เก็บได้บนยอดเขาช่วงวันที่ 10–12 ฤดูใบไม้ร่วงเท่านั้น!',
+    description:
+      'ผลไม้หายากที่โผล่เฉพาะช่วงก่อนและวันเทศกาลเก็บเกี่ยว ขายได้ถึงลูกละ 300G!',
+  },
+  {
+    slug: 'iron-ore',
+    nameTh: 'แร่เหล็ก',
+    nameEn: 'Iron Ore',
+    category: ItemCategory.FORAGE,
+    season: Season.WINTER,
+    buyPrice: null,
+    sellPrice: 100,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ขุดดินในเหมืองฤดูหนาวบนภูเขา',
+    description: 'แร่พื้นฐานจากเหมืองฤดูหนาว ขายทำเงินหรือมอบให้เกรย์/ไซบาระได้',
+  },
+  {
+    slug: 'moonlight-stone',
+    nameTh: 'หินแสงจันทร์',
+    nameEn: 'Moonlight Stone',
+    category: ItemCategory.FORAGE,
+    season: Season.WINTER,
+    buyPrice: null,
+    sellPrice: 500,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ขุดดินชั้นกลางในเหมืองฤดูหนาว',
+    description: 'อัญมณีหายากจากเหมืองฤดูหนาว ขายได้สูงถึง 500G!',
+  },
+  {
+    slug: 'blue-stone',
+    nameTh: 'หินสีน้ำเงิน',
+    nameEn: 'Blue Stone',
+    category: ItemCategory.FORAGE,
+    season: Season.WINTER,
+    buyPrice: null,
+    sellPrice: 700,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ขุดดินชั้นลึกในเหมืองฤดูหนาว',
+    description: 'อัญมณีสีน้ำเงินล้ำค่า ขายได้ 700G ต่อชิ้น',
+  },
+  {
+    slug: 'rare-metal',
+    nameTh: 'โลหะหายาก',
+    nameEn: 'Rare Metal',
+    category: ItemCategory.FORAGE,
+    season: Season.WINTER,
+    buyPrice: null,
+    sellPrice: 1000,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ขุดดินชั้นลึกสุดในเหมืองฤดูหนาว',
+    description:
+      'ขุมทรัพย์อันดับ 1 ของเหมืองฤดูหนาว! ขายได้ชิ้นละ 1,000G และเกรย์ชอบมาก',
+  },
+
+  // =========================================================================
+  // 5. ปลา (Fish)
+  // =========================================================================
+  {
+    slug: 'small-fish',
+    nameTh: 'ปลาตัวเล็ก',
+    nameEn: 'Small Fish',
+    category: ItemCategory.FISH,
+    season: Season.ALL,
+    buyPrice: null,
+    sellPrice: 30,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขาหรือชายหาด',
+    description:
+      'ใช้โยนลงบึงบนภูเขาให้กัปปะ (Kappa) เพื่อรับ Blue Power Berry!',
+  },
+  {
+    slug: 'medium-fish',
+    nameTh: 'ปลาขนาดกลาง',
+    nameEn: 'Medium Fish',
+    category: ItemCategory.FISH,
+    season: Season.ALL,
+    buyPrice: null,
+    sellPrice: 100,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขาหรือชายหาด',
+    description:
+      'เอลลี่ชอบมาก ใช้โยนให้กัปปะรับ Blue Power Berry และมอบให้ลูกมือช่างไม้เพื่อปลดล็อกสูตร Grilled Trout with Cheese',
   },
   {
     slug: 'large-fish',
@@ -275,14 +523,17 @@ export const HM64_ITEMS: ItemSeed[] = [
     category: ItemCategory.FISH,
     season: Season.ALL,
     buyPrice: null,
-    sellPrice: 150,
+    sellPrice: 180,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'ตกปลาด้วยเบ็ด (Fishing Rod) ที่บึงบนภูเขาหรือชายหาด',
-    description: 'ปลาขนาดใหญ่ ราคาขายดี เอลลี่ชอบมาก และใช้โยนให้กัปปะ (Kappa) ในฤดูหนาวเพื่อรับ Blue Power Berry!',
+    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขาหรือชายหาด',
+    description:
+      'ปลาขนาดใหญ่ราคาดี (180G) เอลลี่ชอบมาก ใช้โยนให้กัปปะรับ Power Berry #10 และให้ชาวประมงรับสูตร Fried Char!',
   },
 
-  // Dishes & Drinks
+  // =========================================================================
+  // 6. อาหาร & เครื่องดื่ม (Dishes & Drinks)
+  // =========================================================================
   {
     slug: 'cake',
     nameTh: 'เค้ก',
@@ -294,7 +545,21 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: null,
     regrowDays: null,
     obtainMethod: 'ซื้อที่ร้านเบเกอรี่ (Bakery) ในหมู่บ้าน',
-    description: 'ขนมหวานสุดฮิตที่สาวๆ แทบทุกคน (โดยเฉพาะโปปุริ เอลลี่ แอน) ชอบมาก!',
+    description:
+      'ขนมหวานสุดฮิตที่โปปุริ เอลลี่ แอน และเด็กๆ ชอบมาก (ยกเว้นคาเรนที่ไม่ค่อยชอบของหวาน)',
+  },
+  {
+    slug: 'bread',
+    nameTh: 'ขนมปัง',
+    nameEn: 'Bread',
+    category: ItemCategory.DISH,
+    season: Season.ALL,
+    buyPrice: 150,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ซื้อที่ร้านเบเกอรี่ (Bakery)',
+    description: 'อาหารราคาย่อมเยา เติมพลังกายได้ดีและมอบให้คลิฟฟ์ตอนหิวได้',
   },
   {
     slug: 'wine',
@@ -306,11 +571,42 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: null,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'ซื้อที่บาร์ (Bar) ช่วงเย็น หรือได้จากไร่องุ่น',
-    description: 'เครื่องดื่มโปรดอันดับ 1 ของคาเรน (Karen) และช่างไม้บนภูเขา',
+    obtainMethod: 'ซื้อที่บาร์ (Bar) ช่วงเย็น 18:00–24:00 น.',
+    description:
+      'เครื่องดื่มโปรดอันดับ 1 ของคาเรน ดั๊ก กอตซ์ และหัวหน้าช่างไม้',
+  },
+  {
+    slug: 'vitamin-potion',
+    nameTh: 'ยาชูกำลัง (Vitamin / Cure)',
+    nameEn: 'Vitamin / Herbal Medicine',
+    category: ItemCategory.DISH,
+    season: Season.ALL,
+    buyPrice: 500,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ซื้อที่ร้านขายยาสมุนไพร (Potion Shop)',
+    description:
+      'ช่วยฟื้นพลังกายและลดความเหนื่อยล้า เหมาะพกติดตัวเวลาลุยขุดเหมืองฤดูหนาวหรือเก็บเกี่ยวหนักๆ',
   },
 
-  // Tools & Upgrades
+  // =========================================================================
+  // 7. อุปกรณ์ทำฟาร์ม & การอัปเกรด (Tools & Upgrades)
+  // =========================================================================
+  {
+    slug: 'hoe',
+    nameTh: 'จอบ',
+    nameEn: 'Hoe',
+    category: ItemCategory.TOOL,
+    season: Season.ALL,
+    buyPrice: 0,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ได้รับตั้งแต่เริ่มเกม (อัปเกรดเป็นเงิน/ทองอัตโนมัติเมื่อใช้งาน)',
+    description:
+      'ใช้ขุดดินปลูกผัก ขุดกล่องดนตรี และขุดเหมืองฤดูหนาว ระดับทองชาร์จขุดได้ทีเดียว 6 ช่อง',
+  },
   {
     slug: 'watering-can',
     nameTh: 'บัวรดน้ำ',
@@ -322,7 +618,50 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: null,
     regrowDays: null,
     obtainMethod: 'ได้รับตั้งแต่เริ่มเกม (อัปเกรดเป็นเงิน/ทองอัตโนมัติตามการใช้งาน)',
-    description: 'ใช้รดน้ำผัก ระดับทองสามารถชาร์จรดน้ำได้ทีเดียว 3×3 ช่อง (9 ต้น)',
+    description:
+      'ใช้รดน้ำผัก ระดับทองสามารถชาร์จรดน้ำได้ทีเดียว 3×3 ช่อง (9 ต้นพร้อมกัน)',
+  },
+  {
+    slug: 'sickle',
+    nameTh: 'เคียว',
+    nameEn: 'Sickle',
+    category: ItemCategory.TOOL,
+    season: Season.ALL,
+    buyPrice: 0,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ได้รับตั้งแต่เริ่มเกม (อัปเกรดเป็นเงิน/ทองอัตโนมัติ)',
+    description:
+      'ใช้ตัดวัชพืชและเกี่ยวหญ้าเลี้ยงสัตว์ (Fodder) ระดับทองชาร์จเกี่ยวได้ 3×3 ช่อง',
+  },
+  {
+    slug: 'axe',
+    nameTh: 'ขวาน',
+    nameEn: 'Axe',
+    category: ItemCategory.TOOL,
+    season: Season.ALL,
+    buyPrice: 0,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ได้รับตั้งแต่เริ่มเกม (อัปเกรดเป็นเงิน/ทองอัตโนมัติ)',
+    description:
+      'ใช้สับกิ่งไม้และตอไม้เป็นท่อนไม้ (Lumber) สำหรับต่อเติมบ้าน ระดับทองสับตอไม้แตกในครั้งเดียว!',
+  },
+  {
+    slug: 'hammer',
+    nameTh: 'ค้อน',
+    nameEn: 'Hammer',
+    category: ItemCategory.TOOL,
+    season: Season.ALL,
+    buyPrice: 0,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ได้รับตั้งแต่เริ่มเกม (อัปเกรดเป็นเงิน/ทองอัตโนมัติ)',
+    description:
+      'ใช้ทุบก้อนหินในฟาร์ม และจำเป็นต้องอัปเกรดเป็นระดับทอง (Gold Hammer) เพื่อทุบหินยักษ์หลังบึงน้ำแข็งฤดูหนาวเก็บ Power Berry #7!',
   },
   {
     slug: 'fishing-rod',
@@ -334,8 +673,23 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: null,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'คุยกับชาวประมงที่เต็นท์ริมบึงบนภูเขา (Fisherman Tent)',
-    description: 'ใช้ตกปลาที่บึงบนภูเขาหรือทะเล เพื่อนำมาขาย แจกเอลลี่ หรือแลก Blue Power Berry',
+    obtainMethod: 'คุยกับชาวประมง (Greg) ที่เต็นท์ริมบึงบนภูเขาเพื่อรับฟรี',
+    description:
+      'ใช้ตกปลาที่บึงบนภูเขาหรือท่าเรือชายหาด สำหรับหาเงิน เก็บ Power Berry #3, #10 และ Blue Power Berry',
+  },
+  {
+    slug: 'brush',
+    nameTh: 'แปรงขัดขน',
+    nameEn: 'Brush',
+    category: ItemCategory.TOOL,
+    season: Season.ALL,
+    buyPrice: 600,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ซื้อที่ร้านอุปกรณ์ของริค (Rick\'s Tool Shop)',
+    description:
+      'อุปกรณ์สำคัญสำหรับแปรงขนม้า วัว และแกะทุกวันเพื่อเพิ่มระดับหัวใจให้เต็ม 10 ดวงอย่างรวดเร็ว',
   },
   {
     slug: 'milker',
@@ -347,9 +701,67 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: null,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'ซื้อที่ร้านของริค (Rick\'s Tool Shop)',
-    description: 'อุปกรณ์สำคัญสำหรับรีดนมจากวัวโตเต็มวัยทุกวัน',
+    obtainMethod: 'ซื้อที่ร้านอุปกรณ์ของริค (Rick\'s Tool Shop)',
+    description: 'ใช้รีดนมจากวัวโตเต็มวัยทุกวัน',
   },
+  {
+    slug: 'clippers',
+    nameTh: 'กรรไกรตัดขนแกะ',
+    nameEn: 'Clippers',
+    category: ItemCategory.TOOL,
+    season: Season.ALL,
+    buyPrice: 1000,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ซื้อที่ร้านอุปกรณ์ของริค (Rick\'s Tool Shop)',
+    description: 'ใช้ตัดขนแกะโตเต็มวัยทุกๆ 7 วันเพื่อนำไปขาย (900G–1,800G)',
+  },
+  {
+    slug: 'cow-bell',
+    nameTh: 'กระดิ่งเรียกสัตว์',
+    nameEn: 'Bell',
+    category: ItemCategory.TOOL,
+    season: Season.ALL,
+    buyPrice: 0,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ได้รับฟรีอัตโนมัติเมื่อซื้อวัวหรือแกะตัวแรกที่ Green Ranch',
+    description: 'ใช้สั่นเรียกวัวและแกะให้เดินตามเข้า-ออกคอกสัตว์ได้ง่ายขึ้น',
+  },
+  {
+    slug: 'empty-bottle',
+    nameTh: 'ขวดเปล่า',
+    nameEn: 'Empty Bottle',
+    category: ItemCategory.SPECIAL,
+    season: Season.SPRING,
+    buyPrice: 1000,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ซื้อจากริคในงานเทศกาลดอกไม้ (23 ฤดูใบไม้ผลิ) ราคา 1,000G',
+    description:
+      'ไอเทมสำคัญมาก! ใช้ตักไวน์ Door to Heaven กอบกู้ไร่องุ่นคาเรน หรือใส่ยาฟื้นพลังพกพา',
+  },
+  {
+    slug: 'ocarina',
+    nameTh: 'ขลุ่ยโอคารินา',
+    nameEn: 'Ocarina',
+    category: ItemCategory.SPECIAL,
+    season: Season.ALL,
+    buyPrice: 1200,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ซื้อที่ร้านงานฝีมือของไซบาระ (Saibara\'s Craft Shop)',
+    description:
+      'เครื่องดนตรีสำหรับเป่ากล่อมสัตว์เลี้ยงและใช้ในเทศกาลวิญญาณ (Spirit Festival)',
+  },
+
+  // =========================================================================
+  // 8. ไอเทมพิเศษ & ของแต่งบ้าน (Special Items)
+  // =========================================================================
   {
     slug: 'blue-feather',
     nameTh: 'ขนนกสีฟ้า',
@@ -360,8 +772,9 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: null,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'ซื้อที่ร้านริค (980G) เมื่อสาวมีหัวใจสีเหลืองขึ้นไป หรือเก็บบนภูเขาในฤดูหนาว',
-    description: 'ไอเทมสำหรับขอแต่งงานสาวที่มีหัวใจสีชมพู (ต้องต่อเติมห้องครัวก่อน)',
+    obtainMethod: 'ซื้อที่ร้านริค (980G) เมื่อสาวมีหัวใจสูง หรือเก็บบนยอดเขาในฤดูหนาว',
+    description:
+      'ไอเทมสำหรับขอแต่งงานสาวที่มีหัวใจสีชมพู (ต้องต่อเติมห้องครัวก่อน และควรเก็บรูปสาวครบทั้ง 5 คนก่อนขอแต่ง!)',
   },
   {
     slug: 'power-berry',
@@ -373,7 +786,7 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: null,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'เก็บได้ทั้งหมด 10 ลูกจากเหมือง ฟาร์ม เทศกาล เทพธิดา และชาวเมือง',
+    obtainMethod: 'เก็บได้ทั้งหมด 10 ลูกจากฟาร์ม เทพธิดา ทะเล งานดอกไม้ งานไข่ เหมือง หินน้ำแข็ง ภูติ บาซิล และกัปปะ',
     description: 'ผลไม้ลึกลับที่เพิ่มขีดพลังกายสูงสุด (Max Stamina) อย่างถาวร',
   },
   {
@@ -387,7 +800,8 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: null,
     regrowDays: null,
     obtainMethod: 'โยนปลาขนาดเล็กหรือกลางลงบึงบนภูเขาเพื่อให้กัปปะ (Kappa) โผล่ขึ้นมามอบให้',
-    description: 'ไอเทมลับระดับตำนาน ช่วยลดอาการเหนื่อยล้า (Fatigue) และป้องกันป่วยเวลาทำงานกลางสายฝน!',
+    description:
+      'ไอเทมลับระดับตำนาน ช่วยลดอาการเหนื่อยล้า (Fatigue) และป้องกันป่วยเวลาทำงานกลางสายฝน!',
   },
   {
     slug: 'music-box',
@@ -400,6 +814,21 @@ export const HM64_ITEMS: ItemSeed[] = [
     growthDays: null,
     regrowDays: null,
     obtainMethod: 'ขุดกล่องดนตรีพังใต้ต้นไม้ใหญ่ในฟาร์ม แล้วนำไปให้ริค (Rick) ซ่อมฟรี',
-    description: 'ของขวัญสุดพิเศษที่มอบให้สาวๆ คนไหนก็ได้เพื่อเพิ่มค่าความรักอย่างมหาศาล (และขุดซ้ำได้!)',
+    description:
+      'ของขวัญสุดพิเศษที่มอบให้สาวๆ คนไหนก็ได้เพื่อเพิ่มค่าความรักอย่างมหาศาล (และขุดซ้ำวันถัดไปได้เรื่อยๆ!)',
+  },
+  {
+    slug: 'marbles',
+    nameTh: 'ลูกแก้วของสตู',
+    nameEn: 'Marbles',
+    category: ItemCategory.SPECIAL,
+    season: Season.SUMMER,
+    buyPrice: null,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ปลูกดอก Moondrop 1 แปลง + ดอก Pink Cat Mint 4 แปลง สตู (Stu) จะมามอบให้',
+    description:
+      'นำไปแลกกับภูติเก็บเกี่ยว (Harvest Sprite ตัวขวาสุดในถ้ำ) เพื่อรับ Power Berry #8!',
   },
 ];
