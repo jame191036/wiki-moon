@@ -9,7 +9,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#7b4f2b] border-b-[3px] border-[#4c2e16] text-[#fff8eb] shadow-md">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div className="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-3 group shrink-0">
           <div
             className="w-10 h-10 rounded-xl bg-[#f5c451] border-2 border-[#4c2e16] text-[#4c2e16] flex items-center justify-center group-hover:-translate-y-0.5 transition-transform"

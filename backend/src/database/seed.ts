@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { DataSource } from 'typeorm';
+import { DataSource, In, Not } from 'typeorm';
 import { ALL_ENTITIES } from '../config/database.config';
 import { Game } from '../modules/games/entities/game.entity';
 import { Guide } from '../modules/guides/entities/guide.entity';
@@ -63,14 +63,15 @@ async function runSeed() {
     releaseYear: 1999,
     genre: 'Farming Simulation / RPG',
     description:
-      'คู่มือและบทสรุปเกม Harvest Moon 64 ภาษาไทยครบทุกหมวดหมู่ — ตั้งแต่เริ่มเกม การปลูกผัก การเลี้ยงสัตว์ ตำราอาหาร สถานที่เปิด-ปิด ตารางไอเทม NPC ของที่ชอบ เควสต์ อีเวนต์ เทศกาล วิธีจีบสาว และเทคนิคลับ',
-    accentColor: '#2f855a',
+      'คู่มือและบทสรุปเกม Harvest Moon 64 ภาษาไทยครบทุกหมวดหมู่ — ตั้งแต่เริ่มเกม การปลูกผัก การเลี้ยงสัตว์ ตำราอาหาร สถานที่เปิด-ปิด ตารางไอเทม NPC ของที่ชอบ ปฏิทิน 18 เทศกาล อัลบั้มรูปครบ 16 ใบ Power Berry ครบ 10+1 ลูก วิธีจีบสาว และเทคนิคลับ',
+    accentColor: '#4e8d32',
     isPublished: true,
     metadata: {
       village: 'Flower Bud Village (หมู่บ้านฟลาวเวอร์บัด)',
       evaluationDate: 'วันที่ 1 ฤดูร้อน ปีที่ 3',
       totalPhotos: 16,
       totalPowerBerries: 11,
+      totalFestivals: 18,
       totalRecipes: 35,
     },
   };
@@ -83,84 +84,77 @@ async function runSeed() {
   }
   console.log(`🌾 Seeded Game: ${game.titleEn}`);
 
-  // 2. Upsert Guides (12 sections)
-  for (const guideData of HM64_GUIDES) {
-    let existing = await guideRepo.findOne({
-      where: { gameId: game.id, slug: guideData.slug },
-    });
+  // 2. Batch Upsert Guides (12 sections)
+  const existingGuides = await guideRepo.find({ where: { gameId: game.id } });
+  const guideMap = new Map(existingGuides.map((g) => [g.slug, g]));
+  const guidesToSave = HM64_GUIDES.map((guideData) => {
+    const existing = guideMap.get(guideData.slug);
     if (existing) {
-      Object.assign(existing, {
+      return Object.assign(existing, {
         ...guideData,
         linkedRoute: guideData.linkedRoute ?? null,
       });
-      await guideRepo.save(existing);
-    } else {
-      await guideRepo.save(
-        guideRepo.create({
-          ...guideData,
-          linkedRoute: guideData.linkedRoute ?? null,
-          gameId: game.id,
-        }),
-      );
     }
-  }
-  console.log(`📘 Seeded Guides: ${HM64_GUIDES.length} หัวข้อ`);
-
-  // 3. Upsert Items
-  const itemBySlug = new Map<string, Item>();
-  for (const itemData of HM64_ITEMS) {
-    let item = await itemRepo.findOne({
-      where: { gameId: game.id, slug: itemData.slug },
+    return guideRepo.create({
+      ...guideData,
+      linkedRoute: guideData.linkedRoute ?? null,
+      gameId: game.id,
     });
-    if (item) {
-      Object.assign(item, itemData);
-      item = await itemRepo.save(item);
-    } else {
-      item = await itemRepo.save(
-        itemRepo.create({
-          ...itemData,
-          gameId: game.id,
-        }),
-      );
-    }
-    itemBySlug.set(item.slug, item);
-  }
-  console.log(`🎒 Seeded Items: ${HM64_ITEMS.length} รายการ`);
+  });
+  await guideRepo.save(guidesToSave);
+  console.log(`📘 Seeded Guides: ${guidesToSave.length} หัวข้อ`);
 
-  // 4. Upsert NPCs & Gift Preferences
-  const npcBySlug = new Map<string, Npc>();
-  let prefCount = 0;
+  // 3. Batch Upsert Items
+  const existingItems = await itemRepo.find({ where: { gameId: game.id } });
+  const itemMap = new Map(existingItems.map((i) => [i.slug, i]));
+  const itemsToSave = HM64_ITEMS.map((itemData) => {
+    const existing = itemMap.get(itemData.slug);
+    if (existing) {
+      return Object.assign(existing, itemData);
+    }
+    return itemRepo.create({ ...itemData, gameId: game.id });
+  });
+  const savedItems = await itemRepo.save(itemsToSave);
+  const itemBySlug = new Map(savedItems.map((i) => [i.slug, i]));
+  console.log(`🎒 Seeded Items: ${savedItems.length} รายการ`);
+
+  // 4. Batch Upsert NPCs & Gift Preferences
+  const existingNpcs = await npcRepo.find({ where: { gameId: game.id } });
+  const npcMap = new Map(existingNpcs.map((n) => [n.slug, n]));
+  const npcsToSave = HM64_NPCS.map(({ preferences: _p, ...npcFields }) => {
+    const existing = npcMap.get(npcFields.slug);
+    if (existing) {
+      return Object.assign(existing, npcFields);
+    }
+    return npcRepo.create({ ...npcFields, gameId: game.id });
+  });
+  const savedNpcs = await npcRepo.save(npcsToSave);
+  const npcBySlug = new Map(savedNpcs.map((n) => [n.slug, n]));
+
+  const npcIds = savedNpcs.map((n) => n.id);
+  const existingPrefs =
+    npcIds.length > 0
+      ? await prefRepo.find({ where: { npcId: In(npcIds) } })
+      : [];
+  const prefMap = new Map(
+    existingPrefs.map((p) => [`${p.npcId}:${p.itemId}`, p]),
+  );
+
+  const prefsToSave: NpcItemPreference[] = [];
   for (const npcData of HM64_NPCS) {
-    const { preferences, ...npcFields } = npcData;
-    let npc = await npcRepo.findOne({
-      where: { gameId: game.id, slug: npcFields.slug },
-    });
-    if (npc) {
-      Object.assign(npc, npcFields);
-      npc = await npcRepo.save(npc);
-    } else {
-      npc = await npcRepo.save(
-        npcRepo.create({
-          ...npcFields,
-          gameId: game.id,
-        }),
-      );
-    }
-    npcBySlug.set(npc.slug, npc);
-
-    for (const prefData of preferences) {
+    const npc = npcBySlug.get(npcData.slug);
+    if (!npc) continue;
+    for (const prefData of npcData.preferences) {
       const targetItem = itemBySlug.get(prefData.itemSlug);
       if (!targetItem) continue;
-
-      let pref = await prefRepo.findOne({
-        where: { npcId: npc.id, itemId: targetItem.id },
-      });
-      if (pref) {
-        pref.level = prefData.level;
-        pref.note = prefData.note ?? null;
-        await prefRepo.save(pref);
+      const key = `${npc.id}:${targetItem.id}`;
+      const existing = prefMap.get(key);
+      if (existing) {
+        existing.level = prefData.level;
+        existing.note = prefData.note ?? null;
+        prefsToSave.push(existing);
       } else {
-        await prefRepo.save(
+        prefsToSave.push(
           prefRepo.create({
             npcId: npc.id,
             itemId: targetItem.id,
@@ -169,15 +163,23 @@ async function runSeed() {
           }),
         );
       }
-      prefCount += 1;
     }
   }
+  await prefRepo.save(prefsToSave);
   console.log(
-    `👥 Seeded NPCs: ${HM64_NPCS.length} ตัวละคร (${prefCount} ความสัมพันธ์ของขวัญ)`,
+    `👥 Seeded NPCs: ${savedNpcs.length} ตัวละคร (${prefsToSave.length} ความสัมพันธ์ของขวัญ)`,
   );
 
-  // 5. Upsert Quests & Events
-  for (const questData of HM64_QUESTS) {
+  // 5. Batch Upsert Quests & Events + Clean up obsolete/renamed seed slugs
+  const validQuestSlugs = HM64_QUESTS.map((q) => q.slug);
+  await questRepo.delete({
+    gameId: game.id,
+    slug: Not(In(validQuestSlugs)),
+  });
+
+  const existingQuests = await questRepo.find({ where: { gameId: game.id } });
+  const questMap = new Map(existingQuests.map((q) => [q.slug, q]));
+  const questsToSave = HM64_QUESTS.map((questData) => {
     const { relatedNpcSlug, relatedItemSlug, ...questFields } = questData;
     const relatedNpcId = relatedNpcSlug
       ? (npcBySlug.get(relatedNpcSlug)?.id ?? null)
@@ -185,68 +187,60 @@ async function runSeed() {
     const relatedItemId = relatedItemSlug
       ? (itemBySlug.get(relatedItemSlug)?.id ?? null)
       : null;
-
-    let quest = await questRepo.findOne({
-      where: { gameId: game.id, slug: questFields.slug },
-    });
-    if (quest) {
-      Object.assign(quest, {
+    const existing = questMap.get(questFields.slug);
+    if (existing) {
+      return Object.assign(existing, {
         ...questFields,
         relatedNpcId,
         relatedItemId,
       });
-      await questRepo.save(quest);
-    } else {
-      await questRepo.save(
-        questRepo.create({
-          ...questFields,
-          gameId: game.id,
-          relatedNpcId,
-          relatedItemId,
-        }),
-      );
     }
-  }
-  console.log(`🏆 Seeded Quests & Events: ${HM64_QUESTS.length} รายการ`);
-
-  // 6. Upsert Locations
-  for (const locData of HM64_LOCATIONS) {
-    let loc = await locationRepo.findOne({
-      where: { gameId: game.id, slug: locData.slug },
+    return questRepo.create({
+      ...questFields,
+      gameId: game.id,
+      relatedNpcId,
+      relatedItemId,
     });
-    if (loc) {
-      Object.assign(loc, locData);
-      await locationRepo.save(loc);
-    } else {
-      await locationRepo.save(
-        locationRepo.create({
-          ...locData,
-          gameId: game.id,
-        }),
-      );
-    }
-  }
-  console.log(`🗺️  Seeded Locations: ${HM64_LOCATIONS.length} สถานที่`);
+  });
+  await questRepo.save(questsToSave);
+  console.log(
+    `🏆 Seeded Quests, Festivals, Photos & Power Berries: ${questsToSave.length} รายการ`,
+  );
 
-  // 7. Upsert Recipes
-  for (const recData of HM64_RECIPES) {
-    let rec = await recipeRepo.findOne({
-      where: { gameId: game.id, slug: recData.slug },
-    });
-    if (rec) {
-      Object.assign(rec, { ...recData, notes: recData.notes ?? null });
-      await recipeRepo.save(rec);
-    } else {
-      await recipeRepo.save(
-        recipeRepo.create({
-          ...recData,
-          notes: recData.notes ?? null,
-          gameId: game.id,
-        }),
-      );
+  // 6. Batch Upsert Locations
+  const existingLocations = await locationRepo.find({
+    where: { gameId: game.id },
+  });
+  const locMap = new Map(existingLocations.map((l) => [l.slug, l]));
+  const locsToSave = HM64_LOCATIONS.map((locData) => {
+    const existing = locMap.get(locData.slug);
+    if (existing) {
+      return Object.assign(existing, locData);
     }
-  }
-  console.log(`🍲 Seeded Recipes: ${HM64_RECIPES.length} สูตรอาหาร`);
+    return locationRepo.create({ ...locData, gameId: game.id });
+  });
+  await locationRepo.save(locsToSave);
+  console.log(`🗺️  Seeded Locations: ${locsToSave.length} สถานที่`);
+
+  // 7. Batch Upsert Recipes
+  const existingRecipes = await recipeRepo.find({ where: { gameId: game.id } });
+  const recMap = new Map(existingRecipes.map((r) => [r.slug, r]));
+  const recsToSave = HM64_RECIPES.map((recData) => {
+    const existing = recMap.get(recData.slug);
+    if (existing) {
+      return Object.assign(existing, {
+        ...recData,
+        notes: recData.notes ?? null,
+      });
+    }
+    return recipeRepo.create({
+      ...recData,
+      notes: recData.notes ?? null,
+      gameId: game.id,
+    });
+  });
+  await recipeRepo.save(recsToSave);
+  console.log(`🍲 Seeded Recipes: ${recsToSave.length} สูตรอาหาร`);
 
   // 8. Seed initial sample comments (only if none exist yet for this game)
   const existingCommentsCount = await commentRepo.count({

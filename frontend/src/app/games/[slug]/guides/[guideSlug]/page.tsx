@@ -15,6 +15,7 @@ import { GuideCategoryIcon } from '@/components/WikiIcons';
 export const dynamic = 'force-dynamic';
 
 const ROUTE_CTA_LABELS: Record<string, string> = {
+  calendar: 'เปิดปฏิทิน 4 ฤดู & วันหยุดร้านค้า',
   items: 'เปิดตารางไอเทมและพืชผักทั้งหมด',
   npcs: 'เปิดตาราง NPC วันเกิด และของที่ชอบ',
   quests: 'เปิดตารางเควสต์ เทศกาล และ Checklist Power Berry',

@@ -200,10 +200,10 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
       {/* Main Split: 30-Day Grid (Left) + Day Inspector (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* 30-Day Almanac Grid */}
-        <div className="lg:col-span-8 almanac-card overflow-hidden">
+        <div className="lg:col-span-8 xl:col-span-9 almanac-card overflow-hidden">
           <div className="bg-[#7b4f2b] border-b-2 border-[#4c2e16] px-5 py-3.5 text-[#fff8eb] flex items-center justify-between">
-            <div className="font-bold flex items-center gap-2">
-              <SeasonIcon season={season} className="w-4 h-4 text-[#f5c451]" />
+            <div className="font-bold text-base flex items-center gap-2">
+              <SeasonIcon season={season} className="w-5 h-5 text-[#f5c451]" />
               <span>
                 ปฏิทินฤดู{SEASON_LABELS[season].th} ({SEASON_LABELS[season].en}) — 30 วัน
               </span>
@@ -213,25 +213,26 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
             </span>
           </div>
 
-          <div className="p-3 sm:p-4">
+          <div className="p-3 sm:p-5">
             {/* Weekday Headers */}
-            <div className="grid grid-cols-7 gap-1.5 mb-2 text-center text-xs font-bold">
+            <div className="grid grid-cols-7 gap-2 mb-2.5 text-center text-xs sm:text-sm font-bold">
               {WEEKDAYS_SHORT.map((dayName, idx) => (
                 <div
                   key={dayName}
-                  className={`py-1.5 rounded-lg ${
+                  className={`py-2 rounded-xl border ${
                     idx === 0 || idx === 6
-                      ? 'bg-[#fde7ee] text-[#9b2c4e]'
-                      : 'bg-[#efe2ca] text-[#4c2e16]'
+                      ? 'bg-[#fde7ee] text-[#9b2c4e] border-[#e8a8bd]'
+                      : 'bg-[#efe2ca] text-[#4c2e16] border-[#d5bc96]'
                   }`}
                 >
-                  {dayName}
+                  <span className="sm:hidden">{dayName}</span>
+                  <span className="hidden sm:inline">{WEEKDAYS_FULL[idx]}</span>
                 </div>
               ))}
             </div>
 
             {/* 30 Day Cells */}
-            <div className="grid grid-cols-7 gap-1.5">
+            <div className="grid grid-cols-7 gap-2">
               {days.map((day) => {
                 const dayBirthdays = showBirthdays
                   ? seasonBirthdays.filter((b) => b.day === day)
@@ -244,23 +245,29 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
                   : [];
                 const isSelected = selectedDay === day;
                 const hasHighlight = dayBirthdays.length > 0 || dayEvents.length > 0;
+                const visibleBirthdays = dayBirthdays.slice(0, 2);
+                const visibleEvents = dayEvents.slice(0, 2);
+                const overflowCount =
+                  dayBirthdays.length -
+                  visibleBirthdays.length +
+                  (dayEvents.length - visibleEvents.length);
 
                 return (
                   <button
                     key={day}
                     type="button"
                     onClick={() => setSelectedDay(day)}
-                    className={`min-h-[78px] sm:min-h-[92px] p-1.5 sm:p-2 rounded-xl border-2 text-left flex flex-col justify-between transition-all cursor-pointer ${
+                    className={`min-h-[108px] sm:min-h-[126px] xl:min-h-[138px] p-2 sm:p-2.5 rounded-xl border-2 text-left flex flex-col justify-between transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[#fef4d8] border-[#4c2e16] shadow-[3px_3px_0px_#5c3d22] -translate-y-0.5'
+                        ? 'bg-[#fef4d8] border-[#4c2e16] shadow-[4px_4px_0px_#5c3d22] -translate-y-0.5'
                         : hasHighlight
                           ? 'bg-white border-[#c8ab80] hover:border-[#5c3d22]'
-                          : 'bg-[#fffaf0]/80 border-[#e3d2b6] hover:border-[#bfa27a]'
+                          : 'bg-[#fffaf0]/85 border-[#e3d2b6] hover:border-[#bfa27a]'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1">
+                    <div className="flex items-start justify-between gap-1">
                       <span
-                        className={`text-xs sm:text-sm font-bold leading-none ${
+                        className={`text-sm sm:text-base xl:text-lg font-extrabold leading-none ${
                           isSelected ? 'text-[#3b2614]' : 'text-[#5c3d22]'
                         }`}
                       >
@@ -268,40 +275,43 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
                       </span>
                       {showShops && closedShops.length > 0 && (
                         <span
-                          className="text-[10px] font-bold text-[#9b2c4e] bg-[#fde7ee] px-1 rounded"
+                          className="text-[10px] xl:text-[11px] font-bold text-[#9b2c4e] bg-[#fde7ee] border border-[#f0c0d0] px-1.5 py-0.5 rounded-md leading-none shrink-0"
                           title={`ร้านปิดทำการ ${closedShops.length} แห่ง`}
                         >
-                          -{closedShops.length}
+                          <span className="xl:hidden">-{closedShops.length}</span>
+                          <span className="hidden xl:inline">
+                            ปิด {closedShops.length}
+                          </span>
                         </span>
                       )}
                     </div>
 
-                    <div className="space-y-1 mt-1">
-                      {dayBirthdays.slice(0, 1).map((b) => (
+                    <div className="space-y-1.5 mt-2">
+                      {visibleBirthdays.map((b) => (
                         <div
                           key={b.npcId}
-                          className="flex items-center gap-1 text-[10px] font-bold bg-[#fde7ee] text-[#9b2c4e] border border-[#e8a8bd] rounded px-1 py-0.5 truncate"
+                          className="flex items-start gap-1.5 text-[11px] sm:text-xs font-bold bg-[#fde7ee] text-[#9b2c4e] border border-[#e8a8bd] rounded-lg px-1.5 py-1 leading-snug"
                         >
-                          <Cake className="w-2.5 h-2.5 shrink-0" />
-                          <span className="truncate hidden sm:inline">
-                            {b.nameTh}
+                          <Cake className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span className="line-clamp-2 hidden sm:inline">
+                            วันเกิด {b.nameTh}
                           </span>
                         </div>
                       ))}
-                      {dayEvents.slice(0, 1).map((ev) => (
+                      {visibleEvents.map((ev) => (
                         <div
                           key={`${ev.questId}-${day}`}
-                          className="flex items-center gap-1 text-[10px] font-bold bg-[#fef2cf] text-[#854d0e] border border-[#e5be63] rounded px-1 py-0.5 truncate"
+                          className="flex items-start gap-1.5 text-[11px] sm:text-xs font-bold bg-[#fef2cf] text-[#854d0e] border border-[#e5be63] rounded-lg px-1.5 py-1 leading-snug"
                         >
-                          <Trophy className="w-2.5 h-2.5 shrink-0" />
-                          <span className="truncate hidden sm:inline">
-                            {ev.titleTh.replace(/^เทศกาล/, '')}
+                          <Trophy className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span className="line-clamp-2 hidden sm:inline">
+                            {ev.titleTh.replace(/\s*\([^)]*\)/g, '')}
                           </span>
                         </div>
                       ))}
-                      {dayBirthdays.length + dayEvents.length > 2 && (
-                        <div className="text-[9px] font-bold text-[#765638] pl-0.5">
-                          +{dayBirthdays.length + dayEvents.length - 2} เพิ่มเติม
+                      {overflowCount > 0 && (
+                        <div className="text-[11px] font-bold text-[#765638] pl-1">
+                          +{overflowCount} เพิ่มเติม
                         </div>
                       )}
                     </div>
@@ -313,7 +323,7 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
         </div>
 
         {/* Right Sticky Day Inspector */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-32 almanac-card-deep overflow-hidden">
+        <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-32 almanac-card-deep overflow-hidden">
           <div className="bg-[#efe2ca] border-b-2 border-[#5c3d22] px-5 py-4">
             <div className="text-xs font-bold text-[#765638] flex items-center gap-1.5">
               <CalendarIcon className="w-3.5 h-3.5 text-[#4e8d32]" />

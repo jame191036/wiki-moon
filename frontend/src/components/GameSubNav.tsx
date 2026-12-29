@@ -77,9 +77,9 @@ export function GameSubNav({ gameSlug, gameTitle, counts }: GameSubNavProps) {
 
   return (
     <div className="bg-[#efe2ca] border-b-2 border-[#5c3d22] sticky top-16 z-30">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 overflow-x-auto py-2.5">
-          <span className="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold text-[#4c2e16] bg-[#fffaf0] border-2 border-[#5c3d22] rounded-lg px-2.5 py-1.5 mr-1 shrink-0">
+          <span className="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-[#4c2e16] bg-[#fffaf0] border-2 border-[#5c3d22] rounded-lg px-2.5 py-1.5 mr-1 shrink-0">
             <Gamepad2 className="w-3.5 h-3.5 text-[#4e8d32]" />
             {gameTitle}
           </span>
@@ -89,7 +89,7 @@ export function GameSubNav({ gameSlug, gameTitle, counts }: GameSubNavProps) {
               <Link
                 key={tab.href}
                 href={tab.href}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border-2 transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border-2 transition-all ${
                   tab.isActive
                     ? 'bg-[#4e8d32] text-white border-[#2f5414] shadow-[2px_2px_0px_#2f5414]'
                     : 'bg-[#fffaf0] text-[#5c3d22] border-[#bfa27a] hover:border-[#5c3d22] hover:bg-[#fef4d8]'

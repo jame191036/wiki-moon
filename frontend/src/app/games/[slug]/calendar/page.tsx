@@ -37,7 +37,7 @@ export default async function GameCalendarPage({
         counts={overview.counts}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div className="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6 flex items-start gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-[#fef2cf] border-2 border-[#5c3d22] text-[#8f4f05] flex items-center justify-center shrink-0">
             <Calendar className="w-6 h-6" />

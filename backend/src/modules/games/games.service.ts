@@ -291,7 +291,7 @@ export class GamesService {
     dayText: string | null,
     fallbackSeason: Season,
   ): { season: CalendarSeason; day: number }[] {
-    if (!dayText) return [];
+    if (!dayText || fallbackSeason === Season.ALL) return [];
     const results: { season: CalendarSeason; day: number }[] = [];
     const segments = dayText.split('/');
 
@@ -304,10 +304,9 @@ export class GamesService {
           break;
         }
       }
-      if (!season && fallbackSeason !== Season.ALL) {
+      if (!season) {
         season = fallbackSeason;
       }
-      if (!season) continue;
 
       // Ignore time strings like 12:00 - 17:00 and year numbers like ปีที่ 1–2
       const cleaned = seg
