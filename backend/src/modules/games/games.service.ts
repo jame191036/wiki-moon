@@ -39,10 +39,21 @@ export interface CalendarEvent {
   season: CalendarSeason;
   day: number;
   dayLabel: string;
+  scope: 'FIXED' | 'WINDOW';
+  slotNote: string | null;
+  relatedNpcNameTh: string | null;
+  relatedNpcSlug: string | null;
   location: string | null;
   conditions: string;
   reward: string;
   missable: boolean;
+}
+
+interface MetadataCalendarSlot {
+  season: CalendarSeason;
+  days: number[];
+  scope?: 'FIXED' | 'WINDOW';
+  note?: string;
 }
 
 export interface CalendarShopSchedule {
@@ -158,6 +169,7 @@ export class GamesService {
       }),
       this.questRepo.find({
         where: { gameId: game.id },
+        relations: ['relatedNpc'],
         order: { sortOrder: 'ASC' },
       }),
       this.locationRepo.find({
@@ -208,6 +220,52 @@ export class GamesService {
     };
 
     for (const q of quests) {
+      const explicitSlots = this.extractMetadataCalendarSlots(q.metadata);
+      if (explicitSlots.length > 0) {
+        for (const slot of explicitSlots) {
+          for (const d of slot.days) {
+            if (d < 1 || d > 30) continue;
+            events.push({
+              questId: q.id,
+              slug: q.slug,
+              titleTh: q.titleTh,
+              titleEn: q.titleEn,
+              type: q.type,
+              season: slot.season,
+              day: d,
+              dayLabel: q.day ?? '',
+              scope: slot.scope ?? 'FIXED',
+              slotNote: slot.note ?? null,
+              relatedNpcNameTh: q.relatedNpc?.nameTh ?? null,
+              relatedNpcSlug: q.relatedNpc?.slug ?? null,
+              location: q.location,
+              conditions: q.conditions,
+              reward: q.reward,
+              missable: q.missable,
+            });
+          }
+        }
+        // Also list multi-day window events in seasonal highlights for quick scanning
+        const windowSeasons = new Set(
+          explicitSlots
+            .filter((s) => s.scope === 'WINDOW')
+            .map((s) => s.season),
+        );
+        for (const ws of windowSeasons) {
+          seasonalHighlights[ws].push({
+            questId: q.id,
+            slug: q.slug,
+            titleTh: q.titleTh,
+            titleEn: q.titleEn,
+            type: q.type,
+            dayLabel: q.day ?? 'หลายวันในฤดูนี้',
+            reward: q.reward,
+            missable: q.missable,
+          });
+        }
+        continue;
+      }
+
       const parsedSlots = this.parseQuestCalendarSlots(q.day, q.season);
       if (parsedSlots.length > 0) {
         for (const slot of parsedSlots) {
@@ -220,6 +278,10 @@ export class GamesService {
             season: slot.season,
             day: slot.day,
             dayLabel: q.day ?? '',
+            scope: 'FIXED',
+            slotNote: null,
+            relatedNpcNameTh: q.relatedNpc?.nameTh ?? null,
+            relatedNpcSlug: q.relatedNpc?.slug ?? null,
             location: q.location,
             conditions: q.conditions,
             reward: q.reward,
@@ -285,6 +347,19 @@ export class GamesService {
       throw new NotFoundException(`ไม่พบเกม ID '${id}'`);
     }
     return { deleted: true };
+  }
+
+  private extractMetadataCalendarSlots(
+    metadata: Record<string, unknown> | null | undefined,
+  ): MetadataCalendarSlot[] {
+    if (!metadata || !Array.isArray(metadata.calendarSlots)) return [];
+    return (metadata.calendarSlots as MetadataCalendarSlot[]).filter(
+      (slot) =>
+        slot &&
+        typeof slot.season === 'string' &&
+        Array.isArray(slot.days) &&
+        slot.days.length > 0,
+    );
   }
 
   private parseQuestCalendarSlots(

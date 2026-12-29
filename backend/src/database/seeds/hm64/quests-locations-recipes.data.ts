@@ -5,6 +5,13 @@ import {
   Season,
 } from '../../../common/enums/wiki.enums';
 
+export interface CalendarSlotSeed {
+  season: Exclude<Season, Season.ALL>;
+  days: number[];
+  scope: 'FIXED' | 'WINDOW';
+  note?: string;
+}
+
 export interface QuestSeed {
   slug: string;
   titleTh: string;
@@ -21,7 +28,26 @@ export interface QuestSeed {
   sortOrder: number;
   relatedNpcSlug?: string;
   relatedItemSlug?: string;
+  metadata?: {
+    calendarSlots?: CalendarSlotSeed[];
+    [key: string]: unknown;
+  };
 }
+
+function rangeDays(start: number, end: number, exclude: number[] = []): number[] {
+  const excluded = new Set(exclude);
+  const days: number[] = [];
+  for (let d = start; d <= end; d += 1) {
+    if (!excluded.has(d)) days.push(d);
+  }
+  return days;
+}
+
+const SPRING_FESTIVAL_DAYS = [1, 8, 17, 23];
+const SUMMER_FESTIVAL_DAYS = [1, 7, 9, 17, 24];
+const FALL_FESTIVAL_DAYS = [4, 12, 20, 28];
+const WINTER_FESTIVAL_DAYS = [10, 19, 24, 27, 30];
+const GREEN_RANCH_CLOSED_DAYS = [5, 12, 19, 26]; // Thursdays (Day 1 = Sun)
 
 export interface LocationSeed {
   slug: string;
@@ -412,9 +438,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Get Free Horse from Doug',
     type: QuestType.QUEST,
     season: Season.SPRING,
-    day: 'ต้นฤดูใบไม้ผลิ ปีที่ 1',
+    day: 'ฤดูใบไม้ผลิ ปีที่ 1 (ทุกวันที่ Green Ranch เปิด — ยกเว้นวันพฤหัสฯ และวันเทศกาล)',
     location: 'Green Ranch',
-    conditions: 'เดินเข้าไปคุยกับดั๊กที่ลานฟาร์มสัตว์ Green Ranch ในฤดูใบไม้ผลิปีแรก',
+    conditions: 'ฤดูใบไม้ผลิ ปีที่ 1 + ไปที่ Green Ranch วันที่ร้านเปิด (ไม่ใช่วันพฤหัสบดี) + คุยกับดั๊ก',
     steps: [
       'เดินไปที่ฟาร์มสัตว์ Green Ranch (ด้านตะวันออกของฟาร์มเรา)',
       'คุยกับดั๊ก (Doug) ที่ยืนอยู่ใกล้ลูกม้า',
@@ -425,6 +451,19 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: false,
     sortOrder: 19,
     relatedNpcSlug: 'doug',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.SPRING,
+          days: rangeDays(1, 30, [
+            ...SPRING_FESTIVAL_DAYS,
+            ...GREEN_RANCH_CLOSED_DAYS,
+          ]),
+          scope: 'WINDOW',
+          note: 'รับลูกม้าฟรีที่ Green Ranch (ปีที่ 1)',
+        },
+      ],
+    },
   },
   {
     slug: 'music-box-treasure',
@@ -472,9 +511,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Grandma Ellen Spring Year 2 Event',
     type: QuestType.RANDOM_EVENT,
     season: Season.SPRING,
-    day: 'ตลอดฤดูใบไม้ผลิ ปีที่ 2',
+    day: 'ทุกวันในฤดูใบไม้ผลิ ปีที่ 2 (วันที่แดดออกและไม่ติดเทศกาล)',
     location: 'หน้าเก้าอี้โยกนอกร้านเบเกอรี่',
-    conditions: 'ในฤดูใบไม้ผลิ ปีที่ 2 หากค่าความสนิทคุณยายเอลเลนต่ำกว่า 30 และคุณไปคุยกับเธอบนเก้าอี้โยก จะเกิดอีเวนต์คุณยายจากไป',
+    conditions: 'ฤดูใบไม้ผลิ ปีที่ 2 + ค่าความสนิทคุณยายเอลเลนต่ำกว่า 30 + เข้าไปคุยกับคุณยายบนเก้าอี้โยกหน้าเบเกอรี่',
     steps: [
       'เก็บสูตรอาหาร Walnut Cake จากคุณยายเอลเลนให้เรียบร้อยตั้งแต่ปีที่ 1',
       'วิธีป้องกันไม่ให้คุณยายจากไป: เพิ่มความสนิทให้สูงตั้งแต่ปีที่ 1 หรือ "งดเข้าไปคุยกับคุณยายหน้าเบเกอรี่" ตลอดฤดูใบไม้ผลิปีที่ 2 อีเวนต์จะไม่เกิดและคุณยายจะอยู่ต่อถาวร!',
@@ -484,6 +523,16 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: true,
     sortOrder: 22,
     relatedNpcSlug: 'elli',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.SPRING,
+          days: rangeDays(1, 30, SPRING_FESTIVAL_DAYS),
+          scope: 'WINDOW',
+          note: 'ระวังอีเวนต์คุณยายเอลเลน (ปีที่ 2)',
+        },
+      ],
+    },
   },
   {
     slug: 'vineyard-restoration',
@@ -491,9 +540,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Restore the Vineyard (Door to Heaven)',
     type: QuestType.QUEST,
     season: Season.FALL,
-    day: 'ฤดูใบไม้ร่วง ปีที่ 1–2',
+    day: 'ทุกวันในฤดูใบไม้ร่วง ปีที่ 1–2 (ไม่ติดเทศกาล)',
     location: 'ไร่องุ่น (Vineyard) → ถ้ำภูติเก็บเกี่ยว',
-    conditions: 'สนิทกับคาเรนและภูติเก็บเกี่ยว (Harvest Sprites) — หากไม่ทำและคาเรนไม่รักเรา เธออาจย้ายออกจากเมือง!',
+    conditions: 'สนิทกับคาเรน + สนิทกับภูติเก็บเกี่ยว (Harvest Sprites) + ดำเนินการภายในฤดูใบไม้ร่วง ปีที่ 1–2',
     steps: [
       'ไปเยี่ยมไร่องุ่นและคุยกับคาเรนกับไคจนทราบเรื่องต้นองุ่นที่เหี่ยวเฉา',
       'มอบเห็ดหรือของป่าให้ภูติเก็บเกี่ยวในถ้ำจนสนิท พวกเขาจะเล่าเรื่องไวน์ในตำนาน "Door to Heaven"',
@@ -505,6 +554,16 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: true,
     sortOrder: 23,
     relatedNpcSlug: 'karen',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.FALL,
+          days: rangeDays(1, 30, FALL_FESTIVAL_DAYS),
+          scope: 'WINDOW',
+          note: 'กอบกู้ไร่องุ่นคาเรน (Door to Heaven)',
+        },
+      ],
+    },
   },
   {
     slug: 'bridge-construction',
@@ -514,7 +573,7 @@ export const HM64_QUESTS: QuestSeed[] = [
     season: Season.FALL,
     day: 'วันที่ 22–27 ฤดูใบไม้ร่วง (ปีที่ 1)',
     location: 'เต็นท์ก่อสร้างบนภูเขา (Mountain)',
-    conditions: 'วันที่ 22 ฤดูใบไม้ร่วง ปีที่ 1 หัวหน้าช่างไม้จะมาชวนหน้าฟาร์ม สามารถไปช่วยงานได้วันที่ 23–27',
+    conditions: 'ฤดูใบไม้ร่วง ปีที่ 1 + วันที่ 22 หัวหน้าช่างไม้มาชวนหน้าฟาร์ม + ไปช่วยงานได้วันที่ 23–27',
     steps: [
       'วันที่ 22 ฤดูใบไม้ร่วง รับคำเชิญจากหัวหน้าช่างไม้หน้าบ้าน',
       'วันที่ 23–27 ฤดูใบไม้ร่วง เดินขึ้นไปคุยกับหัวหน้าช่างไม้บริเวณสะพานบนภูเขาเพื่อช่วยทำงาน (เวลาจะข้ามไป 15:00 น.)',
@@ -524,6 +583,22 @@ export const HM64_QUESTS: QuestSeed[] = [
     description: 'งานพิเศษช่วงปลายฤดูใบไม้ร่วงปีแรกที่ทำเงินก้อนโตได้ง่ายมาก',
     missable: true,
     sortOrder: 24,
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.FALL,
+          days: [22],
+          scope: 'FIXED',
+          note: 'ช่างไม้มาชวนสร้างสะพาน (ปีที่ 1)',
+        },
+        {
+          season: Season.FALL,
+          days: [23, 24, 25, 26, 27],
+          scope: 'FIXED',
+          note: 'ทำงานสร้างสะพาน 1,000G/วัน (ปีที่ 1)',
+        },
+      ],
+    },
   },
   {
     slug: 'hot-springs-construction',
@@ -531,9 +606,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Earthquake & Hot Springs Construction',
     type: QuestType.QUEST,
     season: Season.WINTER,
-    day: 'วันที่ 8 ฤดูหนาว / วันที่ 12–16 ฤดูหนาว (ปีที่ 1)',
+    day: 'วันที่ 8 (แผ่นดินไหว) / วันที่ 11 (ช่างไม้มาชวน) / วันที่ 12–16 ฤดูหนาว (ปีที่ 1)',
     location: 'บนภูเขา (Mountain)',
-    conditions: 'วันที่ 8 ฤดูหนาว ปีที่ 1 เกิดแผ่นดินไหว → วันที่ 11 ช่างไม้มาชวน → ช่วยสร้างวันที่ 12–16 ฤดูหนาว',
+    conditions: 'ฤดูหนาว ปีที่ 1 + วันที่ 8 เกิดแผ่นดินไหว + วันที่ 11 ช่างไม้มาชวน + ช่วยสร้างวันที่ 12–16 ฤดูหนาว',
     steps: [
       'วันที่ 8 ฤดูหนาว ปีที่ 1 จะเกิดเหตุแผ่นดินไหวเปิดตาน้ำพุร้อนบนภูเขา',
       'วันที่ 11 ฤดูหนาว หัวหน้าช่างไม้จะมาชวนทำงานหน้าฟาร์ม',
@@ -544,6 +619,28 @@ export const HM64_QUESTS: QuestSeed[] = [
     description: 'อีเวนต์สุดคุ้มของฤดูหนาวปีที่ 1 อย่าลืมไปช่วยงานเพื่อปลดล็อกรูปถ่ายอัลบั้ม #7!',
     missable: true,
     sortOrder: 25,
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.WINTER,
+          days: [8],
+          scope: 'FIXED',
+          note: 'แผ่นดินไหวเปิดตาน้ำพุร้อน (ปีที่ 1)',
+        },
+        {
+          season: Season.WINTER,
+          days: [11],
+          scope: 'FIXED',
+          note: 'ช่างไม้มาชวนสร้างบ่อน้ำพุร้อน (ปีที่ 1)',
+        },
+        {
+          season: Season.WINTER,
+          days: [12, 13, 14, 15, 16],
+          scope: 'FIXED',
+          note: 'ทำงานสร้างบ่อน้ำพุร้อน 1,000G/วัน + รูป #7',
+        },
+      ],
+    },
   },
 
   // =========================================================================
@@ -651,9 +748,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Power Berry #6 — Winter Mine',
     type: QuestType.POWER_BERRY,
     season: Season.WINTER,
-    day: 'ตลอดฤดูหนาว',
+    day: 'ทุกวันตลอดฤดูหนาว (1–30 ฤดูหนาว)',
     location: 'เหมืองใต้ดินบนภูเขา (เข้าได้เฉพาะฤดูหนาว)',
-    conditions: 'เข้าเหมืองฤดูหนาวและใช้จอบขุดลงไปชั้นล่าง (ประมาณชั้นที่ 3–4)',
+    conditions: 'ฤดูหนาว (เหมืองเปิดเฉพาะฤดูหนาว) + พกจอบลงไปขุดชั้นล่าง (ชั้นที่ 3–4)',
     steps: [
       'เดินเข้าไปในถ้ำเหมืองบนภูเขาในช่วงฤดูหนาว (เปิดเฉพาะฤดูหนาว)',
       'ใช้จอบขุดหาบันไดลงไปชั้นล่างๆ แล้วขุดพื้นดินจนกว่าจะเจอ Power Berry',
@@ -663,6 +760,16 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: false,
     sortOrder: 31,
     relatedItemSlug: 'power-berry',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.WINTER,
+          days: rangeDays(1, 30),
+          scope: 'WINDOW',
+          note: 'ขุดเหมืองฤดูหนาว (Power Berry #6)',
+        },
+      ],
+    },
   },
   {
     slug: 'pb-07-frozen-pond-rock',
@@ -670,9 +777,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Power Berry #7 — Frozen Pond Boulder (Gold Hammer)',
     type: QuestType.POWER_BERRY,
     season: Season.WINTER,
-    day: 'ตลอดฤดูหนาว',
+    day: 'ทุกวันตลอดฤดูหนาว (1–30 ฤดูหนาว)',
     location: 'ฝั่งตรงข้ามบึงตกปลาบนภูเขา (Fisherman Pond)',
-    conditions: 'ต้องอัปเกรดค้อน (Hammer) เป็นระดับทอง (Gold Hammer) และรอฤดูหนาวที่บึงกลายเป็นน้ำแข็ง',
+    conditions: 'อัปเกรดค้อน (Hammer) เป็นระดับทอง (Gold Hammer) + ฤดูหนาวที่บึงกลายเป็นน้ำแข็ง',
     steps: [
       'ฝึกใช้ค้อนจนอัปเกรดเป็นค้อนระดับทอง (Gold Hammer)',
       'ในฤดูหนาว บึงบนภูเขาจะแข็งเป็นน้ำแข็ง สามารถเดินข้ามไปฝั่งตรงข้ามได้',
@@ -683,6 +790,16 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: false,
     sortOrder: 32,
     relatedItemSlug: 'power-berry',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.WINTER,
+          days: rangeDays(1, 30),
+          scope: 'WINDOW',
+          note: 'ทุบหินบึงน้ำแข็ง (Power Berry #7)',
+        },
+      ],
+    },
   },
   {
     slug: 'pb-08-sprite-marbles',
@@ -946,18 +1063,30 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Photo #11 — Maria (Firefly Night)',
     type: QuestType.PHOTO_EVENT,
     season: Season.SUMMER,
-    day: 'วันที่ 1 ฤดูร้อน (ปีที่ 2+)',
-    location: 'ภูเขา (Mountain)',
-    conditions: 'มาเรียมีหัวใจสีชมพู (Pink Heart) + ยังไม่แต่งงาน + อากาศแดดออก (หากติดงาน/ฝนตกจะเลื่อนไปวันแดดออกถัดไป)',
+    day: 'ทุกวันในฤดูร้อนที่แดดออกและไม่ติดเทศกาล (หลัง 18:00 น.)',
+    location: 'หน้าฟาร์มของเรา → ภูเขา (Mountain)',
+    conditions:
+      'มาเรียมีค่าความรัก 200+ (หัวใจสีชมพู) + ยังไม่แต่งงาน + วันแดดออกและไม่ติดเทศกาลในฤดูร้อน + กลับเข้าฟาร์มหลัง 18:00 น.',
     steps: [
-      'ทำหัวใจมาเรียให้เป็นสีชมพูและยังไม่ต้องแต่งงาน',
-      'ในช่วงต้นฤดูร้อน (วันที่ 1 หรือวันแดดออกถัดไป) จะเกิดอีเวนต์มาเรียชวนไปดูหิ่งห้อยและรับรูปถ่ายทางจดหมายวันรุ่งขึ้น',
+      'ทำหัวใจมาเรียให้ถึงสีชมพู (200+) และยังไม่ต้องแต่งงาน',
+      'ในวันแดดออกของฤดูร้อนที่ไม่ตรงวันเทศกาล (เช่น ตั้งแต่วันที่ 2 ฤดูร้อนเป็นต้นไป) กลับเข้าฟาร์มหลัง 18:00 น.',
+      'มาเรียจะมารอหน้าบ้านชวนขึ้นเขาไปดูหิ่งห้อย และรูปถ่ายจะส่งมาทางตู้จดหมายวันรุ่งขึ้น!',
     ],
     reward: 'รูปถ่าย #11/16 (Maria Firefly Photo)',
-    description: 'รูปประจำตัวของมาเรีย ต้องเก็บก่อนแต่งงาน (ห้ามแต่งงานก่อนเก็บครบ 5 สาว!)',
+    description: 'เกิดได้ทุกวันที่แดดออกและไม่ติดเทศกาลตลอดฤดูร้อน! (ห้ามแต่งงานก่อนเก็บครบ 5 สาว)',
     missable: true,
     sortOrder: 47,
     relatedNpcSlug: 'maria',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.SUMMER,
+          days: rangeDays(1, 30, SUMMER_FESTIVAL_DAYS),
+          scope: 'WINDOW',
+          note: 'มาเรีย: ชมหิ่งห้อย (หลัง 18:00 น. แดดออก)',
+        },
+      ],
+    },
   },
   {
     slug: 'photo-12-elli-moondrop',
@@ -965,9 +1094,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Photo #12 — Elli (Essence of Moondrop)',
     type: QuestType.PHOTO_EVENT,
     season: Season.FALL,
-    day: 'วันที่ 9 ฤดูใบไม้ร่วง',
+    day: 'วันที่ 9 ฤดูใบไม้ร่วง (ฟิกซ์วันเป๊ะ!)',
     location: 'ฟาร์มของเรา → บ่อน้ำเทพธิดาบนภูเขา',
-    conditions: 'เอลลี่มีหัวใจสีชมพู + วันที่ 9 ฤดูใบไม้ร่วงต้องแดดออก + ยังไม่แต่งงาน',
+    conditions: 'เอลลี่มีหัวใจสีชมพู + วันที่ 9 ฤดูใบไม้ร่วงต้องแดดออก + ยังไม่แต่งงาน + กลับฟาร์มก่อนเที่ยงคืน',
     steps: [
       'ทำให้เอลลี่มีหัวใจสีชมพูให้ทันก่อนวันที่ 9 ฤดูใบไม้ร่วง',
       'ในคืนวันที่ 9 ฤดูใบไม้ร่วง (วันที่แดดออก) กลับเข้าฟาร์มก่อนเที่ยงคืน เอลลี่จะชวนไปบ่อเทพธิดาและถ่ายรูปคู่!',
@@ -977,6 +1106,16 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: true,
     sortOrder: 48,
     relatedNpcSlug: 'elli',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.FALL,
+          days: [9],
+          scope: 'FIXED',
+          note: 'เอลลี่: ทำยา Moondrop (ฟิกซ์วันเป๊ะ)',
+        },
+      ],
+    },
   },
   {
     slug: 'photo-13-ann-pika-bunny',
@@ -984,18 +1123,28 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Photo #13 — Ann (A Rabbit in Winter)',
     type: QuestType.PHOTO_EVENT,
     season: Season.WINTER,
-    day: 'ฤดูหนาว (วันแดดออก / หิมะไม่ตก)',
+    day: 'ทุกวันในฤดูหนาวที่หิมะไม่ตกและไม่ติดเทศกาล (กลางวัน)',
     location: 'ฟาร์มของเรา → ภูเขา Moon Mountain',
-    conditions: 'แอนมีหัวใจสีชมพู + วันหิมะไม่ตกในฤดูหนาว + ยังไม่แต่งงาน',
+    conditions: 'แอนมีหัวใจสีชมพู + วันหิมะไม่ตกและไม่ติดเทศกาลในฤดูหนาว + ยังไม่แต่งงาน + เดินเข้าฟาร์มช่วงกลางวัน',
     steps: [
       'ทำหัวใจแอนให้ถึงสีชมพูก่อนหรือระหว่างฤดูหนาว',
       'เดินกลับเข้าหน้าจอฟาร์มช่วงกลางวันในวันที่หิมะไม่ตก แอนจะมาชวนขึ้นเขาไปดู Pika Bunny และถ่ายรูป!',
     ],
     reward: 'รูปถ่าย #13/16 (Ann Pika Bunny Photo)',
-    description: 'รูปประจำตัวสุดน่ารักของแอนในฤดูหนาว (หากวันที่ 1 ติดอีเวนต์อื่น ให้เดินเข้าออกฟาร์มใหม่อีกครั้ง)',
+    description: 'เกิดได้ทุกวันที่หิมะไม่ตกตลอดฤดูหนาว (หากวันที่ 1 ติดอีเวนต์อื่น ให้เดินเข้าออกฟาร์มใหม่อีกครั้ง)',
     missable: true,
     sortOrder: 49,
     relatedNpcSlug: 'ann',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.WINTER,
+          days: rangeDays(1, 30, WINTER_FESTIVAL_DAYS),
+          scope: 'WINDOW',
+          note: 'แอน: ดู Pika Bunny (หิมะไม่ตก กลางวัน)',
+        },
+      ],
+    },
   },
   {
     slug: 'photo-14-karen-kiefu',
@@ -1003,7 +1152,7 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Photo #14 — Karen (Kiefu Fairies)',
     type: QuestType.PHOTO_EVENT,
     season: Season.FALL,
-    day: 'วันที่ 7 ฤดูใบไม้ร่วง',
+    day: 'คืนวันที่ 6 (เก็บฝัน) → วันที่ 7 ฤดูใบไม้ร่วง เวลา 21:00 น. (ฟิกซ์วันเป๊ะ!)',
     location: 'ฟาร์มของเรา → ไร่องุ่น (Vineyard)',
     conditions: 'คาเรนหัวใจสีชมพู + ฟื้นฟูไร่องุ่นแล้ว + นอนคืนวันที่ 6 ใบไม้ร่วง + วันที่ 7 ฝนไม่ตก + ยังไม่แต่งงาน',
     steps: [
@@ -1012,10 +1161,26 @@ export const HM64_QUESTS: QuestSeed[] = [
       'วันที่ 7 ฤดูใบไม้ร่วง (ห้ามฝนตก) เวลา 21:00 น. คาเรนจะมาตามที่ฟาร์มเพื่อไปชมภูติ Kiefu Fairies!',
     ],
     reward: 'รูปถ่าย #14/16 (Karen Kiefu Fairies Photo)',
-    description: 'ฟิกซ์วันเป๊ะที่ 7 ฤดูใบไม้ร่วงและมีเงื่อนไขเยอะที่สุดในบรรดาสาวๆ วางแผนล่วงหน้าให้ดี!',
+    description: 'ฟิกซ์วันเป๊ะที่ 6–7 ฤดูใบไม้ร่วงและมีเงื่อนไขเยอะที่สุดในบรรดาสาวๆ วางแผนล่วงหน้าให้ดี!',
     missable: true,
     sortOrder: 50,
     relatedNpcSlug: 'karen',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.FALL,
+          days: [6],
+          scope: 'FIXED',
+          note: 'คาเรน: นอนคืนวันที่ 6 เพื่อเก็บฝัน (เตรียมถ่ายรูปพรุ่งนี้)',
+        },
+        {
+          season: Season.FALL,
+          days: [7],
+          scope: 'FIXED',
+          note: 'คาเรน: ภูติ Kiefu Fairies 21:00 น. (วันถ่ายรูปจริง!)',
+        },
+      ],
+    },
   },
   {
     slug: 'photo-15-popuri-blue-mist',
@@ -1023,19 +1188,35 @@ export const HM64_QUESTS: QuestSeed[] = [
     titleEn: 'Photo #15 — Popuri (Blue Mist & Emerald Butterfly)',
     type: QuestType.PHOTO_EVENT,
     season: Season.SPRING,
-    day: 'วันที่ 25 ฤดูใบไม้ผลิ (ปีที่ 2+ ซื้อเมล็ด → บานในฤดูร้อน)',
+    day: 'ซื้อเมล็ด 25–30 ฤดูใบไม้ผลิ (ปีที่ 2+) → รดน้ำทุกวันจนบานในฤดูร้อน',
     location: 'ร้านดอกไม้ → ข้างบ่อน้ำเทพธิดาบนภูเขา',
-    conditions: 'โปปุริหัวใจสีชมพู + ปีที่ 2 ขึ้นไป + ยังไม่แต่งงาน + รดน้ำเมล็ด Blue Mist ทุกวันห้ามขาด!',
+    conditions: 'โปปุริหัวใจสีชมพู + ปีที่ 2 ขึ้นไป + ยังไม่แต่งงาน + รดน้ำเมล็ด Blue Mist ทุกวันห้ามขาดแม้แต่วันเดียว',
     steps: [
       'ตั้งแต่วันที่ 25 ฤดูใบไม้ผลิ (ปีที่ 2+) ไปซื้อเมล็ดดอก Blue Mist Flower จากลิลเลียที่ร้านดอกไม้',
       'นำไปปลูกในพื้นที่ข้างบ่อน้ำเทพธิดาบนภูเขา แล้วรดน้ำทุกวันห้ามขาดแม้แต่วันเดียว (ขาดวันเดียวดอกเหี่ยว!)',
       'เมื่อดอกบานเข้าสู่ฤดูร้อน จะมีผีเสื้อมรกต (Emerald Butterfly) บินมา และโปปุริจะมาถ่ายรูปคู่กับคุณ!',
     ],
     reward: 'รูปถ่าย #15/16 (Popuri Emerald Butterfly Photo)',
-    description: 'ต้องจำวันซื้อเมล็ด (25 ฤดูใบไม้ผลิ ปีที่ 2+) และห้ามลืมขึ้นเขามารดน้ำทุกวันเด็ดขาด!',
+    description: 'แสดงทั้งช่วงซื้อ/ปลูกเมล็ด (25–30 ฤดูใบไม้ผลิ ปี 2+) และช่วงดอกบานถ่ายรูป (ตลอดฤดูร้อนที่ไม่ติดเทศกาล)!',
     missable: true,
     sortOrder: 51,
     relatedNpcSlug: 'popuri',
+    metadata: {
+      calendarSlots: [
+        {
+          season: Season.SPRING,
+          days: [25, 26, 27, 28, 29, 30],
+          scope: 'FIXED',
+          note: 'โปปุริ: ซื้อ/ปลูกเมล็ด Blue Mist (ปีที่ 2+)',
+        },
+        {
+          season: Season.SUMMER,
+          days: rangeDays(1, 30, SUMMER_FESTIVAL_DAYS),
+          scope: 'WINDOW',
+          note: 'โปปุริ: ดอก Blue Mist บาน & ผีเสื้อมรกต (ปีที่ 2+)',
+        },
+      ],
+    },
   },
   {
     slug: 'photo-16-party-picture',

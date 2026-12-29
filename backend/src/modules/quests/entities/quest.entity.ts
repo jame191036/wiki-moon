@@ -39,7 +39,7 @@ export class Quest extends BaseEntity {
   })
   season: Season;
 
-  @Column({ type: 'varchar', length: 80, nullable: true })
+  @Column({ type: 'varchar', length: 220, nullable: true })
   day: string | null;
 
   @Column({ type: 'varchar', length: 200, nullable: true })

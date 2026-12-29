@@ -280,6 +280,10 @@ export interface CalendarEvent {
   season: CalendarSeason;
   day: number;
   dayLabel: string;
+  scope: 'FIXED' | 'WINDOW';
+  slotNote: string | null;
+  relatedNpcNameTh: string | null;
+  relatedNpcSlug: string | null;
   location: string | null;
   conditions: string;
   reward: string;

@@ -47,7 +47,7 @@ export class CreateQuestDto {
   @ApiPropertyOptional({ example: 'วันที่ 1 - 10 ฤดูร้อน' })
   @IsOptional()
   @IsString()
-  @MaxLength(80)
+  @MaxLength(220)
   day?: string;
 
   @ApiPropertyOptional({ example: 'ภูเขา (Mountain)' })

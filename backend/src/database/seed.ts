@@ -191,12 +191,14 @@ async function runSeed() {
     if (existing) {
       return Object.assign(existing, {
         ...questFields,
+        metadata: questFields.metadata ?? {},
         relatedNpcId,
         relatedItemId,
       });
     }
     return questRepo.create({
       ...questFields,
+      metadata: questFields.metadata ?? {},
       gameId: game.id,
       relatedNpcId,
       relatedItemId,
