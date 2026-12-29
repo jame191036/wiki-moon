@@ -1,0 +1,520 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  AlertCircle,
+  ArrowRight,
+  Cake,
+  Calendar as CalendarIcon,
+  Clock,
+  Gift,
+  Heart,
+  MapPin,
+  Sparkles,
+  Store,
+  Trophy,
+  XCircle,
+} from 'lucide-react';
+import type {
+  CalendarSeason,
+  GameCalendarResponse,
+} from '@/types/wiki';
+import { QUEST_TYPE_LABELS, SEASON_LABELS } from '@/lib/labels';
+import { NpcEmblemIcon, SeasonIcon } from '@/components/WikiIcons';
+
+interface CalendarExplorerProps {
+  gameSlug: string;
+  calendar: GameCalendarResponse;
+}
+
+const SEASONS: CalendarSeason[] = ['SPRING', 'SUMMER', 'FALL', 'WINTER'];
+
+const WEEKDAYS_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+const WEEKDAYS_FULL = [
+  'วันอาทิตย์',
+  'วันจันทร์',
+  'วันอังคาร',
+  'วันพุธ',
+  'วันพฤหัสบดี',
+  'วันศุกร์',
+  'วันเสาร์',
+];
+
+export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) {
+  const [season, setSeason] = useState<CalendarSeason>('SPRING');
+  const [selectedDay, setSelectedDay] = useState<number>(8);
+  const [showBirthdays, setShowBirthdays] = useState(true);
+  const [showEvents, setShowEvents] = useState(true);
+  const [showShops, setShowShops] = useState(true);
+
+  const days = useMemo(
+    () => Array.from({ length: calendar.daysPerSeason }, (_, i) => i + 1),
+    [calendar.daysPerSeason],
+  );
+
+  const seasonBirthdays = useMemo(
+    () => calendar.birthdays.filter((b) => b.season === season),
+    [calendar.birthdays, season],
+  );
+
+  const seasonEvents = useMemo(
+    () => calendar.events.filter((e) => e.season === season),
+    [calendar.events, season],
+  );
+
+  const seasonHighlights = calendar.seasonalHighlights[season] ?? [];
+
+  function getWeekdayIndex(day: number) {
+    // In Harvest Moon 64: Day 1 = Sunday (0), Day 2 = Monday (1), ..., Day 7 = Saturday (6)
+    return (day - 1) % 7;
+  }
+
+  function getClosedShopsForDay(day: number, targetSeason: CalendarSeason) {
+    const weekday = getWeekdayIndex(day);
+    return calendar.shops.filter(
+      (shop) =>
+        shop.closedWeekdays.includes(weekday) ||
+        shop.closedSeasons.includes(targetSeason),
+    );
+  }
+
+  function getOpenShopsForDay(day: number, targetSeason: CalendarSeason) {
+    const weekday = getWeekdayIndex(day);
+    return calendar.shops.filter(
+      (shop) =>
+        !shop.closedWeekdays.includes(weekday) &&
+        !shop.closedSeasons.includes(targetSeason),
+    );
+  }
+
+  const selectedBirthdays = seasonBirthdays.filter((b) => b.day === selectedDay);
+  const selectedEvents = seasonEvents.filter((e) => e.day === selectedDay);
+  const selectedClosedShops = getClosedShopsForDay(selectedDay, season);
+  const selectedOpenShops = getOpenShopsForDay(selectedDay, season);
+  const selectedWeekdayIdx = getWeekdayIndex(selectedDay);
+
+  function handleSelectSeason(nextSeason: CalendarSeason) {
+    setSeason(nextSeason);
+    // Jump automatically to the first day in that season that has an event or birthday
+    const firstInterestingDay =
+      [
+        ...calendar.events.filter((e) => e.season === nextSeason).map((e) => e.day),
+        ...calendar.birthdays
+          .filter((b) => b.season === nextSeason)
+          .map((b) => b.day),
+      ].sort((a, b) => a - b)[0] ?? 1;
+    setSelectedDay(firstInterestingDay);
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Season Ribbon Tabs & Layer Toggles */}
+      <div className="almanac-card p-4 sm:p-5 space-y-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {SEASONS.map((s) => {
+            const info = SEASON_LABELS[s];
+            const active = season === s;
+            const bCount = calendar.birthdays.filter((b) => b.season === s).length;
+            const eCount = new Set(
+              calendar.events.filter((e) => e.season === s).map((e) => e.questId),
+            ).size;
+
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => handleSelectSeason(s)}
+                className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#f5c451] border-[#5c3d22] text-[#3b2614] shadow-[3px_3px_0px_#5c3d22]'
+                    : 'bg-[#f5ecdc] border-[#cfb289] text-[#5c3d22] hover:border-[#5c3d22] hover:bg-[#fef4d8]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-sm">
+                    <SeasonIcon season={s} className="w-4 h-4" />
+                    <span>{info.th}</span>
+                  </span>
+                  <span className="text-[11px] font-semibold opacity-75">
+                    {info.en}
+                  </span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-2.5 text-[11px] font-semibold opacity-85">
+                  <span className="inline-flex items-center gap-1">
+                    <Cake className="w-3 h-3" /> {bCount}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Trophy className="w-3 h-3" /> {eCount}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Display Layer Toggles */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-2 border-dashed border-[#e3d2b6] text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-bold text-[#765638]">แสดงข้อมูลบนปฏิทิน:</span>
+            <button
+              type="button"
+              onClick={() => setShowBirthdays((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-bold transition-colors cursor-pointer ${
+                showBirthdays
+                  ? 'bg-[#fde7ee] text-[#9b2c4e] border-[#e39ab2]'
+                  : 'bg-[#f5ecdc] text-[#8b6b49] border-[#d5bc96]'
+              }`}
+            >
+              <Cake className="w-3.5 h-3.5" /> วันเกิด NPC
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowEvents((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-bold transition-colors cursor-pointer ${
+                showEvents
+                  ? 'bg-[#fef2cf] text-[#854d0e] border-[#e5be63]'
+                  : 'bg-[#f5ecdc] text-[#8b6b49] border-[#d5bc96]'
+              }`}
+            >
+              <Trophy className="w-3.5 h-3.5" /> เทศกาล & อีเวนต์
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowShops((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-bold transition-colors cursor-pointer ${
+                showShops
+                  ? 'bg-[#e6f3d8] text-[#2f5414] border-[#9fc478]'
+                  : 'bg-[#f5ecdc] text-[#8b6b49] border-[#d5bc96]'
+              }`}
+            >
+              <Store className="w-3.5 h-3.5" /> วันปิดร้านค้า
+            </button>
+          </div>
+          <span className="text-[#765638]">
+            คลิกที่วันใดก็ได้เพื่อดูของขวัญวันเกิดและร้านค้าที่เปิด-ปิด
+          </span>
+        </div>
+      </div>
+
+      {/* Main Split: 30-Day Grid (Left) + Day Inspector (Right) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* 30-Day Almanac Grid */}
+        <div className="lg:col-span-8 almanac-card overflow-hidden">
+          <div className="bg-[#7b4f2b] border-b-2 border-[#4c2e16] px-5 py-3.5 text-[#fff8eb] flex items-center justify-between">
+            <div className="font-bold flex items-center gap-2">
+              <SeasonIcon season={season} className="w-4 h-4 text-[#f5c451]" />
+              <span>
+                ปฏิทินฤดู{SEASON_LABELS[season].th} ({SEASON_LABELS[season].en}) — 30 วัน
+              </span>
+            </div>
+            <span className="text-xs text-[#f3d7ad]">
+              วันที่ 1 = วันอาทิตย์
+            </span>
+          </div>
+
+          <div className="p-3 sm:p-4">
+            {/* Weekday Headers */}
+            <div className="grid grid-cols-7 gap-1.5 mb-2 text-center text-xs font-bold">
+              {WEEKDAYS_SHORT.map((dayName, idx) => (
+                <div
+                  key={dayName}
+                  className={`py-1.5 rounded-lg ${
+                    idx === 0 || idx === 6
+                      ? 'bg-[#fde7ee] text-[#9b2c4e]'
+                      : 'bg-[#efe2ca] text-[#4c2e16]'
+                  }`}
+                >
+                  {dayName}
+                </div>
+              ))}
+            </div>
+
+            {/* 30 Day Cells */}
+            <div className="grid grid-cols-7 gap-1.5">
+              {days.map((day) => {
+                const dayBirthdays = showBirthdays
+                  ? seasonBirthdays.filter((b) => b.day === day)
+                  : [];
+                const dayEvents = showEvents
+                  ? seasonEvents.filter((e) => e.day === day)
+                  : [];
+                const closedShops = showShops
+                  ? getClosedShopsForDay(day, season)
+                  : [];
+                const isSelected = selectedDay === day;
+                const hasHighlight = dayBirthdays.length > 0 || dayEvents.length > 0;
+
+                return (
+                  <button
+                    key={day}
+                    type="button"
+                    onClick={() => setSelectedDay(day)}
+                    className={`min-h-[78px] sm:min-h-[92px] p-1.5 sm:p-2 rounded-xl border-2 text-left flex flex-col justify-between transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#fef4d8] border-[#4c2e16] shadow-[3px_3px_0px_#5c3d22] -translate-y-0.5'
+                        : hasHighlight
+                          ? 'bg-white border-[#c8ab80] hover:border-[#5c3d22]'
+                          : 'bg-[#fffaf0]/80 border-[#e3d2b6] hover:border-[#bfa27a]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span
+                        className={`text-xs sm:text-sm font-bold leading-none ${
+                          isSelected ? 'text-[#3b2614]' : 'text-[#5c3d22]'
+                        }`}
+                      >
+                        {day}
+                      </span>
+                      {showShops && closedShops.length > 0 && (
+                        <span
+                          className="text-[10px] font-bold text-[#9b2c4e] bg-[#fde7ee] px-1 rounded"
+                          title={`ร้านปิดทำการ ${closedShops.length} แห่ง`}
+                        >
+                          -{closedShops.length}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="space-y-1 mt-1">
+                      {dayBirthdays.slice(0, 1).map((b) => (
+                        <div
+                          key={b.npcId}
+                          className="flex items-center gap-1 text-[10px] font-bold bg-[#fde7ee] text-[#9b2c4e] border border-[#e8a8bd] rounded px-1 py-0.5 truncate"
+                        >
+                          <Cake className="w-2.5 h-2.5 shrink-0" />
+                          <span className="truncate hidden sm:inline">
+                            {b.nameTh}
+                          </span>
+                        </div>
+                      ))}
+                      {dayEvents.slice(0, 1).map((ev) => (
+                        <div
+                          key={`${ev.questId}-${day}`}
+                          className="flex items-center gap-1 text-[10px] font-bold bg-[#fef2cf] text-[#854d0e] border border-[#e5be63] rounded px-1 py-0.5 truncate"
+                        >
+                          <Trophy className="w-2.5 h-2.5 shrink-0" />
+                          <span className="truncate hidden sm:inline">
+                            {ev.titleTh.replace(/^เทศกาล/, '')}
+                          </span>
+                        </div>
+                      ))}
+                      {dayBirthdays.length + dayEvents.length > 2 && (
+                        <div className="text-[9px] font-bold text-[#765638] pl-0.5">
+                          +{dayBirthdays.length + dayEvents.length - 2} เพิ่มเติม
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Sticky Day Inspector */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-32 almanac-card-deep overflow-hidden">
+          <div className="bg-[#efe2ca] border-b-2 border-[#5c3d22] px-5 py-4">
+            <div className="text-xs font-bold text-[#765638] flex items-center gap-1.5">
+              <CalendarIcon className="w-3.5 h-3.5 text-[#4e8d32]" />
+              <span>{WEEKDAYS_FULL[selectedWeekdayIdx]}</span>
+            </div>
+            <h2 className="text-xl font-bold text-[#3b2614] mt-0.5">
+              วันที่ {selectedDay} ฤดู{SEASON_LABELS[season].th}
+            </h2>
+          </div>
+
+          <div className="p-5 space-y-5 max-h-[70vh] overflow-y-auto">
+            {/* Birthdays Today */}
+            <div className="space-y-2.5">
+              <div className="text-xs font-bold text-[#9b2c4e] flex items-center gap-1.5 uppercase tracking-wide">
+                <Cake className="w-4 h-4" />
+                <span>วันเกิดวันนี้ ({selectedBirthdays.length})</span>
+              </div>
+
+              {selectedBirthdays.length === 0 ? (
+                <div className="text-xs text-[#8b6b49] bg-[#f5ecdc] rounded-xl p-3 border border-[#e3d2b6]">
+                  ไม่มีวันเกิดชาวเมืองในวันนี้
+                </div>
+              ) : (
+                selectedBirthdays.map((b) => (
+                  <Link
+                    key={b.npcId}
+                    href={`/games/${gameSlug}/npcs/${b.slug}`}
+                    className="block rounded-xl bg-[#fde7ee]/60 border-2 border-[#e39ab2] p-3.5 hover:bg-[#fde7ee] transition-colors space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 rounded-xl bg-white border border-[#e39ab2] text-[#9b2c4e] flex items-center justify-center shrink-0">
+                          <NpcEmblemIcon slug={b.slug} role={b.role} className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="font-bold text-sm text-[#3b2614]">
+                            {b.nameTh} ({b.nameEn})
+                          </div>
+                          <div className="text-[11px] text-[#765638]">
+                            {b.location}
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#9b2c4e] shrink-0" />
+                    </div>
+
+                    {b.lovedGifts.length > 0 && (
+                      <div className="text-xs text-[#6b1a34] bg-white/80 rounded-lg p-2 border border-[#f0c0d0]">
+                        <div className="font-bold flex items-center gap-1 mb-1">
+                          <Heart className="w-3 h-3 fill-[#c94a6a] text-[#9b2c4e]" />
+                          ของขวัญที่ควรเตรียม:
+                        </div>
+                        <div>{b.lovedGifts.join(', ')}</div>
+                      </div>
+                    )}
+                  </Link>
+                ))
+              )}
+            </div>
+
+            {/* Festivals & Events Today */}
+            <div className="space-y-2.5">
+              <div className="text-xs font-bold text-[#854d0e] flex items-center gap-1.5 uppercase tracking-wide">
+                <Trophy className="w-4 h-4" />
+                <span>เทศกาล & อีเวนต์วันนี้ ({selectedEvents.length})</span>
+              </div>
+
+              {selectedEvents.length === 0 ? (
+                <div className="text-xs text-[#8b6b49] bg-[#f5ecdc] rounded-xl p-3 border border-[#e3d2b6]">
+                  ไม่มีเทศกาลหรืออีเวนต์ระบุวันในวันนี้
+                </div>
+              ) : (
+                selectedEvents.map((ev) => {
+                  const typeInfo = QUEST_TYPE_LABELS[ev.type];
+                  return (
+                    <div
+                      key={`${ev.questId}-${selectedDay}`}
+                      className="rounded-xl bg-[#fef4d8] border-2 border-[#e2c275] p-3.5 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${typeInfo.badge}`}
+                        >
+                          {typeInfo.label}
+                        </span>
+                        {ev.missable && (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fbe1e1] text-[#8e1b1b] border border-[#e09393]">
+                            <AlertCircle className="w-2.5 h-2.5" /> พลาดได้
+                          </span>
+                        )}
+                      </div>
+                      <div className="font-bold text-sm text-[#3b2614]">
+                        {ev.titleTh}
+                      </div>
+                      {ev.location && (
+                        <div className="text-xs text-[#2f5414] font-semibold flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 shrink-0" />
+                          <span>{ev.location}</span>
+                        </div>
+                      )}
+                      <div className="text-xs text-[#5c3d22] leading-relaxed">
+                        <strong>เงื่อนไข:</strong> {ev.conditions}
+                      </div>
+                      <div className="text-xs text-[#854d0e] bg-white/75 rounded-lg p-2 border border-[#ead294] flex items-start gap-1.5">
+                        <Gift className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{ev.reward}</span>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Shop Status Today */}
+            <div className="space-y-2.5 pt-2 border-t-2 border-dashed border-[#d8be98]">
+              <div className="text-xs font-bold text-[#4c2e16] flex items-center gap-1.5 uppercase tracking-wide">
+                <Store className="w-4 h-4 text-[#4e8d32]" />
+                <span>สถานะร้านค้า ({WEEKDAYS_FULL[selectedWeekdayIdx]})</span>
+              </div>
+
+              {selectedClosedShops.length > 0 && (
+                <div className="rounded-xl bg-[#fde7ee]/70 border border-[#e39ab2] p-3 space-y-1.5">
+                  <div className="text-xs font-bold text-[#9b2c4e] flex items-center gap-1">
+                    <XCircle className="w-3.5 h-3.5" /> ปิดทำการวันนี้ ({selectedClosedShops.length} แห่ง)
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedClosedShops.map((shop) => (
+                      <span
+                        key={shop.id}
+                        className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white text-[#781f3b] border border-[#e8a8bd]"
+                      >
+                        {shop.nameTh}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="rounded-xl bg-[#e6f3d8]/70 border border-[#9fc478] p-3 space-y-1.5">
+                <div className="text-xs font-bold text-[#2f5414] flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" /> เปิดให้บริการ ({selectedOpenShops.length} แห่ง)
+                </div>
+                <div className="space-y-1 text-[11px] text-[#2c4c15]">
+                  {selectedOpenShops.map((shop) => (
+                    <div
+                      key={shop.id}
+                      className="flex items-center justify-between gap-2"
+                    >
+                      <span className="font-semibold truncate">{shop.nameTh}</span>
+                      <span className="text-[#4a6f2a] shrink-0">
+                        {shop.openHours}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      {/* Season-wide Events (without fixed day number) */}
+      {seasonHighlights.length > 0 && (
+        <section className="almanac-card p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-bold text-base text-[#3b2614] flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-[#8f4f05]" />
+              <span>
+                เควสต์และอีเวนต์ที่ทำได้ตลอดฤดู{SEASON_LABELS[season].th}
+              </span>
+            </h3>
+            <Link
+              href={`/games/${gameSlug}/quests`}
+              className="text-xs font-bold text-[#4e8d32] hover:underline inline-flex items-center gap-1"
+            >
+              <span>ดูทั้งหมดและติ๊ก Checklist</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {seasonHighlights.map((item) => (
+              <div
+                key={item.questId}
+                className="rounded-xl bg-[#f5ecdc] border-2 border-[#cfb289] p-3.5 space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-sm text-[#3b2614]">
+                    {item.titleTh}
+                  </span>
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#cfb289] text-[#5c3d22] shrink-0">
+                    {item.dayLabel}
+                  </span>
+                </div>
+                <div className="text-xs text-[#6b4c30]">
+                  <strong>รางวัล:</strong> {item.reward}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

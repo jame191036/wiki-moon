@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BookOpen,
+  Calendar,
   ExternalLink,
   Gamepad2,
   MapPin,
@@ -41,10 +42,20 @@ export default async function GameDashboardPage({
 
   const quickDbCards = [
     {
+      href: `/games/${game.slug}/calendar`,
+      title: 'ปฏิทิน 4 ฤดู (Interactive)',
+      desc: 'ดูวันเกิด NPC พร้อมของขวัญ เทศกาล และร้านที่เปิด-ปิดในแต่ละวัน',
+      count: 4,
+      countUnit: 'ฤดู',
+      icon: Calendar,
+      badge: 'bg-[#fef2cf] text-[#854d0e] border-[#e5be63]',
+    },
+    {
       href: `/games/${game.slug}/items`,
       title: 'ตารางไอเทม & พืชผัก',
       desc: 'ค้นหาไทย/อังกฤษ กรองตามฤดู ดูราคาซื้อ-ขาย และ NPC ที่ชอบ',
       count: game.counts.items,
+      countUnit: 'รายการ',
       icon: Package,
       badge: 'bg-[#fef2cf] text-[#8f4f05] border-[#e5be63]',
     },
@@ -53,6 +64,7 @@ export default async function GameDashboardPage({
       title: 'ตาราง NPC & สาวๆ ที่จีบได้',
       desc: 'วันเกิด ตารางเวลา อีเวนต์หัวใจ และของขวัญที่ชอบ/เกลียด',
       count: game.counts.npcs,
+      countUnit: 'ตัวละคร',
       icon: Users,
       badge: 'bg-[#fde7ee] text-[#9b2c4e] border-[#e8a8bd]',
     },
@@ -61,6 +73,7 @@ export default async function GameDashboardPage({
       title: 'เควสต์ เทศกาล & Power Berry',
       desc: 'พร้อมระบบ Checklist ติ๊กเก็บอัลบั้มรูปและ Power Berry ส่วนตัว',
       count: game.counts.quests,
+      countUnit: 'รายการ',
       icon: Trophy,
       badge: 'bg-[#e3effa] text-[#214b7a] border-[#9dbfe3]',
     },
@@ -69,6 +82,7 @@ export default async function GameDashboardPage({
       title: 'สถานที่ & เวลาเปิด-ปิดร้าน',
       desc: 'เช็กวันหยุดร้านค้า เจ้าของร้าน และบริการของทุกสถานที่',
       count: game.counts.locations,
+      countUnit: 'สถานที่',
       icon: MapPin,
       badge: 'bg-[#e6f3d8] text-[#2f5414] border-[#9fc478]',
     },
@@ -77,6 +91,7 @@ export default async function GameDashboardPage({
       title: 'ตำราอาหาร (Recipes)',
       desc: 'ส่วนผสม วัตถุดิบ วัสดุอุปกรณ์ และ NPC ผู้แจกสูตรลับ',
       count: game.counts.recipes,
+      countUnit: 'สูตร',
       icon: Utensils,
       badge: 'bg-[#fde8d7] text-[#943d11] border-[#e3a87b]',
     },
@@ -234,7 +249,7 @@ export default async function GameDashboardPage({
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#efe2ca] border border-[#cfb289] text-[#4c2e16]">
-                      {card.count} รายการ
+                      {card.count} {card.countUnit}
                     </span>
                   </div>
                   <div>

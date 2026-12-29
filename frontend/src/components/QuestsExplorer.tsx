@@ -17,10 +17,15 @@ import { SeasonIcon } from '@/components/WikiIcons';
 interface QuestsExplorerProps {
   gameSlug: string;
   quests: Quest[];
+  initialQuery?: string;
 }
 
-export function QuestsExplorer({ gameSlug, quests }: QuestsExplorerProps) {
-  const [search, setSearch] = useState('');
+export function QuestsExplorer({
+  gameSlug,
+  quests,
+  initialQuery = '',
+}: QuestsExplorerProps) {
+  const [search, setSearch] = useState(initialQuery);
   const [type, setType] = useState<QuestType | 'ALL'>('ALL');
   const [season, setSeason] = useState<Season | 'ALL_FILTER'>('ALL_FILTER');
   const [onlyMissable, setOnlyMissable] = useState(false);

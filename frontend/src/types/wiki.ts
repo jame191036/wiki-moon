@@ -224,3 +224,96 @@ export interface WikiComment {
   createdAt: string;
   replies?: WikiComment[];
 }
+
+export type SearchHitType =
+  | 'GUIDE'
+  | 'ITEM'
+  | 'NPC'
+  | 'QUEST'
+  | 'LOCATION'
+  | 'RECIPE';
+
+export interface SearchHit {
+  id: string;
+  type: SearchHitType;
+  title: string;
+  subtitle: string;
+  badge: string;
+  href: string;
+  gameSlug: string;
+  gameTitle: string;
+}
+
+export interface GlobalSearchResponse {
+  query: string;
+  total: number;
+  groups: {
+    guides: SearchHit[];
+    items: SearchHit[];
+    npcs: SearchHit[];
+    quests: SearchHit[];
+    locations: SearchHit[];
+    recipes: SearchHit[];
+  };
+}
+
+export type CalendarSeason = Exclude<Season, 'ALL'>;
+
+export interface CalendarBirthday {
+  npcId: string;
+  slug: string;
+  nameTh: string;
+  nameEn: string;
+  role: NpcRole;
+  season: CalendarSeason;
+  day: number;
+  location: string;
+  lovedGifts: string[];
+}
+
+export interface CalendarEvent {
+  questId: string;
+  slug: string;
+  titleTh: string;
+  titleEn: string;
+  type: QuestType;
+  season: CalendarSeason;
+  day: number;
+  dayLabel: string;
+  location: string | null;
+  conditions: string;
+  reward: string;
+  missable: boolean;
+}
+
+export interface CalendarShopSchedule {
+  id: string;
+  slug: string;
+  nameTh: string;
+  nameEn: string;
+  openHours: string;
+  closedDays: string;
+  closedWeekdays: number[];
+  closedSeasons: CalendarSeason[];
+}
+
+export interface GameCalendarResponse {
+  game: Game;
+  daysPerSeason: number;
+  birthdays: CalendarBirthday[];
+  events: CalendarEvent[];
+  seasonalHighlights: Record<
+    CalendarSeason,
+    {
+      questId: string;
+      slug: string;
+      titleTh: string;
+      titleEn: string;
+      type: QuestType;
+      dayLabel: string;
+      reward: string;
+      missable: boolean;
+    }[]
+  >;
+  shops: CalendarShopSchedule[];
+}

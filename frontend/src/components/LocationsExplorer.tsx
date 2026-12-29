@@ -7,10 +7,14 @@ import { LOCATION_CATEGORY_LABELS } from '@/lib/labels';
 
 interface LocationsExplorerProps {
   locations: GameLocation[];
+  initialQuery?: string;
 }
 
-export function LocationsExplorer({ locations }: LocationsExplorerProps) {
-  const [search, setSearch] = useState('');
+export function LocationsExplorer({
+  locations,
+  initialQuery = '',
+}: LocationsExplorerProps) {
+  const [search, setSearch] = useState(initialQuery);
   const [category, setCategory] = useState<LocationCategory | 'ALL'>('ALL');
 
   const filtered = useMemo(() => {

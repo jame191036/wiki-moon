@@ -1,8 +1,10 @@
 import type {
   CommentTargetType,
   Game,
+  GameCalendarResponse,
   GameLocation,
   GameOverview,
+  GlobalSearchResponse,
   Guide,
   GuideSummary,
   Item,
@@ -119,4 +121,21 @@ export async function likeComment(id: string): Promise<WikiComment> {
   return apiFetch<WikiComment>(`/comments/${id}/like`, {
     method: 'POST',
   });
+}
+
+export async function globalSearch(params: {
+  q: string;
+  game?: string;
+  limit?: number;
+}): Promise<GlobalSearchResponse> {
+  const qs = new URLSearchParams({ q: params.q });
+  if (params.game) qs.set('game', params.game);
+  if (params.limit) qs.set('limit', String(params.limit));
+  return apiFetch<GlobalSearchResponse>(`/search?${qs.toString()}`);
+}
+
+export async function getGameCalendar(
+  slug: string,
+): Promise<GameCalendarResponse> {
+  return apiFetch<GameCalendarResponse>(`/games/${slug}/calendar`);
 }

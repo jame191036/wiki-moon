@@ -14,6 +14,69 @@ import { Quest } from '../quests/entities/quest.entity';
 import { Location } from '../locations/entities/location.entity';
 import { Recipe } from '../recipes/entities/recipe.entity';
 import { Comment } from '../comments/entities/comment.entity';
+import { PreferenceLevel, Season } from '../../common/enums/wiki.enums';
+
+type CalendarSeason = Exclude<Season, Season.ALL>;
+
+export interface CalendarBirthday {
+  npcId: string;
+  slug: string;
+  nameTh: string;
+  nameEn: string;
+  role: string;
+  season: CalendarSeason;
+  day: number;
+  location: string;
+  lovedGifts: string[];
+}
+
+export interface CalendarEvent {
+  questId: string;
+  slug: string;
+  titleTh: string;
+  titleEn: string;
+  type: string;
+  season: CalendarSeason;
+  day: number;
+  dayLabel: string;
+  location: string | null;
+  conditions: string;
+  reward: string;
+  missable: boolean;
+}
+
+export interface CalendarShopSchedule {
+  id: string;
+  slug: string;
+  nameTh: string;
+  nameEn: string;
+  openHours: string;
+  closedDays: string;
+  closedWeekdays: number[];
+  closedSeasons: CalendarSeason[];
+}
+
+const THAI_SEASON_KEYWORDS: [string, CalendarSeason][] = [
+  ['ใบไม้ผลิ', Season.SPRING],
+  ['spring', Season.SPRING],
+  ['ฤดูร้อน', Season.SUMMER],
+  ['summer', Season.SUMMER],
+  ['ใบไม้ร่วง', Season.FALL],
+  ['fall', Season.FALL],
+  ['ฤดูหนาว', Season.WINTER],
+  ['winter', Season.WINTER],
+];
+
+const WEEKDAY_KEYWORDS: [string, number][] = [
+  ['อาทิตย์', 0],
+  ['จันทร์', 1],
+  ['อังคาร', 2],
+  ['พุธ', 3],
+  ['พฤหัสบดี', 4],
+  ['พฤหัส', 4],
+  ['ศุกร์', 5],
+  ['เสาร์', 6],
+];
 
 @Injectable()
 export class GamesService {
@@ -85,6 +148,119 @@ export class GamesService {
     };
   }
 
+  async getCalendarBySlug(slug: string) {
+    const game = await this.findBySlug(slug);
+    const [npcs, quests, locations] = await Promise.all([
+      this.npcRepo.find({
+        where: { gameId: game.id },
+        relations: ['preferences', 'preferences.item'],
+        order: { birthdayDay: 'ASC', nameEn: 'ASC' },
+      }),
+      this.questRepo.find({
+        where: { gameId: game.id },
+        order: { sortOrder: 'ASC' },
+      }),
+      this.locationRepo.find({
+        where: { gameId: game.id },
+        order: { nameEn: 'ASC' },
+      }),
+    ]);
+
+    const birthdays: CalendarBirthday[] = npcs
+      .filter(
+        (n) =>
+          n.birthdaySeason &&
+          n.birthdaySeason !== Season.ALL &&
+          n.birthdayDay !== null,
+      )
+      .map((n) => ({
+        npcId: n.id,
+        slug: n.slug,
+        nameTh: n.nameTh,
+        nameEn: n.nameEn,
+        role: n.role,
+        season: n.birthdaySeason as CalendarSeason,
+        day: n.birthdayDay as number,
+        location: n.location,
+        lovedGifts: (n.preferences ?? [])
+          .filter((p) => p.level === PreferenceLevel.LOVE && p.item)
+          .map((p) => `${p.item.nameTh} (${p.item.nameEn})`),
+      }));
+
+    const events: CalendarEvent[] = [];
+    const seasonalHighlights: Record<
+      CalendarSeason,
+      {
+        questId: string;
+        slug: string;
+        titleTh: string;
+        titleEn: string;
+        type: string;
+        dayLabel: string;
+        reward: string;
+        missable: boolean;
+      }[]
+    > = {
+      [Season.SPRING]: [],
+      [Season.SUMMER]: [],
+      [Season.FALL]: [],
+      [Season.WINTER]: [],
+    };
+
+    for (const q of quests) {
+      const parsedSlots = this.parseQuestCalendarSlots(q.day, q.season);
+      if (parsedSlots.length > 0) {
+        for (const slot of parsedSlots) {
+          events.push({
+            questId: q.id,
+            slug: q.slug,
+            titleTh: q.titleTh,
+            titleEn: q.titleEn,
+            type: q.type,
+            season: slot.season,
+            day: slot.day,
+            dayLabel: q.day ?? '',
+            location: q.location,
+            conditions: q.conditions,
+            reward: q.reward,
+            missable: q.missable,
+          });
+        }
+      } else if (q.season !== Season.ALL) {
+        seasonalHighlights[q.season].push({
+          questId: q.id,
+          slug: q.slug,
+          titleTh: q.titleTh,
+          titleEn: q.titleEn,
+          type: q.type,
+          dayLabel: q.day ?? 'ตลอดฤดู',
+          reward: q.reward,
+          missable: q.missable,
+        });
+      }
+    }
+
+    const shops: CalendarShopSchedule[] = locations.map((loc) => ({
+      id: loc.id,
+      slug: loc.slug,
+      nameTh: loc.nameTh,
+      nameEn: loc.nameEn,
+      openHours: loc.openHours,
+      closedDays: loc.closedDays,
+      closedWeekdays: this.parseClosedWeekdays(loc.closedDays),
+      closedSeasons: this.parseClosedSeasons(loc.closedDays),
+    }));
+
+    return {
+      game,
+      daysPerSeason: 30,
+      birthdays,
+      events,
+      seasonalHighlights,
+      shops,
+    };
+  }
+
   async create(dto: CreateGameDto): Promise<Game> {
     const existing = await this.gameRepo.findOne({ where: { slug: dto.slug } });
     if (existing) {
@@ -109,6 +285,82 @@ export class GamesService {
       throw new NotFoundException(`ไม่พบเกม ID '${id}'`);
     }
     return { deleted: true };
+  }
+
+  private parseQuestCalendarSlots(
+    dayText: string | null,
+    fallbackSeason: Season,
+  ): { season: CalendarSeason; day: number }[] {
+    if (!dayText) return [];
+    const results: { season: CalendarSeason; day: number }[] = [];
+    const segments = dayText.split('/');
+
+    for (const seg of segments) {
+      const lower = seg.toLowerCase();
+      let season: CalendarSeason | null = null;
+      for (const [kw, s] of THAI_SEASON_KEYWORDS) {
+        if (lower.includes(kw)) {
+          season = s;
+          break;
+        }
+      }
+      if (!season && fallbackSeason !== Season.ALL) {
+        season = fallbackSeason;
+      }
+      if (!season) continue;
+
+      // Ignore time strings like 12:00 - 17:00 and year numbers like ปีที่ 1–2
+      const cleaned = seg
+        .replace(/\d{1,2}:\d{2}/g, '')
+        .replace(/ปีที่\s*\d+(?:\s*[–-]\s*\d+)?/g, '');
+
+      const rangeMatch = cleaned.match(/(\d{1,2})\s*[–-]\s*(\d{1,2})/);
+      if (rangeMatch) {
+        const start = Number(rangeMatch[1]);
+        const end = Number(rangeMatch[2]);
+        if (start >= 1 && end <= 30 && start <= end) {
+          for (let d = start; d <= end; d += 1) {
+            results.push({ season, day: d });
+          }
+          continue;
+        }
+      }
+
+      const singleMatch = cleaned.match(/\b(\d{1,2})\b/);
+      if (singleMatch) {
+        const dayNum = Number(singleMatch[1]);
+        if (dayNum >= 1 && dayNum <= 30) {
+          results.push({ season, day: dayNum });
+        }
+      }
+    }
+
+    return results;
+  }
+
+  private parseClosedWeekdays(closedDays: string): number[] {
+    if (!closedDays || closedDays.includes('เปิดทุกวัน') || closedDays.includes('ไม่มีวันหยุด')) {
+      return [];
+    }
+    const found = new Set<number>();
+    for (const [kw, dayIdx] of WEEKDAY_KEYWORDS) {
+      if (closedDays.includes(kw)) {
+        found.add(dayIdx);
+      }
+    }
+    return Array.from(found).sort((a, b) => a - b);
+  }
+
+  private parseClosedSeasons(closedDays: string): CalendarSeason[] {
+    if (!closedDays) return [];
+    const found = new Set<CalendarSeason>();
+    const lower = closedDays.toLowerCase();
+    for (const [kw, s] of THAI_SEASON_KEYWORDS) {
+      if (lower.includes(kw)) {
+        found.add(s);
+      }
+    }
+    return Array.from(found);
   }
 
   private async getCounts(gameId: string) {

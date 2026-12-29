@@ -10,6 +10,7 @@ import { QuestsModule } from './modules/quests/quests.module';
 import { LocationsModule } from './modules/locations/locations.module';
 import { RecipesModule } from './modules/recipes/recipes.module';
 import { CommentsModule } from './modules/comments/comments.module';
+import { SearchModule } from './modules/search/search.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { CommentsModule } from './modules/comments/comments.module';
     LocationsModule,
     RecipesModule,
     CommentsModule,
+    SearchModule,
   ],
 })
 export class AppModule {}

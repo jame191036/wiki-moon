@@ -29,6 +29,14 @@ export class GamesController {
     return this.gamesService.getOverviewBySlug(slug);
   }
 
+  @Get(':slug/calendar')
+  @ApiOperation({
+    summary: 'ดึงข้อมูลปฏิทิน 4 ฤดู (วันเกิด NPC, เทศกาล/อีเวนต์ และวันหยุดร้านค้า)',
+  })
+  getCalendar(@Param('slug') slug: string) {
+    return this.gamesService.getCalendarBySlug(slug);
+  }
+
   @Post()
   @ApiOperation({ summary: 'เพิ่มเกมใหม่เข้าสู่ระบบ Wiki Moon' })
   create(@Body() dto: CreateGameDto) {

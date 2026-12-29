@@ -9,10 +9,12 @@ export const dynamic = 'force-dynamic';
 
 export default async function GameItemsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ q?: string }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, { q }] = await Promise.all([params, searchParams]);
 
   let itemsRes;
   let overview;
@@ -52,7 +54,11 @@ export default async function GameItemsPage({
           </div>
         </div>
 
-        <ItemsExplorer gameSlug={overview.slug} items={itemsRes.data} />
+        <ItemsExplorer
+          gameSlug={overview.slug}
+          items={itemsRes.data}
+          initialQuery={q ?? ''}
+        />
 
         <CommentSection
           gameId={overview.id}

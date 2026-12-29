@@ -9,10 +9,12 @@ export const dynamic = 'force-dynamic';
 
 export default async function GameLocationsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ q?: string }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, { q }] = await Promise.all([params, searchParams]);
 
   let locRes;
   let overview;
@@ -52,7 +54,7 @@ export default async function GameLocationsPage({
           </div>
         </div>
 
-        <LocationsExplorer locations={locRes.data} />
+        <LocationsExplorer locations={locRes.data} initialQuery={q ?? ''} />
 
         <CommentSection
           gameId={overview.id}

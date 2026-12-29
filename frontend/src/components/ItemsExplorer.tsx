@@ -18,6 +18,7 @@ import {
 interface ItemsExplorerProps {
   gameSlug: string;
   items: Item[];
+  initialQuery?: string;
 }
 
 const SEASON_TABS: { key: Season | 'ALL_FILTER'; label: string }[] = [
@@ -29,8 +30,12 @@ const SEASON_TABS: { key: Season | 'ALL_FILTER'; label: string }[] = [
   { key: 'ALL', label: 'ทุกฤดู' },
 ];
 
-export function ItemsExplorer({ gameSlug, items }: ItemsExplorerProps) {
-  const [search, setSearch] = useState('');
+export function ItemsExplorer({
+  gameSlug,
+  items,
+  initialQuery = '',
+}: ItemsExplorerProps) {
+  const [search, setSearch] = useState(initialQuery);
   const [category, setCategory] = useState<ItemCategory | 'ALL'>('ALL');
   const [season, setSeason] = useState<Season | 'ALL_FILTER'>('ALL_FILTER');
   const [expandedId, setExpandedId] = useState<string | null>(null);

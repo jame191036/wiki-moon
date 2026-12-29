@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   BookOpen,
+  Calendar,
   Gamepad2,
   MapPin,
   Package,
@@ -30,6 +31,12 @@ export function GameSubNav({ gameSlug, gameTitle, counts }: GameSubNavProps) {
       count: counts?.guides,
       icon: BookOpen,
       isActive: pathname === base || pathname.startsWith(`${base}/guides`),
+    },
+    {
+      href: `${base}/calendar`,
+      label: 'ปฏิทิน 4 ฤดู',
+      icon: Calendar,
+      isActive: pathname.startsWith(`${base}/calendar`),
     },
     {
       href: `${base}/items`,

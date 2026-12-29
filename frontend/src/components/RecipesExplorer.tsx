@@ -6,10 +6,14 @@ import type { Recipe } from '@/types/wiki';
 
 interface RecipesExplorerProps {
   recipes: Recipe[];
+  initialQuery?: string;
 }
 
-export function RecipesExplorer({ recipes }: RecipesExplorerProps) {
-  const [search, setSearch] = useState('');
+export function RecipesExplorer({
+  recipes,
+  initialQuery = '',
+}: RecipesExplorerProps) {
+  const [search, setSearch] = useState(initialQuery);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
