@@ -231,6 +231,10 @@ export class GamesService {
         dayLabel: string;
         years: number[];
         yearBadge: string;
+        location: string | null;
+        description: string;
+        conditions: string;
+        steps: string[];
         reward: string;
         missable: boolean;
       }[]
@@ -293,6 +297,10 @@ export class GamesService {
             dayLabel: q.day ?? 'หลายวันในฤดูนี้',
             years: questYears,
             yearBadge: questYearBadge,
+            location: q.location,
+            description: q.description,
+            conditions: q.conditions,
+            steps: q.steps ?? [],
             reward: q.reward,
             missable: q.missable,
           });
@@ -335,6 +343,10 @@ export class GamesService {
           dayLabel: q.day ?? 'ตลอดฤดู',
           years: questYears,
           yearBadge: questYearBadge,
+          location: q.location,
+          description: q.description,
+          conditions: q.conditions,
+          steps: q.steps ?? [],
           reward: q.reward,
           missable: q.missable,
         });

@@ -9,6 +9,8 @@ import {
   Cake,
   Calendar as CalendarIcon,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Circle,
   Clock,
   Compass,
@@ -104,6 +106,9 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
   const [completedIds, setCompletedIds] = useState<Record<string, boolean>>({});
   const [dayNotes, setDayNotes] = useState<Record<string, string[]>>({});
   const [noteInput, setNoteInput] = useState('');
+  const [expandedHighlightIds, setExpandedHighlightIds] = useState<
+    Record<string, boolean>
+  >({});
 
   const checklistStorageKey = `wiki-moon-checklist-${gameSlug}`;
   const currentDateStorageKey = `wiki-moon-current-date-${gameSlug}`;
@@ -1192,14 +1197,19 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
 
       {/* Season-wide Events Summary */}
       {seasonHighlights.length > 0 && (
-        <section className="almanac-card p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-bold text-base text-[#3b2614] flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#8f4f05]" />
-              <span>
-                สรุปอีเวนต์ที่เกิดได้หลายวันใน{formatThaiSeason(season)}
-              </span>
-            </h3>
+        <section className="almanac-card p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-bold text-base sm:text-lg text-[#3b2614] flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#8f4f05]" />
+                <span>
+                  สรุปอีเวนต์ที่เกิดได้หลายวันใน{formatThaiSeason(season)} ({seasonHighlights.length} รายการ)
+                </span>
+              </h3>
+              <p className="text-xs text-[#765638] mt-0.5">
+                รายละเอียดเงื่อนไข สถานที่ และขั้นตอนการทำแบบครบถ้วน พร้อมติ๊ก Checklist ได้ทันที
+              </p>
+            </div>
             <Link
               href={`/games/${gameSlug}/quests`}
               className="text-xs font-bold text-[#4e8d32] hover:underline inline-flex items-center gap-1"
@@ -1208,28 +1218,144 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {seasonHighlights.map((item) => (
-              <div
-                key={item.questId}
-                className="rounded-xl bg-[#f5ecdc] border-2 border-[#cfb289] p-3.5 space-y-1.5"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-bold text-sm text-[#3b2614]">
-                    {item.titleTh}
-                  </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#cfb289] text-[#5c3d22] shrink-0">
-                    {item.yearBadge}
-                  </span>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {seasonHighlights.map((item) => {
+              const typeInfo = QUEST_TYPE_LABELS[item.type];
+              const isDone = Boolean(completedIds[item.questId]);
+              const isExpanded = Boolean(expandedHighlightIds[item.questId]);
+              const condList = splitConditionItems(item.conditions ?? '');
+
+              return (
+                <div
+                  key={item.questId}
+                  className={`rounded-2xl border-2 p-4 space-y-3 transition-all ${
+                    isDone
+                      ? 'bg-[#eef7e4] border-[#6ca346]'
+                      : 'bg-[#f5ecdc] border-[#cfb289]'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${typeInfo.badge}`}
+                        >
+                          {typeInfo.label}
+                        </span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#cfb289] text-[#5c3d22]">
+                          {item.yearBadge}
+                        </span>
+                        {item.missable && (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fbe1e1] text-[#8e1b1b] border border-[#e09393]">
+                            <AlertCircle className="w-2.5 h-2.5" /> พลาดแล้วพลาดเลย
+                          </span>
+                        )}
+                      </div>
+                      <h4
+                        className={`font-bold text-base ${
+                          isDone ? 'line-through text-[#5a7048]' : 'text-[#3b2614]'
+                        }`}
+                      >
+                        {item.titleTh}
+                      </h4>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleCompleted(item.questId)}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-[#bfa27a] hover:border-[#4e8d32] text-[#2f5414] shrink-0 cursor-pointer"
+                    >
+                      {isDone ? (
+                        <>
+                          <CheckCircle2 className="w-3.5 h-3.5 fill-[#4e8d32] text-white" />
+                          <span>ผ่านแล้ว</span>
+                        </>
+                      ) : (
+                        <>
+                          <Circle className="w-3.5 h-3.5 text-[#8b6b49]" />
+                          <span>ติ๊กผ่าน</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {item.description && (
+                    <p className="text-xs text-[#4a311b] leading-relaxed">
+                      {item.description}
+                    </p>
+                  )}
+
+                  <div className="space-y-1 text-xs">
+                    <div className="font-bold text-[#854d0e] flex items-start gap-1.5">
+                      <CalendarIcon className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                      <span>ช่วงเวลา: {item.dayLabel}</span>
+                    </div>
+                    {item.location && (
+                      <div className="font-semibold text-[#2f5414] flex items-start gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>สถานที่: {item.location}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {condList.length > 0 && (
+                    <div className="rounded-xl bg-white/80 border border-[#dfd0b6] p-3 text-xs text-[#5c3d22]">
+                      <div className="font-bold text-[#4c2e16] mb-1">เงื่อนไข:</div>
+                      <ul className="list-disc pl-4 space-y-1">
+                        {condList.map((c, idx) => (
+                          <li key={idx}>{c}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  <div className="rounded-xl bg-[#fef4d8] border border-[#e2c275] p-2.5 text-xs text-[#854d0e] flex items-start gap-1.5">
+                    <Gift className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>รางวัล:</strong> {item.reward}
+                    </span>
+                  </div>
+
+                  {item.steps && item.steps.length > 0 && (
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedHighlightIds((prev) => ({
+                            ...prev,
+                            [item.questId]: !prev[item.questId],
+                          }))
+                        }
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#4e8d32] hover:underline cursor-pointer"
+                      >
+                        {isExpanded ? (
+                          <>
+                            <ChevronUp className="w-4 h-4" />
+                            <span>ซ่อนขั้นตอนการทำ</span>
+                          </>
+                        ) : (
+                          <>
+                            <ChevronDown className="w-4 h-4" />
+                            <span>ดูขั้นตอนการทำแบบละเอียด ({item.steps.length} ขั้นตอน)</span>
+                          </>
+                        )}
+                      </button>
+
+                      {isExpanded && (
+                        <ol className="mt-2 list-decimal list-inside space-y-1.5 rounded-xl bg-white border border-[#dfd0b6] p-3 text-xs text-[#4a311b]">
+                          {item.steps.map((step, i) => (
+                            <li key={i} className="leading-relaxed">
+                              {step}
+                            </li>
+                          ))}
+                        </ol>
+                      )}
+                    </div>
+                  )}
                 </div>
-                <div className="text-[11px] font-bold text-[#854d0e]">
-                  {item.dayLabel}
-                </div>
-                <div className="text-xs text-[#6b4c30]">
-                  <strong>รางวัล:</strong> {item.reward}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}

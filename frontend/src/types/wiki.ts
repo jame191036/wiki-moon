@@ -333,6 +333,10 @@ export interface GameCalendarResponse {
       dayLabel: string;
       years: number[];
       yearBadge: string;
+      location: string | null;
+      description: string;
+      conditions: string;
+      steps: string[];
       reward: string;
       missable: boolean;
     }[]
