@@ -15,6 +15,7 @@ import { CommentSection } from '@/components/CommentSection';
 import { ApiErrorState } from '@/components/ApiErrorState';
 import { NpcEmblemIcon, PreferenceIcon } from '@/components/WikiIcons';
 import {
+  formatThaiSeason,
   NPC_ROLE_LABELS,
   PREFERENCE_LABELS,
   SEASON_LABELS,
@@ -104,7 +105,7 @@ export default async function NpcDetailPage({
               </div>
               <div className="font-bold text-sm text-[#3b2614] mt-1">
                 {npc.birthdaySeason && npc.birthdayDay
-                  ? `วันที่ ${npc.birthdayDay} ฤดู${SEASON_LABELS[npc.birthdaySeason].th} (${SEASON_LABELS[npc.birthdaySeason].en} ${npc.birthdayDay})`
+                  ? `วันที่ ${npc.birthdayDay} ${formatThaiSeason(npc.birthdaySeason)} (${SEASON_LABELS[npc.birthdaySeason].en} ${npc.birthdayDay})`
                   : 'ไม่ระบุวันเกิด'}
               </div>
             </div>

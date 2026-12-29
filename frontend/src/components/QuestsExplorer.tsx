@@ -11,7 +11,11 @@ import {
   Search,
 } from 'lucide-react';
 import type { Quest, QuestType, Season } from '@/types/wiki';
-import { QUEST_TYPE_LABELS, SEASON_LABELS } from '@/lib/labels';
+import {
+  QUEST_TYPE_LABELS,
+  SEASON_LABELS,
+  splitConditionItems,
+} from '@/lib/labels';
 import { SeasonIcon } from '@/components/WikiIcons';
 
 interface QuestsExplorerProps {
@@ -232,9 +236,11 @@ export function QuestsExplorer({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     <div className="rounded-xl bg-[#f5ecdc] border border-[#d5bc96] p-3">
                       <div className="font-bold text-[#4c2e16] mb-1">เงื่อนไข:</div>
-                      <div className="text-[#5c3d22] leading-relaxed">
-                        {quest.conditions}
-                      </div>
+                      <ul className="list-disc pl-4 space-y-1 text-[#5c3d22] leading-relaxed">
+                        {splitConditionItems(quest.conditions).map((cond, idx) => (
+                          <li key={idx}>{cond}</li>
+                        ))}
+                      </ul>
                       {quest.location && (
                         <div className="mt-2 flex items-center gap-1 text-[#2f5414] font-bold">
                           <MapPin className="w-3.5 h-3.5" />

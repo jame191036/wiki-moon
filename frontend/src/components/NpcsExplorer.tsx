@@ -4,7 +4,12 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Cake, Heart, MapPin, Search } from 'lucide-react';
 import type { Npc, NpcRole, Season } from '@/types/wiki';
-import { NPC_ROLE_LABELS, PREFERENCE_LABELS, SEASON_LABELS } from '@/lib/labels';
+import {
+  formatThaiSeason,
+  NPC_ROLE_LABELS,
+  PREFERENCE_LABELS,
+  SEASON_LABELS,
+} from '@/lib/labels';
 import { NpcEmblemIcon } from '@/components/WikiIcons';
 
 interface NpcsExplorerProps {
@@ -69,7 +74,7 @@ export function NpcsExplorer({ gameSlug, npcs }: NpcsExplorerProps) {
               <option value="ALL">วันเกิดทุกฤดู</option>
               {(['SPRING', 'SUMMER', 'FALL', 'WINTER'] as Season[]).map((s) => (
                 <option key={s} value={s}>
-                  เกิดฤดู{SEASON_LABELS[s].th} ({SEASON_LABELS[s].en})
+                  เกิด{formatThaiSeason(s)} ({SEASON_LABELS[s].en})
                 </option>
               ))}
             </select>

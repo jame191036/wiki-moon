@@ -20,7 +20,12 @@ import type {
   CalendarSeason,
   GameCalendarResponse,
 } from '@/types/wiki';
-import { QUEST_TYPE_LABELS, SEASON_LABELS } from '@/lib/labels';
+import {
+  formatThaiSeason,
+  QUEST_TYPE_LABELS,
+  SEASON_LABELS,
+  splitConditionItems,
+} from '@/lib/labels';
 import { NpcEmblemIcon, SeasonIcon } from '@/components/WikiIcons';
 
 interface CalendarExplorerProps {
@@ -205,7 +210,7 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
             <div className="font-bold text-base flex items-center gap-2">
               <SeasonIcon season={season} className="w-5 h-5 text-[#f5c451]" />
               <span>
-                ปฏิทินฤดู{SEASON_LABELS[season].th} ({SEASON_LABELS[season].en}) — 30 วัน
+                ปฏิทิน{formatThaiSeason(season)} ({SEASON_LABELS[season].en}) — 30 วัน
               </span>
             </div>
             <span className="text-xs text-[#f3d7ad]">
@@ -330,7 +335,7 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
               <span>{WEEKDAYS_FULL[selectedWeekdayIdx]}</span>
             </div>
             <h2 className="text-xl font-bold text-[#3b2614] mt-0.5">
-              วันที่ {selectedDay} ฤดู{SEASON_LABELS[season].th}
+              วันที่ {selectedDay} {formatThaiSeason(season)}
             </h2>
           </div>
 
@@ -398,6 +403,7 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
               ) : (
                 selectedEvents.map((ev) => {
                   const typeInfo = QUEST_TYPE_LABELS[ev.type];
+                  const conditionList = splitConditionItems(ev.conditions);
                   return (
                     <div
                       key={`${ev.questId}-${selectedDay}`}
@@ -418,16 +424,29 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
                       <div className="font-bold text-sm text-[#3b2614]">
                         {ev.titleTh}
                       </div>
-                      {ev.location && (
-                        <div className="text-xs text-[#2f5414] font-semibold flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 shrink-0" />
-                          <span>{ev.location}</span>
-                        </div>
-                      )}
-                      <div className="text-xs text-[#5c3d22] leading-relaxed">
-                        <strong>เงื่อนไข:</strong> {ev.conditions}
+                      <div className="space-y-1 text-xs">
+                        {ev.dayLabel && (
+                          <div className="text-[#854d0e] font-bold flex items-center gap-1.5">
+                            <CalendarIcon className="w-3.5 h-3.5 shrink-0" />
+                            <span>ช่วงเวลา: {ev.dayLabel}</span>
+                          </div>
+                        )}
+                        {ev.location && (
+                          <div className="text-[#2f5414] font-semibold flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5 shrink-0" />
+                            <span>{ev.location}</span>
+                          </div>
+                        )}
                       </div>
-                      <div className="text-xs text-[#854d0e] bg-white/75 rounded-lg p-2 border border-[#ead294] flex items-start gap-1.5">
+                      <div className="text-xs text-[#5c3d22] leading-relaxed bg-white/60 rounded-lg p-2.5 border border-[#ead8a7]">
+                        <div className="font-bold text-[#4c2e16] mb-1">เงื่อนไข:</div>
+                        <ul className="list-disc pl-4 space-y-1">
+                          {conditionList.map((cond, idx) => (
+                            <li key={idx}>{cond}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="text-xs text-[#854d0e] bg-white/80 rounded-lg p-2 border border-[#ead294] flex items-start gap-1.5">
                         <Gift className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                         <span>{ev.reward}</span>
                       </div>
@@ -492,7 +511,7 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
             <h3 className="font-bold text-base text-[#3b2614] flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-[#8f4f05]" />
               <span>
-                เควสต์และอีเวนต์ที่ทำได้ตลอดฤดู{SEASON_LABELS[season].th}
+                เควสต์และอีเวนต์ที่ทำได้ตลอด{formatThaiSeason(season)}
               </span>
             </h3>
             <Link

@@ -149,3 +149,25 @@ export const LOCATION_CATEGORY_LABELS: Record<LocationCategory, string> = {
   HOUSE: 'บ้านพัก / ช่างไม้',
   SPECIAL: 'สถานที่ลับ',
 };
+
+export function formatThaiSeason(season: Season): string {
+  switch (season) {
+    case 'SPRING':
+      return 'ฤดูใบไม้ผลิ';
+    case 'SUMMER':
+      return 'ฤดูร้อน';
+    case 'FALL':
+      return 'ฤดูใบไม้ร่วง';
+    case 'WINTER':
+      return 'ฤดูหนาว';
+    default:
+      return 'ทุกฤดู';
+  }
+}
+
+export function splitConditionItems(conditions: string): string[] {
+  return conditions
+    .split(/\s+\+\s+|\r?\n/)
+    .map((part) => part.replace(/^[-•*]\s*/, '').trim())
+    .filter(Boolean);
+}
