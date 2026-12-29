@@ -36,6 +36,15 @@ interface CalendarExplorerProps {
 
 const SEASONS: CalendarSeason[] = ['SPRING', 'SUMMER', 'FALL', 'WINTER'];
 
+type YearFilter = 'ALL' | 1 | 2 | 3;
+
+const YEAR_OPTIONS: { key: YearFilter; label: string; hint: string }[] = [
+  { key: 'ALL', label: 'ทุกปี (ปี 1–3)', hint: 'ดูภาพรวมทั้งหมด' },
+  { key: 1, label: 'ปีที่ 1', hint: 'เริ่มเกม + ก่อสร้างสะพาน/บ่อน้ำพุร้อน' },
+  { key: 2, label: 'ปีที่ 2', hint: 'รวมอีเวนต์ปี 1 + ปลดล็อกปี 2' },
+  { key: 3, label: 'ปีที่ 3', hint: 'รวมอีเวนต์ต่อเนื่อง + ประเมิน Party Picture' },
+];
+
 const WEEKDAYS_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 const WEEKDAYS_FULL = [
   'วันอาทิตย์',
@@ -59,6 +68,7 @@ function isGirlPhotoEvent(ev: CalendarEvent): boolean {
 }
 
 export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) {
+  const [selectedYear, setSelectedYear] = useState<YearFilter>('ALL');
   const [season, setSeason] = useState<CalendarSeason>('SPRING');
   const [selectedDay, setSelectedDay] = useState<number>(8);
   const [showBirthdays, setShowBirthdays] = useState(true);
@@ -71,17 +81,35 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
     [calendar.daysPerSeason],
   );
 
+  function matchesSelectedYear(years: number[]) {
+    if (selectedYear === 'ALL') return true;
+    return years.includes(selectedYear);
+  }
+
+  const yearFilteredEvents = useMemo(
+    () => calendar.events.filter((e) => matchesSelectedYear(e.years)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [calendar.events, selectedYear],
+  );
+
   const seasonBirthdays = useMemo(
     () => calendar.birthdays.filter((b) => b.season === season),
     [calendar.birthdays, season],
   );
 
   const seasonEvents = useMemo(
-    () => calendar.events.filter((e) => e.season === season),
-    [calendar.events, season],
+    () => yearFilteredEvents.filter((e) => e.season === season),
+    [yearFilteredEvents, season],
   );
 
-  const seasonHighlights = calendar.seasonalHighlights[season] ?? [];
+  const seasonHighlights = useMemo(
+    () =>
+      (calendar.seasonalHighlights[season] ?? []).filter((h) =>
+        matchesSelectedYear(h.years),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [calendar.seasonalHighlights, season, selectedYear],
+  );
 
   function getWeekdayIndex(day: number) {
     // In Harvest Moon 64: Day 1 = Sunday (0), Day 2 = Monday (1), ..., Day 7 = Saturday (6)
@@ -122,7 +150,7 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
     setSeason(nextSeason);
     const firstFixedDay =
       [
-        ...calendar.events
+        ...yearFilteredEvents
           .filter((e) => e.season === nextSeason && e.scope === 'FIXED')
           .map((e) => e.day),
         ...calendar.birthdays
@@ -153,6 +181,9 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
             className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${typeInfo.badge}`}
           >
             {typeInfo.label}
+          </span>
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#efe2ca] text-[#4c2e16] border border-[#cfb289]">
+            {ev.yearBadge}
           </span>
           {ev.scope === 'WINDOW' && (
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#214b7a] border border-[#9dbfe3]">
@@ -223,15 +254,44 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
 
   return (
     <div className="space-y-6">
-      {/* Season Ribbon Tabs & Layer Toggles */}
+      {/* Year Selector + Season Ribbon Tabs & Layer Toggles */}
       <div className="almanac-card p-4 sm:p-5 space-y-4">
+        {/* Year Selector */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-dashed border-[#e3d2b6]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-[#5c3d22] mr-1">
+              เลือกปีที่กำลังเล่น:
+            </span>
+            {YEAR_OPTIONS.map((opt) => {
+              const active = selectedYear === opt.key;
+              return (
+                <button
+                  key={String(opt.key)}
+                  type="button"
+                  onClick={() => setSelectedYear(opt.key)}
+                  className={`px-3.5 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#4e8d32] border-[#2f5414] text-white shadow-[2px_2px_0px_#2f5414]'
+                      : 'bg-[#fffaf0] border-[#cfb289] text-[#5c3d22] hover:border-[#5c3d22] hover:bg-[#fef4d8]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="text-xs font-semibold text-[#765638]">
+            {YEAR_OPTIONS.find((o) => o.key === selectedYear)?.hint}
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {SEASONS.map((s) => {
             const info = SEASON_LABELS[s];
             const active = season === s;
             const bCount = calendar.birthdays.filter((b) => b.season === s).length;
             const eCount = new Set(
-              calendar.events.filter((e) => e.season === s).map((e) => e.questId),
+              yearFilteredEvents.filter((e) => e.season === s).map((e) => e.questId),
             ).size;
 
             return (
@@ -330,7 +390,8 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
             <div className="font-bold text-base flex items-center gap-2">
               <SeasonIcon season={season} className="w-5 h-5 text-[#f5c451]" />
               <span>
-                ปฏิทิน{formatThaiSeason(season)} ({SEASON_LABELS[season].en}) — 30 วัน
+                ปฏิทิน{formatThaiSeason(season)} ({SEASON_LABELS[season].en}) —{' '}
+                {selectedYear === 'ALL' ? 'ทุกปี' : `ปีที่ ${selectedYear}`} (30 วัน)
               </span>
             </div>
             <span className="text-xs text-[#f3d7ad]">
@@ -527,6 +588,11 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
             </div>
             <h2 className="text-xl font-bold text-[#3b2614] mt-0.5">
               วันที่ {selectedDay} {formatThaiSeason(season)}
+              {selectedYear !== 'ALL' && (
+                <span className="ml-2 text-xs font-bold px-2 py-0.5 rounded-full bg-[#4e8d32] text-white align-middle">
+                  ปีที่ {selectedYear}
+                </span>
+              )}
             </h2>
           </div>
 
@@ -684,6 +750,9 @@ export function CalendarExplorer({ gameSlug, calendar }: CalendarExplorerProps) 
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-bold text-sm text-[#3b2614]">
                     {item.titleTh}
+                  </span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#cfb289] text-[#5c3d22] shrink-0">
+                    {item.yearBadge}
                   </span>
                 </div>
                 <div className="text-[11px] font-bold text-[#854d0e]">

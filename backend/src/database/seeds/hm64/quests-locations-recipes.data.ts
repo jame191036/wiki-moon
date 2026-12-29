@@ -9,6 +9,7 @@ export interface CalendarSlotSeed {
   season: Exclude<Season, Season.ALL>;
   days: number[];
   scope: 'FIXED' | 'WINDOW';
+  years?: number[];
   note?: string;
 }
 
@@ -29,6 +30,7 @@ export interface QuestSeed {
   relatedNpcSlug?: string;
   relatedItemSlug?: string;
   metadata?: {
+    years?: number[];
     calendarSlots?: CalendarSlotSeed[];
     [key: string]: unknown;
   };
@@ -103,6 +105,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     description: 'เทศกาลเปิดศักราชใหม่ของหมู่บ้านฟลาวเวอร์บัด มีกิจกรรมดวลเหล้าสุดฮาประจำปี',
     missable: false,
     sortOrder: 1,
+    metadata: {
+      years: [2, 3],
+    },
   },
   {
     slug: 'festival-sowing',
@@ -452,6 +457,7 @@ export const HM64_QUESTS: QuestSeed[] = [
     sortOrder: 19,
     relatedNpcSlug: 'doug',
     metadata: {
+      years: [1],
       calendarSlots: [
         {
           season: Season.SPRING,
@@ -460,6 +466,7 @@ export const HM64_QUESTS: QuestSeed[] = [
             ...GREEN_RANCH_CLOSED_DAYS,
           ]),
           scope: 'WINDOW',
+          years: [1],
           note: 'รับลูกม้าฟรีที่ Green Ranch (ปีที่ 1)',
         },
       ],
@@ -524,11 +531,13 @@ export const HM64_QUESTS: QuestSeed[] = [
     sortOrder: 22,
     relatedNpcSlug: 'elli',
     metadata: {
+      years: [2],
       calendarSlots: [
         {
           season: Season.SPRING,
           days: rangeDays(1, 30, SPRING_FESTIVAL_DAYS),
           scope: 'WINDOW',
+          years: [2],
           note: 'ระวังอีเวนต์คุณยายเอลเลน (ปีที่ 2)',
         },
       ],
@@ -555,11 +564,13 @@ export const HM64_QUESTS: QuestSeed[] = [
     sortOrder: 23,
     relatedNpcSlug: 'karen',
     metadata: {
+      years: [1, 2],
       calendarSlots: [
         {
           season: Season.FALL,
           days: rangeDays(1, 30, FALL_FESTIVAL_DAYS),
           scope: 'WINDOW',
+          years: [1, 2],
           note: 'กอบกู้ไร่องุ่นคาเรน (Door to Heaven)',
         },
       ],
@@ -584,17 +595,20 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: true,
     sortOrder: 24,
     metadata: {
+      years: [1],
       calendarSlots: [
         {
           season: Season.FALL,
           days: [22],
           scope: 'FIXED',
+          years: [1],
           note: 'ช่างไม้มาชวนสร้างสะพาน (ปีที่ 1)',
         },
         {
           season: Season.FALL,
           days: [23, 24, 25, 26, 27],
           scope: 'FIXED',
+          years: [1],
           note: 'ทำงานสร้างสะพาน 1,000G/วัน (ปีที่ 1)',
         },
       ],
@@ -620,23 +634,27 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: true,
     sortOrder: 25,
     metadata: {
+      years: [1],
       calendarSlots: [
         {
           season: Season.WINTER,
           days: [8],
           scope: 'FIXED',
+          years: [1],
           note: 'แผ่นดินไหวเปิดตาน้ำพุร้อน (ปีที่ 1)',
         },
         {
           season: Season.WINTER,
           days: [11],
           scope: 'FIXED',
+          years: [1],
           note: 'ช่างไม้มาชวนสร้างบ่อน้ำพุร้อน (ปีที่ 1)',
         },
         {
           season: Season.WINTER,
           days: [12, 13, 14, 15, 16],
           scope: 'FIXED',
+          years: [1],
           note: 'ทำงานสร้างบ่อน้ำพุร้อน 1,000G/วัน + รูป #7',
         },
       ],
@@ -840,6 +858,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     missable: false,
     sortOrder: 34,
     relatedItemSlug: 'power-berry',
+    metadata: {
+      years: [2, 3],
+    },
   },
   {
     slug: 'pb-10-kappa-red',
@@ -1202,17 +1223,20 @@ export const HM64_QUESTS: QuestSeed[] = [
     sortOrder: 51,
     relatedNpcSlug: 'popuri',
     metadata: {
+      years: [2, 3],
       calendarSlots: [
         {
           season: Season.SPRING,
           days: [25, 26, 27, 28, 29, 30],
           scope: 'FIXED',
+          years: [2, 3],
           note: 'โปปุริ: ซื้อ/ปลูกเมล็ด Blue Mist (ปีที่ 2+)',
         },
         {
           season: Season.SUMMER,
           days: rangeDays(1, 30, SUMMER_FESTIVAL_DAYS),
           scope: 'WINDOW',
+          years: [2, 3],
           note: 'โปปุริ: ดอก Blue Mist บาน & ผีเสื้อมรกต (ปีที่ 2+)',
         },
       ],
@@ -1238,6 +1262,9 @@ export const HM64_QUESTS: QuestSeed[] = [
     description: 'บททดสอบสูงสุดของชาวไร่ Harvest Moon 64 ที่ท้าทายและภูมิใจที่สุด!',
     missable: true,
     sortOrder: 52,
+    metadata: {
+      years: [3],
+    },
   },
 ];
 

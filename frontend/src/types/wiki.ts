@@ -281,6 +281,8 @@ export interface CalendarEvent {
   day: number;
   dayLabel: string;
   scope: 'FIXED' | 'WINDOW';
+  years: number[];
+  yearBadge: string;
   slotNote: string | null;
   relatedNpcNameTh: string | null;
   relatedNpcSlug: string | null;
@@ -315,6 +317,8 @@ export interface GameCalendarResponse {
       titleEn: string;
       type: QuestType;
       dayLabel: string;
+      years: number[];
+      yearBadge: string;
       reward: string;
       missable: boolean;
     }[]

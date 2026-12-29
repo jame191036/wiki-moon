@@ -40,6 +40,8 @@ export interface CalendarEvent {
   day: number;
   dayLabel: string;
   scope: 'FIXED' | 'WINDOW';
+  years: number[];
+  yearBadge: string;
   slotNote: string | null;
   relatedNpcNameTh: string | null;
   relatedNpcSlug: string | null;
@@ -53,6 +55,7 @@ interface MetadataCalendarSlot {
   season: CalendarSeason;
   days: number[];
   scope?: 'FIXED' | 'WINDOW';
+  years?: number[];
   note?: string;
 }
 
@@ -209,6 +212,8 @@ export class GamesService {
         titleEn: string;
         type: string;
         dayLabel: string;
+        years: number[];
+        yearBadge: string;
         reward: string;
         missable: boolean;
       }[]
@@ -220,9 +225,16 @@ export class GamesService {
     };
 
     for (const q of quests) {
+      const questYears = this.extractYears(q.metadata);
+      const questYearBadge = this.formatYearBadge(questYears);
       const explicitSlots = this.extractMetadataCalendarSlots(q.metadata);
       if (explicitSlots.length > 0) {
         for (const slot of explicitSlots) {
+          const slotYears =
+            Array.isArray(slot.years) && slot.years.length > 0
+              ? slot.years
+              : questYears;
+          const slotYearBadge = this.formatYearBadge(slotYears);
           for (const d of slot.days) {
             if (d < 1 || d > 30) continue;
             events.push({
@@ -235,6 +247,8 @@ export class GamesService {
               day: d,
               dayLabel: q.day ?? '',
               scope: slot.scope ?? 'FIXED',
+              years: slotYears,
+              yearBadge: slotYearBadge,
               slotNote: slot.note ?? null,
               relatedNpcNameTh: q.relatedNpc?.nameTh ?? null,
               relatedNpcSlug: q.relatedNpc?.slug ?? null,
@@ -245,7 +259,6 @@ export class GamesService {
             });
           }
         }
-        // Also list multi-day window events in seasonal highlights for quick scanning
         const windowSeasons = new Set(
           explicitSlots
             .filter((s) => s.scope === 'WINDOW')
@@ -259,6 +272,8 @@ export class GamesService {
             titleEn: q.titleEn,
             type: q.type,
             dayLabel: q.day ?? 'หลายวันในฤดูนี้',
+            years: questYears,
+            yearBadge: questYearBadge,
             reward: q.reward,
             missable: q.missable,
           });
@@ -279,6 +294,8 @@ export class GamesService {
             day: slot.day,
             dayLabel: q.day ?? '',
             scope: 'FIXED',
+            years: questYears,
+            yearBadge: questYearBadge,
             slotNote: null,
             relatedNpcNameTh: q.relatedNpc?.nameTh ?? null,
             relatedNpcSlug: q.relatedNpc?.slug ?? null,
@@ -296,6 +313,8 @@ export class GamesService {
           titleEn: q.titleEn,
           type: q.type,
           dayLabel: q.day ?? 'ตลอดฤดู',
+          years: questYears,
+          yearBadge: questYearBadge,
           reward: q.reward,
           missable: q.missable,
         });
@@ -347,6 +366,25 @@ export class GamesService {
       throw new NotFoundException(`ไม่พบเกม ID '${id}'`);
     }
     return { deleted: true };
+  }
+
+  private extractYears(
+    metadata: Record<string, unknown> | null | undefined,
+  ): number[] {
+    if (metadata && Array.isArray(metadata.years) && metadata.years.length > 0) {
+      return (metadata.years as unknown[])
+        .map(Number)
+        .filter((n) => Number.isInteger(n) && n >= 1)
+        .sort((a, b) => a - b);
+    }
+    return [1, 2, 3];
+  }
+
+  private formatYearBadge(years: number[]): string {
+    if (years.length >= 3) return 'ทุกปี (ปี 1+)';
+    if (years.length === 1) return `เฉพาะปีที่ ${years[0]}`;
+    if (years[0] === 2 && years[years.length - 1] === 3) return 'ปีที่ 2 เป็นต้นไป';
+    return `ปีที่ ${years[0]}–${years[years.length - 1]}`;
   }
 
   private extractMetadataCalendarSlots(
