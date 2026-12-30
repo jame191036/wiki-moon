@@ -24,6 +24,15 @@ import {
   HM64_QUESTS,
   HM64_RECIPES,
 } from './seeds/hm64/quests-locations-recipes.data';
+import {
+  HMBTN_GAME,
+  HMBTN_GUIDES,
+  HMBTN_ITEMS,
+  HMBTN_LOCATIONS,
+  HMBTN_NPCS,
+  HMBTN_QUESTS,
+  HMBTN_RECIPES,
+} from './seeds/hmbtn/btn.data';
 
 async function runSeed() {
   const databaseUrl = process.env.DATABASE_URL;
@@ -312,8 +321,123 @@ async function runSeed() {
     console.log(`💬 Seeded Sample Comments: ${HM64_COMMENTS.length} กระทู้`);
   }
 
+  // =========================================================================
+  // GAME #2: Harvest Moon: Back to Nature (PS1 — Mineral Town)
+  // =========================================================================
+  let btnGame = await gameRepo.findOne({ where: { slug: HMBTN_GAME.slug } });
+  if (btnGame) {
+    Object.assign(btnGame, HMBTN_GAME);
+    btnGame = await gameRepo.save(btnGame);
+  } else {
+    btnGame = await gameRepo.save(gameRepo.create(HMBTN_GAME));
+  }
+  console.log(`🌾 Seeded Game #2: ${btnGame.titleEn}`);
+
+  // BtN Guides
+  const existingBtnGuides = await guideRepo.find({ where: { gameId: btnGame.id } });
+  const btnGuideMap = new Map(existingBtnGuides.map((g) => [g.slug, g]));
+  await guideRepo.save(
+    HMBTN_GUIDES.map((g) => {
+      const ex = btnGuideMap.get(g.slug);
+      return ex
+        ? Object.assign(ex, { ...g, linkedRoute: g.linkedRoute ?? null })
+        : guideRepo.create({ ...g, linkedRoute: g.linkedRoute ?? null, gameId: btnGame.id });
+    }),
+  );
+
+  // BtN Items
+  const existingBtnItems = await itemRepo.find({ where: { gameId: btnGame.id } });
+  const btnItemMap = new Map(existingBtnItems.map((i) => [i.slug, i]));
+  const savedBtnItems = await itemRepo.save(
+    HMBTN_ITEMS.map((i) => {
+      const ex = btnItemMap.get(i.slug);
+      return ex ? Object.assign(ex, i) : itemRepo.create({ ...i, gameId: btnGame.id });
+    }),
+  );
+  const btnItemBySlug = new Map(savedBtnItems.map((i) => [i.slug, i]));
+
+  // BtN NPCs & Preferences
+  const existingBtnNpcs = await npcRepo.find({ where: { gameId: btnGame.id } });
+  const btnNpcMap = new Map(existingBtnNpcs.map((n) => [n.slug, n]));
+  const savedBtnNpcs = await npcRepo.save(
+    HMBTN_NPCS.map(({ preferences: _p, ...fields }) => {
+      const ex = btnNpcMap.get(fields.slug);
+      return ex ? Object.assign(ex, fields) : npcRepo.create({ ...fields, gameId: btnGame.id });
+    }),
+  );
+  const btnNpcBySlug = new Map(savedBtnNpcs.map((n) => [n.slug, n]));
+  const btnNpcIds = savedBtnNpcs.map((n) => n.id);
+  const existingBtnPrefs =
+    btnNpcIds.length > 0
+      ? await prefRepo.find({ where: { npcId: In(btnNpcIds) } })
+      : [];
+  const btnPrefMap = new Map(existingBtnPrefs.map((p) => [`${p.npcId}:${p.itemId}`, p]));
+  const btnPrefsToSave: NpcItemPreference[] = [];
+  for (const nData of HMBTN_NPCS) {
+    const npc = btnNpcBySlug.get(nData.slug);
+    if (!npc) continue;
+    for (const pData of nData.preferences) {
+      const item = btnItemBySlug.get(pData.itemSlug);
+      if (!item) continue;
+      const key = `${npc.id}:${item.id}`;
+      const ex = btnPrefMap.get(key);
+      if (ex) {
+        ex.level = pData.level;
+        ex.note = pData.note ?? null;
+        btnPrefsToSave.push(ex);
+      } else {
+        btnPrefsToSave.push(
+          prefRepo.create({
+            npcId: npc.id,
+            itemId: item.id,
+            level: pData.level,
+            note: pData.note ?? null,
+          }),
+        );
+      }
+    }
+  }
+  await prefRepo.save(btnPrefsToSave);
+
+  // BtN Quests
+  const existingBtnQuests = await questRepo.find({ where: { gameId: btnGame.id } });
+  const btnQuestMap = new Map(existingBtnQuests.map((q) => [q.slug, q]));
+  await questRepo.save(
+    HMBTN_QUESTS.map(({ relatedNpcSlug: _rn, relatedItemSlug: _ri, ...qFields }) => {
+      const ex = btnQuestMap.get(qFields.slug);
+      return ex
+        ? Object.assign(ex, { ...qFields, metadata: qFields.metadata ?? {} })
+        : questRepo.create({ ...qFields, metadata: qFields.metadata ?? {}, gameId: btnGame.id });
+    }),
+  );
+
+  // BtN Locations
+  const existingBtnLocs = await locationRepo.find({ where: { gameId: btnGame.id } });
+  const btnLocMap = new Map(existingBtnLocs.map((l) => [l.slug, l]));
+  await locationRepo.save(
+    HMBTN_LOCATIONS.map((l) => {
+      const ex = btnLocMap.get(l.slug);
+      return ex ? Object.assign(ex, l) : locationRepo.create({ ...l, gameId: btnGame.id });
+    }),
+  );
+
+  // BtN Recipes
+  const existingBtnRecs = await recipeRepo.find({ where: { gameId: btnGame.id } });
+  const btnRecMap = new Map(existingBtnRecs.map((r) => [r.slug, r]));
+  await recipeRepo.save(
+    HMBTN_RECIPES.map((r) => {
+      const ex = btnRecMap.get(r.slug);
+      return ex
+        ? Object.assign(ex, { ...r, notes: r.notes ?? null })
+        : recipeRepo.create({ ...r, notes: r.notes ?? null, gameId: btnGame.id });
+    }),
+  );
+  console.log(
+    `📘 Seeded BtN: ${HMBTN_GUIDES.length} บท, ${savedBtnItems.length} ไอเทม, ${savedBtnNpcs.length} NPC, ${HMBTN_QUESTS.length} เควสต์, ${HMBTN_LOCATIONS.length} สถานที่, ${HMBTN_RECIPES.length} สูตร`,
+  );
+
   await dataSource.destroy();
-  console.log('🎉 Seed ข้อมูล Harvest Moon 64 เสร็จสมบูรณ์!');
+  console.log('🎉 Seed ข้อมูลทุกเกมใน Wiki Moon เสร็จสมบูรณ์!');
 }
 
 runSeed().catch((err) => {

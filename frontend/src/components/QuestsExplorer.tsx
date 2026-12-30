@@ -233,6 +233,17 @@ export function QuestsExplorer({
 
                   <p className="text-sm text-[#4a311b]">{quest.description}</p>
 
+                  {quest.imageUrl && (
+                    <div className="rounded-xl overflow-hidden border-2 border-[#bfa27a] bg-[#f5ecdc] max-w-sm">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={quest.imageUrl}
+                        alt={quest.titleTh}
+                        className="w-full h-44 object-cover"
+                      />
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     <div className="rounded-xl bg-[#f5ecdc] border border-[#d5bc96] p-3">
                       <div className="font-bold text-[#4c2e16] mb-1">เงื่อนไข:</div>

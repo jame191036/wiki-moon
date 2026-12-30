@@ -78,8 +78,17 @@ export default async function NpcDetailPage({
         {/* Profile Almanac Card */}
         <div className="almanac-card-deep p-6 sm:p-8 space-y-5">
           <div className="flex flex-wrap items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#fde7ee] via-[#fef4d8] to-[#e6f3d8] border-2 border-[#5c3d22] text-[#7b4f2b] flex items-center justify-center shrink-0">
-              <NpcEmblemIcon slug={npc.slug} role={npc.role} className="w-8 h-8" />
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#fde7ee] via-[#fef4d8] to-[#e6f3d8] border-2 border-[#5c3d22] text-[#7b4f2b] flex items-center justify-center shrink-0 overflow-hidden">
+              {npc.imageUrl ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={npc.imageUrl}
+                  alt={npc.nameTh}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <NpcEmblemIcon slug={npc.slug} role={npc.role} className="w-8 h-8" />
+              )}
             </div>
             <div>
               <span

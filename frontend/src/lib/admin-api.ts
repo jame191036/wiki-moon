@@ -441,3 +441,62 @@ export async function adminDeleteApiKey(id: string) {
     method: 'DELETE',
   });
 }
+
+// =========================================================================
+// Media Upload (Supabase Storage / Local Fallback)
+// =========================================================================
+export async function adminGetMediaStatus(): Promise<{
+  provider: 'supabase' | 'local';
+  bucket: string;
+  maxSizeMb: number;
+  allowedTypes: string[];
+}> {
+  return adminFetch('/media/status');
+}
+
+export async function adminUploadImage(
+  file: File,
+  folder: 'games' | 'npcs' | 'items' | 'quests' | 'general' = 'general',
+): Promise<{
+  url: string;
+  path: string;
+  provider: 'supabase' | 'local';
+  size: number;
+  mimeType: string;
+}> {
+  const token = getAdminToken();
+  if (!token) {
+    throw new Error('กรุณาเข้าสู่ระบบแอดมินก่อนอัปโหลดรูปภาพ');
+  }
+
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('folder', folder);
+
+  const res = await fetch(`${CLIENT_PROXY_BASE_URL}/media/upload`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  if (res.status === 401) {
+    clearAdminToken();
+    throw new Error('เซสชันหมดอายุ กรุณาเข้าสู่ระบบแอดมินใหม่');
+  }
+
+  if (!res.ok) {
+    let message = `อัปโหลดไม่สำเร็จ (${res.status})`;
+    try {
+      const json = (await res.json()) as { message?: string | string[] };
+      if (Array.isArray(json.message)) message = json.message.join(', ');
+      else if (typeof json.message === 'string') message = json.message;
+    } catch {
+      // ignore json parse error
+    }
+    throw new Error(message);
+  }
+
+  return res.json();
+}

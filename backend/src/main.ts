@@ -2,11 +2,16 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import * as express from 'express';
+import * as path from 'path';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
+
+  // Serve local uploaded images when Supabase Storage is not configured yet
+  app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
 
   const corsOrigin = configService.get<string>(
     'CORS_ORIGIN',

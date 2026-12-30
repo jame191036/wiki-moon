@@ -2,8 +2,10 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BookOpen,
+  Calculator,
   Calendar,
   ExternalLink,
+  Fish,
   Gamepad2,
   MapPin,
   Package,
@@ -95,6 +97,24 @@ export default async function GameDashboardPage({
       icon: Utensils,
       badge: 'bg-[#fde8d7] text-[#943d11] border-[#e3a87b]',
     },
+    {
+      href: `/games/${game.slug}/fishing`,
+      title: 'คู่มือตกปลา & ปลาในตำนาน',
+      desc: 'จุดตกปลา เวลาที่เจอ วิธีรับเบ็ด เงื่อนไขกัปปะ และสมุดติ๊กสะสมปลา',
+      count: null,
+      countUnit: 'คู่มือ',
+      icon: Fish,
+      badge: 'bg-[#e3f1fa] text-[#1d5478] border-[#9ec5df]',
+    },
+    {
+      href: `/games/${game.slug}/tools`,
+      title: 'เครื่องมือคำนวณ & สำรองข้อมูล',
+      desc: 'วิเคราะห์กำไรพืชผักต่อวัน ประเมินฉากจบ และ Export/Import ข้อมูลส่วนตัว',
+      count: null,
+      countUnit: 'เครื่องมือ',
+      icon: Calculator,
+      badge: 'bg-[#e6f3d8] text-[#2f5414] border-[#9fc478]',
+    },
   ];
 
   return (
@@ -108,6 +128,16 @@ export default async function GameDashboardPage({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* Almanac Game Header Card */}
         <section className="almanac-card-deep overflow-hidden">
+          {(game.bannerImage || game.coverImage) && (
+            <div className="h-44 sm:h-52 w-full overflow-hidden border-b-2 border-[#4c2e16] bg-[#5c3d22]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={game.bannerImage || game.coverImage || ''}
+                alt={game.titleEn}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
           <div className="bg-[#7b4f2b] border-b-2 border-[#4c2e16] px-6 py-5 text-[#fff8eb]">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#f6deb7] mb-2">
               <span className="inline-flex items-center gap-1.5 bg-[#5c3d22] border border-[#4c2e16] px-2.5 py-0.5 rounded-full font-bold">
@@ -249,7 +279,7 @@ export default async function GameDashboardPage({
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#efe2ca] border border-[#cfb289] text-[#4c2e16]">
-                      {card.count} {card.countUnit}
+                      {card.count !== null ? `${card.count} ${card.countUnit}` : card.countUnit}
                     </span>
                   </div>
                   <div>

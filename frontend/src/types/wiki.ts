@@ -134,6 +134,7 @@ export interface Item {
   obtainMethod: string;
   description: string;
   imageUrl: string | null;
+  metadata?: Record<string, unknown>;
   npcPreferences?: NpcPreferenceItem[];
 }
 
@@ -182,6 +183,7 @@ export interface Quest {
   sortOrder: number;
   relatedNpc?: Npc | null;
   relatedItem?: Item | null;
+  imageUrl?: string | null;
 }
 
 export interface GameLocation {

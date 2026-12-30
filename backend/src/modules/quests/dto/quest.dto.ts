@@ -95,6 +95,12 @@ export class CreateQuestDto {
   @IsUUID()
   relatedItemId?: string;
 
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  imageUrl?: string;
+
   @ApiPropertyOptional({ type: Object })
   @IsOptional()
   @IsObject()

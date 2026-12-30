@@ -215,8 +215,20 @@ function ItemRow({
         } hover:bg-[#fef4d8] transition-colors cursor-pointer`}
       >
         <td className="py-3.5 px-4">
-          <div className="font-bold text-[#3b2614]">{item.nameTh}</div>
-          <div className="text-xs text-[#765638]">{item.nameEn}</div>
+          <div className="flex items-center gap-2.5">
+            {item.imageUrl && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={item.imageUrl}
+                alt={item.nameTh}
+                className="w-9 h-9 rounded-lg object-cover border border-[#bfa27a] bg-white shrink-0"
+              />
+            )}
+            <div>
+              <div className="font-bold text-[#3b2614]">{item.nameTh}</div>
+              <div className="text-xs text-[#765638]">{item.nameEn}</div>
+            </div>
+          </div>
         </td>
         <td className="py-3.5 px-3">
           <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-[#efe2ca] border border-[#cfb289] text-[#5c3d22] font-semibold">

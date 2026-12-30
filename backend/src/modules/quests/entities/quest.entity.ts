@@ -77,6 +77,9 @@ export class Quest extends BaseEntity {
   @JoinColumn({ name: 'related_item_id' })
   relatedItem: Item | null;
 
+  @Column({ name: 'image_url', type: 'varchar', length: 500, nullable: true })
+  imageUrl: string | null;
+
   @Column({ type: 'jsonb', default: {} })
   metadata: Record<string, unknown>;
 }

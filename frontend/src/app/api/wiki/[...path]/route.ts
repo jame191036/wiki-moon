@@ -34,21 +34,24 @@ async function proxyRequest(
   if (forwardedFor) headers.set('x-forwarded-for', forwardedFor);
 
   const hasBody = !['GET', 'HEAD'].includes(req.method.toUpperCase());
-  const body = hasBody ? await req.text() : undefined;
+  const bodyBuffer = hasBody ? await req.arrayBuffer() : undefined;
 
   try {
     const upstream = await fetch(targetUrl, {
       method: req.method,
       headers,
-      body: hasBody && body ? body : undefined,
+      body:
+        hasBody && bodyBuffer && bodyBuffer.byteLength > 0
+          ? bodyBuffer
+          : undefined,
       cache: 'no-store',
     });
 
-    const responseText = await upstream.text();
+    const responseBuffer = await upstream.arrayBuffer();
     const resContentType =
       upstream.headers.get('content-type') || 'application/json';
 
-    return new NextResponse(responseText, {
+    return new NextResponse(responseBuffer, {
       status: upstream.status,
       headers: {
         'content-type': resContentType,

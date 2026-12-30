@@ -486,7 +486,7 @@ export const HM64_ITEMS: ItemSeed[] = [
   },
 
   // =========================================================================
-  // 5. ปลา (Fish)
+  // 5. ปลา & ของที่ตกได้ (Fish & Catches)
   // =========================================================================
   {
     slug: 'small-fish',
@@ -498,9 +498,18 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: 30,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขาหรือชายหาด',
+    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขา แม่น้ำ หรือท่าเรือชายหาด',
     description:
-      'ใช้โยนลงบึงบนภูเขาให้กัปปะ (Kappa) เพื่อรับ Blue Power Berry!',
+      'ปลาขนาดเล็ก (30G) ให้อาหารสุนัขได้ และใช้โยนลงบึงข้างเต็นท์ชาวประมง (09:00–17:00 น. วันแดดออก) ให้กัปปะ (Kappa) เพื่อรับ Blue Power Berry!',
+    metadata: {
+      isKingFish: false,
+      isTrash: false,
+      spots: ['บึงบนภูเขา (Fisherman Pond)', 'แม่น้ำบนภูเขา (Mountain River)', 'ท่าเรือชายหาด (Beach Pier)'],
+      timeWindow: 'ตลอดวัน (ดีที่สุด 06:00–10:00 และ 16:00–20:00 น.)',
+      weather: 'วันแดดออก / ไม่มีพายุ (ฤดูหนาวบึงแข็ง ให้ตกที่ชายหาด)',
+      rod: 'เบ็ดตกปลา (รับฟรีจากเกร็กที่เต็นท์ริมบึง)',
+      uses: ['โยนให้กัปปะ (09:00–17:00) รับ Blue Power Berry', 'วางใส่ชามให้อาหารสุนัข', 'ขายได้ 30G'],
+    },
   },
   {
     slug: 'medium-fish',
@@ -512,9 +521,18 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: 100,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขาหรือชายหาด',
+    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขา แม่น้ำ หรือท่าเรือชายหาด',
     description:
-      'เอลลี่ชอบมาก ใช้โยนให้กัปปะรับ Blue Power Berry และมอบให้ลูกมือช่างไม้เพื่อปลดล็อกสูตร Grilled Trout with Cheese',
+      'ปลาขนาดกลาง (100G) เอลลี่ชอบมาก ใช้โยนให้กัปปะรับ Blue Power Berry และมอบให้ลูกมือช่างไม้ (เป็นของขวัญชิ้นแรกของวัน) เพื่อปลดล็อกสูตร Grilled Trout with Cheese',
+    metadata: {
+      isKingFish: false,
+      isTrash: false,
+      spots: ['บึงบนภูเขา (Fisherman Pond)', 'แม่น้ำบนภูเขา (Mountain River)', 'ท่าเรือชายหาด (Beach Pier)'],
+      timeWindow: 'ตลอดวัน (ดีที่สุด 06:00–10:00 และ 16:00–20:00 น.)',
+      weather: 'วันแดดออก / ไม่มีพายุ (ฤดูหนาวตกที่ชายหาดเท่านั้น)',
+      rod: 'เบ็ดตกปลา (Fishing Rod)',
+      uses: ['มอบให้ลูกมือช่างไม้รับสูตร #14 Grilled Trout with Cheese', 'โยนให้กัปปะรับ Blue Power Berry', 'ของขวัญชั้นดีสำหรับเอลลี่ / ขายได้ 100G'],
+    },
   },
   {
     slug: 'large-fish',
@@ -526,9 +544,64 @@ export const HM64_ITEMS: ItemSeed[] = [
     sellPrice: 180,
     growthDays: null,
     regrowDays: null,
-    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขาหรือชายหาด',
+    obtainMethod: 'ตกด้วยเบ็ดตกปลาที่บึงบนภูเขา แม่น้ำ หรือท่าเรือชายหาด',
     description:
-      'ปลาขนาดใหญ่ราคาดี (180G) เอลลี่ชอบมาก ใช้โยนให้กัปปะรับ Power Berry #10 และให้ชาวประมงรับสูตร Fried Char!',
+      'ปลาขนาดใหญ่ราคาดีที่สุด (180G) เอลลี่ชอบมาก ใช้โยนลงบึงให้กัปปะ (09:00–17:00 น.) รับ Power Berry #10 และมอบให้ชาวประมงเกร็กเพื่อรับสูตร Fried Char!',
+    metadata: {
+      isKingFish: false,
+      isTrash: false,
+      spots: ['ท่าเรือชายหาด (Beach Pier)', 'แม่น้ำบนภูเขา (Mountain River)', 'บึงบนภูเขา (Fisherman Pond)'],
+      timeWindow: 'ตลอดวัน (โอกาสติดดีช่วงเช้าและเย็น)',
+      weather: 'วันแดดออก / ไม่มีพายุ (ฤดูหนาวตกที่ชายหาดได้ตลอด)',
+      rod: 'เบ็ดตกปลา (Fishing Rod)',
+      uses: ['โยนให้กัปปะ (09:00–17:00) รับ Power Berry #10', 'มอบให้เกร็กรับสูตร #35 Fried Char', 'ของโปรดเอลลี่ / ขายได้ 180G'],
+    },
+  },
+  {
+    slug: 'empty-can',
+    nameTh: 'กระป๋องเปล่า (ขยะจากการตกปลา)',
+    nameEn: 'Empty Can',
+    category: ItemCategory.FISH,
+    season: Season.ALL,
+    buyPrice: null,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'สุ่มตกติดเบ็ดขึ้นมาแทนปลาในทุกจุดตกปลา',
+    description:
+      'ขยะที่ตกติดเบ็ดขึ้นมา ขายไม่ได้ — ควรทิ้งลงถังขยะในจัตุรัสหมู่บ้าน ห้ามโยนลงพื้นหรือให้ชาวเมืองเพราะจะลดค่ามิตรภาพ!',
+    metadata: {
+      isKingFish: false,
+      isTrash: true,
+      spots: ['บึงบนภูเขา (Fisherman Pond)', 'แม่น้ำบนภูเขา (Mountain River)', 'ท่าเรือชายหาด (Beach Pier)'],
+      timeWindow: 'สุ่มติดได้ทุกเวลา',
+      weather: 'ทุกสภาพอากาศ',
+      rod: 'เบ็ดตกปลา (Fishing Rod)',
+      uses: ['ทิ้งลงถังขยะในจัตุรัสหมู่บ้าน (ห้ามแจก NPC)'],
+    },
+  },
+  {
+    slug: 'rubber-boot',
+    nameTh: 'รองเท้าบูตเก่า (ขยะจากการตกปลา)',
+    nameEn: 'Rubber Boot',
+    category: ItemCategory.FISH,
+    season: Season.ALL,
+    buyPrice: null,
+    sellPrice: null,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'สุ่มตกติดเบ็ดขึ้นมาแทนปลาในทุกจุดตกปลา',
+    description:
+      'รองเท้าบูตเก่าที่ตกติดเบ็ดขึ้นมาแทนปลา ขายไม่ได้ — ควรทิ้งลงถังขยะในจัตุรัสหมู่บ้าน ห้ามให้ชาวเมืองเด็ดขาด',
+    metadata: {
+      isKingFish: false,
+      isTrash: true,
+      spots: ['บึงบนภูเขา (Fisherman Pond)', 'แม่น้ำบนภูเขา (Mountain River)', 'ท่าเรือชายหาด (Beach Pier)'],
+      timeWindow: 'สุ่มติดได้ทุกเวลา',
+      weather: 'ทุกสภาพอากาศ',
+      rod: 'เบ็ดตกปลา (Fishing Rod)',
+      uses: ['ทิ้งลงถังขยะในจัตุรัสหมู่บ้าน (ห้ามแจก NPC)'],
+    },
   },
 
   // =========================================================================

@@ -24,6 +24,7 @@ import {
   QUEST_TYPE_LABELS,
   SEASON_LABELS,
 } from '@/lib/labels';
+import { AdminImageUploadField } from '@/components/admin/AdminImageUploadField';
 
 export type EditableEntityKind =
   | 'games'
@@ -203,6 +204,8 @@ export function AdminEntityModal({
                 <TextField label="สีธีม (Hex Color)" value={str('accentColor')} onChange={(v) => setField('accentColor', v)} placeholder="#4e8d32" />
               </div>
               <TextAreaField label="คำอธิบายเกม *" required rows={3} value={str('description')} onChange={(v) => setField('description', v)} />
+              <AdminImageUploadField label="รูปปกเกม (Cover Image)" folder="games" value={str('coverImage')} onChange={(v) => setField('coverImage', v)} />
+              <AdminImageUploadField label="รูปแบนเนอร์หัวเรื่อง (Banner Image)" folder="games" value={str('bannerImage')} onChange={(v) => setField('bannerImage', v)} />
               <CheckboxField label="เผยแพร่บนหน้าเว็บ (Published)" checked={bool('isPublished')} onChange={(v) => setField('isPublished', v)} />
             </div>
           )}
@@ -286,6 +289,7 @@ export function AdminEntityModal({
               </div>
               <TextField label="วิธีได้รับ *" required value={str('obtainMethod')} onChange={(v) => setField('obtainMethod', v)} />
               <TextAreaField label="รายละเอียด *" required rows={3} value={str('description')} onChange={(v) => setField('description', v)} />
+              <AdminImageUploadField label="รูปไอคอน / ภาพประกอบไอเทม" folder="items" value={str('imageUrl')} onChange={(v) => setField('imageUrl', v)} />
             </div>
           )}
 
@@ -338,6 +342,7 @@ export function AdminEntityModal({
               </div>
               <TextAreaField label="รายละเอียด *" required rows={3} value={str('description')} onChange={(v) => setField('description', v)} />
               <TextAreaField label="สรุปอีเวนต์หัวใจ / คู่แข่ง" rows={3} value={str('heartEventsSummary')} onChange={(v) => setField('heartEventsSummary', v)} />
+              <AdminImageUploadField label="รูปตัวละคร NPC (Portrait)" folder="npcs" value={str('imageUrl')} onChange={(v) => setField('imageUrl', v)} />
             </div>
           )}
 
@@ -386,6 +391,7 @@ export function AdminEntityModal({
               <TextField label="รางวัลที่ได้รับ *" required value={str('reward')} onChange={(v) => setField('reward', v)} />
               <TextAreaField label="ขั้นตอนการทำ (แยกทีละบรรทัด)" rows={3} value={str('steps')} onChange={(v) => setField('steps', v)} />
               <TextAreaField label="คำอธิบายเพิ่มเติม *" required rows={3} value={str('description')} onChange={(v) => setField('description', v)} />
+              <AdminImageUploadField label="รูปภาพประกอบ (เช่น รูปถ่ายอัลบั้ม 16 ใบ)" folder="quests" value={str('imageUrl')} onChange={(v) => setField('imageUrl', v)} />
               <CheckboxField label="พลาดแล้วพลาดเลย (Missable)" checked={bool('missable')} onChange={(v) => setField('missable', v)} />
             </div>
           )}
@@ -500,6 +506,8 @@ function buildInitialForm(
       releaseYear: g?.releaseYear ? String(g.releaseYear) : '',
       genre: g?.genre ?? 'Farming Simulation / RPG',
       accentColor: g?.accentColor ?? '#4e8d32',
+      coverImage: g?.coverImage ?? '',
+      bannerImage: g?.bannerImage ?? '',
       description: g?.description ?? '',
       isPublished: g?.isPublished ?? true,
     };
@@ -531,6 +539,7 @@ function buildInitialForm(
       regrowDays: i?.regrowDays !== null && i?.regrowDays !== undefined ? String(i.regrowDays) : '',
       obtainMethod: i?.obtainMethod ?? '',
       description: i?.description ?? '',
+      imageUrl: i?.imageUrl ?? '',
     };
   }
   if (kind === 'npcs') {
@@ -547,6 +556,7 @@ function buildInitialForm(
       rivalName: n?.rivalName ?? '',
       description: n?.description ?? '',
       heartEventsSummary: n?.heartEventsSummary ?? '',
+      imageUrl: n?.imageUrl ?? '',
     };
   }
   if (kind === 'quests') {
@@ -563,6 +573,7 @@ function buildInitialForm(
       reward: q?.reward ?? '',
       steps: (q?.steps ?? []).join('\n'),
       description: q?.description ?? '',
+      imageUrl: q?.imageUrl ?? '',
       missable: q?.missable ?? false,
       sortOrder: String(q?.sortOrder ?? 0),
     };
@@ -616,6 +627,8 @@ function buildPayload(
       releaseYear: parseOptionalInt(s('releaseYear')),
       genre: optStr('genre'),
       accentColor: optStr('accentColor'),
+      coverImage: optStr('coverImage'),
+      bannerImage: optStr('bannerImage'),
       description: s('description'),
       isPublished: b('isPublished'),
     };
@@ -651,6 +664,7 @@ function buildPayload(
       regrowDays: parseOptionalInt(s('regrowDays')),
       obtainMethod: s('obtainMethod'),
       description: s('description'),
+      imageUrl: optStr('imageUrl'),
     };
   }
 
@@ -669,6 +683,7 @@ function buildPayload(
       rivalName: optStr('rivalName'),
       description: s('description'),
       heartEventsSummary: optStr('heartEventsSummary'),
+      imageUrl: optStr('imageUrl'),
     };
   }
 
@@ -686,6 +701,7 @@ function buildPayload(
       reward: s('reward'),
       steps: parseLines(String(form.steps ?? '')),
       description: s('description'),
+      imageUrl: optStr('imageUrl'),
       missable: b('missable'),
       sortOrder: parseOptionalInt(s('sortOrder')) ?? 0,
     };

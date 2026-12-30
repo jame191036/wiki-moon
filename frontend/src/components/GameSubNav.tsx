@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   BookOpen,
+  Calculator,
   Calendar,
+  Fish,
   Gamepad2,
   MapPin,
   Package,
@@ -72,6 +74,18 @@ export function GameSubNav({ gameSlug, gameTitle, counts }: GameSubNavProps) {
       count: counts?.recipes,
       icon: Utensils,
       isActive: pathname.startsWith(`${base}/recipes`),
+    },
+    {
+      href: `${base}/fishing`,
+      label: 'การตกปลา',
+      icon: Fish,
+      isActive: pathname.startsWith(`${base}/fishing`),
+    },
+    {
+      href: `${base}/tools`,
+      label: 'เครื่องมือคำนวณ',
+      icon: Calculator,
+      isActive: pathname.startsWith(`${base}/tools`),
     },
   ];
 

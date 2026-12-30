@@ -15,6 +15,7 @@ import { CommentsModule } from './modules/comments/comments.module';
 import { SearchModule } from './modules/search/search.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { ApiKeysModule } from './modules/api-keys/api-keys.module';
+import { MediaModule } from './modules/media/media.module';
 import { ApiKeyGuard } from './modules/api-keys/guards/api-key.guard';
 import { WikiThrottlerGuard } from './modules/api-keys/guards/wiki-throttler.guard';
 
@@ -40,6 +41,7 @@ import { WikiThrottlerGuard } from './modules/api-keys/guards/wiki-throttler.gua
     }),
     AuthModule,
     ApiKeysModule,
+    MediaModule,
     GamesModule,
     GuidesModule,
     ItemsModule,
