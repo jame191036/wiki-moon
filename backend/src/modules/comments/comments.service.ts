@@ -109,6 +109,31 @@ export class CommentsService {
     return this.commentRepo.save(comment);
   }
 
+  async findRecentForAdmin(gameSlug?: string) {
+    const qb = this.commentRepo
+      .createQueryBuilder('comment')
+      .leftJoinAndSelect('comment.game', 'game')
+      .orderBy('comment.isPinned', 'DESC')
+      .addOrderBy('comment.createdAt', 'DESC')
+      .take(150);
+
+    if (gameSlug) {
+      qb.where('game.slug = :gameSlug', { gameSlug });
+    }
+
+    const data = await qb.getMany();
+    return { total: data.length, data };
+  }
+
+  async togglePin(id: string): Promise<Comment> {
+    const comment = await this.commentRepo.findOne({ where: { id } });
+    if (!comment) {
+      throw new NotFoundException(`ไม่พบคอมเมนต์ ID '${id}'`);
+    }
+    comment.isPinned = !comment.isPinned;
+    return this.commentRepo.save(comment);
+  }
+
   async remove(id: string): Promise<{ deleted: true }> {
     const result = await this.commentRepo.delete(id);
     if (!result.affected) {

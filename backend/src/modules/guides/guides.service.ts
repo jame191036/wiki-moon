@@ -35,9 +35,21 @@ export class GuidesService {
       );
     }
 
-    qb.orderBy('guide.sort_order', 'ASC').addOrderBy('guide.created_at', 'ASC');
+    qb.orderBy('guide.sortOrder', 'ASC').addOrderBy('guide.createdAt', 'ASC');
 
     const data = await qb.getMany();
+    return { game, total: data.length, data };
+  }
+
+  async findAllForAdmin(gameSlug: string) {
+    const game = await this.gameRepo.findOne({ where: { slug: gameSlug } });
+    if (!game) {
+      throw new NotFoundException(`ไม่พบเกม '${gameSlug}'`);
+    }
+    const data = await this.guideRepo.find({
+      where: { gameId: game.id },
+      order: { sortOrder: 'ASC', createdAt: 'ASC' },
+    });
     return { game, total: data.length, data };
   }
 

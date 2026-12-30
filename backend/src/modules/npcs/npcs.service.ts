@@ -56,7 +56,7 @@ export class NpcsService {
     }
 
     qb.orderBy('npc.role', 'ASC')
-      .addOrderBy('npc.name_en', 'ASC')
+      .addOrderBy('npc.nameEn', 'ASC')
       .skip((page - 1) * limit)
       .take(limit);
 

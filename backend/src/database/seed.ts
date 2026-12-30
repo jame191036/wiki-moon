@@ -10,6 +10,11 @@ import { Quest } from '../modules/quests/entities/quest.entity';
 import { Location } from '../modules/locations/entities/location.entity';
 import { Recipe } from '../modules/recipes/entities/recipe.entity';
 import { Comment } from '../modules/comments/entities/comment.entity';
+import {
+  AdminRole,
+  AdminUser,
+} from '../modules/auth/entities/admin-user.entity';
+import { hashPassword } from '../modules/auth/utils/password.util';
 import { HM64_GUIDES } from './seeds/hm64/guides.data';
 import { HM64_ITEMS } from './seeds/hm64/items.data';
 import { HM64_NPCS } from './seeds/hm64/npcs.data';
@@ -52,6 +57,28 @@ async function runSeed() {
   const locationRepo = dataSource.getRepository(Location);
   const recipeRepo = dataSource.getRepository(Recipe);
   const commentRepo = dataSource.getRepository(Comment);
+  const adminRepo = dataSource.getRepository(AdminUser);
+
+  // 0. Ensure default Admin User exists (does not overwrite existing password)
+  const adminUsername = (process.env.ADMIN_USERNAME || 'admin').trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || 'wikimoon1234';
+  const existingAdmin = await adminRepo.findOne({
+    where: { username: adminUsername },
+  });
+  if (!existingAdmin) {
+    await adminRepo.save(
+      adminRepo.create({
+        username: adminUsername,
+        displayName: 'Wiki Moon Admin',
+        passwordHash: hashPassword(adminPassword),
+        role: AdminRole.ADMIN,
+        isActive: true,
+      }),
+    );
+    console.log(`🔐 Seeded Default Admin User: ${adminUsername}`);
+  } else {
+    console.log(`🔐 Admin User already exists: ${adminUsername}`);
+  }
 
   // 1. Upsert Harvest Moon 64 Game
   let game = await gameRepo.findOne({ where: { slug: 'harvest-moon-64' } });

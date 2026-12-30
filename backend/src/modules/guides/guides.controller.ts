@@ -8,10 +8,12 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { GuidesService } from './guides.service';
 import { CreateGuideDto, QueryGuideDto, UpdateGuideDto } from './dto/guide.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @ApiTags('Guides')
 @Controller()
@@ -27,6 +29,14 @@ export class GuidesController {
     return this.guidesService.findByGameSlug(gameSlug, query);
   }
 
+  @Get('guides/admin/:gameSlug')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] ดึงบทสรุปทั้งหมดของเกม (รวมฉบับร่าง)' })
+  findAllForAdmin(@Param('gameSlug') gameSlug: string) {
+    return this.guidesService.findAllForAdmin(gameSlug);
+  }
+
   @Get('games/:gameSlug/guides/:guideSlug')
   @ApiOperation({ summary: 'อ่านบทสรุปรายหัวข้อพร้อมสารบัญและหน้าก่อน/ถัดไป' })
   findOne(
@@ -37,19 +47,25 @@ export class GuidesController {
   }
 
   @Post('guides')
-  @ApiOperation({ summary: 'สร้างบทสรุปใหม่' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] สร้างบทสรุปใหม่' })
   create(@Body() dto: CreateGuideDto) {
     return this.guidesService.create(dto);
   }
 
   @Patch('guides/:id')
-  @ApiOperation({ summary: 'แก้ไขบทสรุป' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] แก้ไขบทสรุป' })
   update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateGuideDto) {
     return this.guidesService.update(id, dto);
   }
 
   @Delete('guides/:id')
-  @ApiOperation({ summary: 'ลบบทสรุป' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] ลบบทสรุป' })
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.guidesService.remove(id);
   }

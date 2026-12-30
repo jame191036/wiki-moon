@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, Code2, Library, Moon } from 'lucide-react';
+import { BookOpen, Code2, KeyRound, Library, Moon, ShieldCheck } from 'lucide-react';
 import { GlobalSearchTrigger } from '@/components/GlobalSearchModal';
 
 export function Navbar() {
@@ -43,6 +43,22 @@ export function Navbar() {
           >
             <BookOpen className="w-4 h-4" />
             <span>Harvest Moon 64</span>
+          </Link>
+          <Link
+            href="/api-keys"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#643e1f]/90 border-2 border-[#4c2e16] text-[#f7e2c1] hover:bg-[#57351a] hover:text-white transition-colors"
+            title="ขอรับและทดสอบ Developer API Key"
+          >
+            <KeyRound className="w-4 h-4 text-[#f5c451]" />
+            <span className="hidden lg:inline">ขอ API Key</span>
+          </Link>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#643e1f]/90 border-2 border-[#4c2e16] text-[#f7e2c1] hover:bg-[#57351a] hover:text-white transition-colors"
+            title="เข้าสู่หน้าจัดการแอดมิน (Admin Panel)"
+          >
+            <ShieldCheck className="w-4 h-4 text-[#a7df75]" />
+            <span className="hidden md:inline">Admin</span>
           </Link>
           <a
             href={docsUrl}

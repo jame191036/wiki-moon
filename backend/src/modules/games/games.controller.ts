@@ -7,10 +7,12 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { GamesService } from './games.service';
 import { CreateGameDto, UpdateGameDto } from './dto/game.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @ApiTags('Games')
 @Controller('games')
@@ -21,6 +23,14 @@ export class GamesController {
   @ApiOperation({ summary: 'ดึงรายการเกมทั้งหมดพร้อมจำนวนบทสรุปและข้อมูล' })
   findAll() {
     return this.gamesService.findAll();
+  }
+
+  @Get('admin/all')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] ดึงรายการเกมทั้งหมด (รวมที่ยังไม่เผยแพร่)' })
+  findAllForAdmin() {
+    return this.gamesService.findAllForAdmin();
   }
 
   @Get(':slug')
@@ -38,19 +48,25 @@ export class GamesController {
   }
 
   @Post()
-  @ApiOperation({ summary: 'เพิ่มเกมใหม่เข้าสู่ระบบ Wiki Moon' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] เพิ่มเกมใหม่เข้าสู่ระบบ Wiki Moon' })
   create(@Body() dto: CreateGameDto) {
     return this.gamesService.create(dto);
   }
 
   @Patch(':id')
-  @ApiOperation({ summary: 'แก้ไขข้อมูลเกม' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] แก้ไขข้อมูลเกม' })
   update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateGameDto) {
     return this.gamesService.update(id, dto);
   }
 
   @Delete(':id')
-  @ApiOperation({ summary: 'ลบเกม' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] ลบเกม' })
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.gamesService.remove(id);
   }

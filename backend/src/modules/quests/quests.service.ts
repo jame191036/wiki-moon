@@ -49,9 +49,9 @@ export class QuestsService {
       );
     }
 
-    qb.orderBy('quest.sort_order', 'ASC')
+    qb.orderBy('quest.sortOrder', 'ASC')
       .addOrderBy('quest.season', 'ASC')
-      .addOrderBy('quest.title_en', 'ASC')
+      .addOrderBy('quest.titleEn', 'ASC')
       .skip((page - 1) * limit)
       .take(limit);
 

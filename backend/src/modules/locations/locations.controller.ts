@@ -8,14 +8,16 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { LocationsService } from './locations.service';
 import {
   CreateLocationDto,
   QueryLocationDto,
   UpdateLocationDto,
 } from './dto/location.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @ApiTags('Locations')
 @Controller()
@@ -32,13 +34,17 @@ export class LocationsController {
   }
 
   @Post('locations')
-  @ApiOperation({ summary: 'เพิ่มสถานที่ใหม่' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] เพิ่มสถานที่ใหม่' })
   create(@Body() dto: CreateLocationDto) {
     return this.locationsService.create(dto);
   }
 
   @Patch('locations/:id')
-  @ApiOperation({ summary: 'แก้ไขข้อมูลสถานที่' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] แก้ไขข้อมูลสถานที่' })
   update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateLocationDto,
@@ -47,7 +53,9 @@ export class LocationsController {
   }
 
   @Delete('locations/:id')
-  @ApiOperation({ summary: 'ลบสถานที่' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] ลบสถานที่' })
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.locationsService.remove(id);
   }

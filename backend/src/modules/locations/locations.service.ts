@@ -38,7 +38,7 @@ export class LocationsService {
       );
     }
 
-    qb.orderBy('location.category', 'ASC').addOrderBy('location.name_en', 'ASC');
+    qb.orderBy('location.category', 'ASC').addOrderBy('location.nameEn', 'ASC');
     const data = await qb.getMany();
     return { game, total: data.length, data };
   }

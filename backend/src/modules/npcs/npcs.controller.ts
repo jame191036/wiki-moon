@@ -8,8 +8,9 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { NpcsService } from './npcs.service';
 import {
   CreateNpcDto,
@@ -17,6 +18,7 @@ import {
   UpdateNpcDto,
   UpsertNpcPreferenceDto,
 } from './dto/npc.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @ApiTags('NPCs')
 @Controller()
@@ -42,19 +44,25 @@ export class NpcsController {
   }
 
   @Post('npcs')
-  @ApiOperation({ summary: 'เพิ่ม NPC ใหม่' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] เพิ่ม NPC ใหม่' })
   create(@Body() dto: CreateNpcDto) {
     return this.npcsService.create(dto);
   }
 
   @Patch('npcs/:id')
-  @ApiOperation({ summary: 'แก้ไขข้อมูล NPC' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] แก้ไขข้อมูล NPC' })
   update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateNpcDto) {
     return this.npcsService.update(id, dto);
   }
 
   @Post('npcs/:id/preferences')
-  @ApiOperation({ summary: 'กำหนดหรืออัปเดตระดับความชอบของขวัญระหว่าง NPC กับ Item' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] กำหนดหรืออัปเดตระดับความชอบของขวัญระหว่าง NPC กับ Item' })
   upsertPreference(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpsertNpcPreferenceDto,
@@ -63,7 +71,9 @@ export class NpcsController {
   }
 
   @Delete('npcs/:id')
-  @ApiOperation({ summary: 'ลบ NPC' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] ลบ NPC' })
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.npcsService.remove(id);
   }

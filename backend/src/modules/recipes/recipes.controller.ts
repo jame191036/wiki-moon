@@ -8,14 +8,16 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { RecipesService } from './recipes.service';
 import {
   CreateRecipeDto,
   QueryRecipeDto,
   UpdateRecipeDto,
 } from './dto/recipe.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @ApiTags('Recipes')
 @Controller()
@@ -32,13 +34,17 @@ export class RecipesController {
   }
 
   @Post('recipes')
-  @ApiOperation({ summary: 'เพิ่มสูตรอาหารใหม่' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] เพิ่มสูตรอาหารใหม่' })
   create(@Body() dto: CreateRecipeDto) {
     return this.recipesService.create(dto);
   }
 
   @Patch('recipes/:id')
-  @ApiOperation({ summary: 'แก้ไขสูตรอาหาร' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] แก้ไขสูตรอาหาร' })
   update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateRecipeDto,
@@ -47,7 +53,9 @@ export class RecipesController {
   }
 
   @Delete('recipes/:id')
-  @ApiOperation({ summary: 'ลบสูตรอาหาร' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] ลบสูตรอาหาร' })
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.recipesService.remove(id);
   }

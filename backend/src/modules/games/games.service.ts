@@ -140,6 +140,19 @@ export class GamesService {
     );
   }
 
+  async findAllForAdmin() {
+    const games = await this.gameRepo.find({
+      order: { createdAt: 'ASC' },
+    });
+
+    return Promise.all(
+      games.map(async (game) => {
+        const counts = await this.getCounts(game.id);
+        return { ...game, counts };
+      }),
+    );
+  }
+
   async findBySlug(slug: string): Promise<Game> {
     const game = await this.gameRepo.findOne({ where: { slug } });
     if (!game) {

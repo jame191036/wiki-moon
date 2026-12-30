@@ -1,8 +1,10 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Noto_Sans_Thai } from 'next/font/google';
 import { Moon, Sprout } from 'lucide-react';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
+import { TopProgressBar } from '@/components/TopProgressBar';
 
 const notoSansThai = Noto_Sans_Thai({
   subsets: ['thai', 'latin'],
@@ -25,6 +27,9 @@ export default function RootLayout({
   return (
     <html lang="th" className={notoSansThai.variable}>
       <body className="min-h-screen flex flex-col antialiased">
+        <Suspense fallback={null}>
+          <TopProgressBar />
+        </Suspense>
         <Navbar />
         <main className="flex-1">{children}</main>
         <footer className="border-t-[3px] border-[#4c2e16] bg-[#7b4f2b] text-[#f6deb7] mt-16">

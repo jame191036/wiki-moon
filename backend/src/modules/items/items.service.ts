@@ -44,7 +44,7 @@ export class ItemsService {
 
     qb.orderBy('item.category', 'ASC')
       .addOrderBy('item.season', 'ASC')
-      .addOrderBy('item.name_en', 'ASC')
+      .addOrderBy('item.nameEn', 'ASC')
       .skip((page - 1) * limit)
       .take(limit);
 

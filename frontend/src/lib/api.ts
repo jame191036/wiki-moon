@@ -17,19 +17,53 @@ import type {
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 
+export const CLIENT_PROXY_BASE_URL = '/api/wiki';
+
+function getServerApiBase(): string {
+  return (
+    process.env.API_SERVER_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    'http://localhost:4000/api'
+  ).replace(/\/$/, '');
+}
+
+function getServerInternalApiKey(): string {
+  return process.env.WIKI_INTERNAL_API_KEY || 'wm-internal-dev-key-change-me';
+}
+
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
+  const isServer = typeof window === 'undefined';
+  const baseUrl = isServer ? getServerApiBase() : CLIENT_PROXY_BASE_URL;
+
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...((init?.headers as Record<string, string>) ?? {}),
+  };
+
+  if (isServer && !headers['x-api-key'] && !headers['X-API-Key']) {
+    headers['x-api-key'] = getServerInternalApiKey();
+  }
+
+  const res = await fetch(`${baseUrl}${path}`, {
     cache: 'no-store',
     ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init?.headers ?? {}),
-    },
+    headers,
   });
 
   if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(`API ${res.status}: ${text || res.statusText}`);
+    let message = `API ${res.status}: ${res.statusText}`;
+    try {
+      const json = (await res.json()) as { message?: string | string[] };
+      if (Array.isArray(json.message)) {
+        message = json.message.join(', ');
+      } else if (typeof json.message === 'string') {
+        message = json.message;
+      }
+    } catch {
+      const text = await res.text().catch(() => '');
+      if (text) message = `API ${res.status}: ${text}`;
+    }
+    throw new Error(message);
   }
   return res.json() as Promise<T>;
 }
@@ -138,4 +172,56 @@ export async function getGameCalendar(
   slug: string,
 ): Promise<GameCalendarResponse> {
   return apiFetch<GameCalendarResponse>(`/games/${slug}/calendar`);
+}
+
+export interface ApiKeyStatusItem {
+  id: string;
+  name: string;
+  status: 'PENDING' | 'ACTIVE' | 'REVOKED';
+  keyPrefix: string | null;
+  rateLimitPerMin: number;
+  requestsCount: number;
+  lastUsedAt: string | null;
+  approvedAt: string | null;
+  note: string | null;
+  createdAt: string;
+}
+
+export async function requestApiKey(payload: {
+  name: string;
+  ownerEmail: string;
+  purpose: string;
+}): Promise<{
+  id: string;
+  name: string;
+  ownerEmail: string;
+  status: 'PENDING';
+  createdAt: string;
+  message: string;
+}> {
+  return apiFetch('/api-keys/request', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function checkApiKeyStatus(email: string): Promise<{
+  email: string;
+  total: number;
+  data: ApiKeyStatusItem[];
+}> {
+  const qs = new URLSearchParams({ email });
+  return apiFetch(`/api-keys/status?${qs.toString()}`);
+}
+
+export async function verifyDeveloperApiKey(rawKey: string): Promise<{
+  valid: boolean;
+  owner: { id: string; name: string; keyPrefix: string | null };
+  message: string;
+}> {
+  return apiFetch('/api-keys/verify', {
+    headers: {
+      'x-api-key': rawKey.trim(),
+    },
+  });
 }

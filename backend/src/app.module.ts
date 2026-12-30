@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { buildDatabaseConfig } from './config/database.config';
 import { GamesModule } from './modules/games/games.module';
@@ -11,6 +13,10 @@ import { LocationsModule } from './modules/locations/locations.module';
 import { RecipesModule } from './modules/recipes/recipes.module';
 import { CommentsModule } from './modules/comments/comments.module';
 import { SearchModule } from './modules/search/search.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { ApiKeysModule } from './modules/api-keys/api-keys.module';
+import { ApiKeyGuard } from './modules/api-keys/guards/api-key.guard';
+import { WikiThrottlerGuard } from './modules/api-keys/guards/wiki-throttler.guard';
 
 @Module({
   imports: [
@@ -18,11 +24,22 @@ import { SearchModule } from './modules/search/search.module';
       isGlobal: true,
       envFilePath: ['.env', '../.env'],
     }),
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => [
+        {
+          ttl: Number(configService.get<string>('THROTTLE_TTL_MS', '60000')),
+          limit: Number(configService.get<string>('THROTTLE_LIMIT', '120')),
+        },
+      ],
+    }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) =>
         buildDatabaseConfig(configService),
     }),
+    AuthModule,
+    ApiKeysModule,
     GamesModule,
     GuidesModule,
     ItemsModule,
@@ -32,6 +49,16 @@ import { SearchModule } from './modules/search/search.module';
     RecipesModule,
     CommentsModule,
     SearchModule,
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: WikiThrottlerGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: ApiKeyGuard,
+    },
   ],
 })
 export class AppModule {}

@@ -75,7 +75,7 @@ export class SearchService {
         '(g.title ILIKE :pattern OR g.summary ILIKE :pattern OR g.content ILIKE :pattern)',
         { pattern },
       )
-      .orderBy('g.sort_order', 'ASC')
+      .orderBy('g.sortOrder', 'ASC')
       .take(limit);
 
     const itemQb = this.itemRepo
@@ -85,7 +85,7 @@ export class SearchService {
         '(i.name_th ILIKE :pattern OR i.name_en ILIKE :pattern OR i.description ILIKE :pattern OR i.obtain_method ILIKE :pattern)',
         { pattern },
       )
-      .orderBy('i.name_en', 'ASC')
+      .orderBy('i.nameEn', 'ASC')
       .take(limit);
 
     const npcQb = this.npcRepo
@@ -96,7 +96,7 @@ export class SearchService {
         { pattern },
       )
       .orderBy('n.role', 'ASC')
-      .addOrderBy('n.name_en', 'ASC')
+      .addOrderBy('n.nameEn', 'ASC')
       .take(limit);
 
     const questQb = this.questRepo
@@ -106,7 +106,7 @@ export class SearchService {
         '(q.title_th ILIKE :pattern OR q.title_en ILIKE :pattern OR q.description ILIKE :pattern OR q.conditions ILIKE :pattern OR q.reward ILIKE :pattern)',
         { pattern },
       )
-      .orderBy('q.sort_order', 'ASC')
+      .orderBy('q.sortOrder', 'ASC')
       .take(limit);
 
     const locQb = this.locationRepo
@@ -116,7 +116,7 @@ export class SearchService {
         '(l.name_th ILIKE :pattern OR l.name_en ILIKE :pattern OR l.owner_name ILIKE :pattern OR l.description ILIKE :pattern OR CAST(l.services AS text) ILIKE :pattern)',
         { pattern },
       )
-      .orderBy('l.name_en', 'ASC')
+      .orderBy('l.nameEn', 'ASC')
       .take(limit);
 
     const recQb = this.recipeRepo
@@ -126,7 +126,7 @@ export class SearchService {
         '(r.name_th ILIKE :pattern OR r.name_en ILIKE :pattern OR r.how_to_unlock ILIKE :pattern OR CAST(r.ingredients AS text) ILIKE :pattern)',
         { pattern },
       )
-      .orderBy('r.name_en', 'ASC')
+      .orderBy('r.slug', 'ASC')
       .take(limit);
 
     if (gameIdFilter) {

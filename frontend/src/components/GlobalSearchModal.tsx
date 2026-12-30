@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { globalSearch } from '@/lib/api';
+import { emitNavigationStart } from '@/components/TopProgressBar';
 import type { GlobalSearchResponse, SearchHit, SearchHitType } from '@/types/wiki';
 
 const QUICK_SUGGESTIONS = [
@@ -154,6 +155,7 @@ export function GlobalSearchTrigger() {
 
   function navigateToHit(hit: SearchHit) {
     setOpen(false);
+    emitNavigationStart();
     router.push(hit.href);
   }
 

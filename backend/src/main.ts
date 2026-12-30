@@ -28,21 +28,39 @@ async function bootstrap() {
     }),
   );
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Wiki Moon API')
-    .setDescription(
-      'REST API สำหรับเว็บบทสรุปเกมหลายเกม (Multi-Game Walkthrough & Wiki) — NestJS + TypeORM + Supabase PostgreSQL',
-    )
-    .setVersion('1.0.0')
-    .build();
+  const enableSwagger =
+    configService.get<string>('ENABLE_SWAGGER', 'true') !== 'false';
 
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  if (enableSwagger) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Wiki Moon API')
+      .setDescription(
+        'REST API สำหรับเว็บบทสรุปเกมหลายเกม (Multi-Game Walkthrough & Wiki) — ป้องกันด้วย X-API-Key, Rate Limiting และ JWT Admin Auth',
+      )
+      .setVersion('1.0.0')
+      .addApiKey(
+        {
+          type: 'apiKey',
+          name: 'x-api-key',
+          in: 'header',
+          description: 'แนบ Developer API Key (wm_live_...) ที่ได้รับอนุมัติ',
+        },
+        'api-key',
+      )
+      .addBearerAuth()
+      .addSecurityRequirements('api-key')
+      .build();
+
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/docs', app, document);
+  }
 
   const port = configService.get<number>('PORT', 4000);
   await app.listen(port);
   console.log(`Wiki Moon API running at http://localhost:${port}/api`);
-  console.log(`Swagger Docs available at http://localhost:${port}/api/docs`);
+  if (enableSwagger) {
+    console.log(`Swagger Docs available at http://localhost:${port}/api/docs`);
+  }
 }
 
 void bootstrap();

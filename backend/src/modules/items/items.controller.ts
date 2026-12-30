@@ -8,10 +8,12 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ItemsService } from './items.service';
 import { CreateItemDto, QueryItemDto, UpdateItemDto } from './dto/item.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @ApiTags('Items')
 @Controller()
@@ -37,19 +39,25 @@ export class ItemsController {
   }
 
   @Post('items')
-  @ApiOperation({ summary: 'เพิ่มไอเทมใหม่' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] เพิ่มไอเทมใหม่' })
   create(@Body() dto: CreateItemDto) {
     return this.itemsService.create(dto);
   }
 
   @Patch('items/:id')
-  @ApiOperation({ summary: 'แก้ไขข้อมูลไอเทม' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] แก้ไขข้อมูลไอเทม' })
   update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateItemDto) {
     return this.itemsService.update(id, dto);
   }
 
   @Delete('items/:id')
-  @ApiOperation({ summary: 'ลบไอเทม' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] ลบไอเทม' })
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.itemsService.remove(id);
   }

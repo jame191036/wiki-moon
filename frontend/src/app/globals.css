@@ -125,3 +125,44 @@ body {
   border-right: 1px solid #c5dfa7;
   border-bottom: 1px solid #c5dfa7;
 }
+
+@keyframes almanacShimmer {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes moonOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.almanac-shimmer {
+  background: linear-gradient(
+    90deg,
+    #eadbc2 20%,
+    #fbf4e6 50%,
+    #eadbc2 80%
+  );
+  background-size: 220% 100%;
+  animation: almanacShimmer 1.55s ease-in-out infinite;
+}
+
+.moon-orbit-spin {
+  transform-origin: center;
+  animation: moonOrbitSpin 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .almanac-shimmer,
+  .moon-orbit-spin {
+    animation: none;
+  }
+}

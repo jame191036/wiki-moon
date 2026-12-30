@@ -9,6 +9,8 @@ import { Quest } from '../modules/quests/entities/quest.entity';
 import { Location } from '../modules/locations/entities/location.entity';
 import { Recipe } from '../modules/recipes/entities/recipe.entity';
 import { Comment } from '../modules/comments/entities/comment.entity';
+import { AdminUser } from '../modules/auth/entities/admin-user.entity';
+import { ApiKey } from '../modules/api-keys/entities/api-key.entity';
 
 export const ALL_ENTITIES = [
   Game,
@@ -20,6 +22,8 @@ export const ALL_ENTITIES = [
   Location,
   Recipe,
   Comment,
+  AdminUser,
+  ApiKey,
 ];
 
 export function buildDatabaseConfig(
