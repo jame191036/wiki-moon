@@ -4,17 +4,35 @@ import { GameSubNav } from '@/components/GameSubNav';
 import { ItemsExplorer } from '@/components/ItemsExplorer';
 import { CommentSection } from '@/components/CommentSection';
 import { ApiErrorState } from '@/components/ApiErrorState';
+import type { ItemCategory } from '@/types/wiki';
 
 export const dynamic = 'force-dynamic';
+
+const VALID_CATEGORIES = new Set<ItemCategory>([
+  'CROP',
+  'SEED',
+  'ANIMAL_PRODUCT',
+  'TOOL',
+  'UPGRADE',
+  'FORAGE',
+  'FISH',
+  'DISH',
+  'GIFT',
+  'SPECIAL',
+]);
 
 export default async function GameItemsPage({
   params,
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; cat?: string }>;
 }) {
-  const [{ slug }, { q }] = await Promise.all([params, searchParams]);
+  const [{ slug }, { q, cat }] = await Promise.all([params, searchParams]);
+  const initialCategory: ItemCategory | 'ALL' =
+    cat && VALID_CATEGORIES.has(cat as ItemCategory)
+      ? (cat as ItemCategory)
+      : 'ALL';
 
   let itemsRes;
   let overview;
@@ -58,6 +76,7 @@ export default async function GameItemsPage({
           gameSlug={overview.slug}
           items={itemsRes.data}
           initialQuery={q ?? ''}
+          initialCategory={initialCategory}
         />
 
         <CommentSection
