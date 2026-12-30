@@ -471,6 +471,20 @@ export const HM64_ITEMS: ItemSeed[] = [
     description: 'อัญมณีสีน้ำเงินล้ำค่า ขายได้ 700G ต่อชิ้น',
   },
   {
+    slug: 'pontata-root',
+    nameTh: 'รากปอนตาตา',
+    nameEn: 'Pontata Root',
+    category: ItemCategory.FORAGE,
+    season: Season.WINTER,
+    buyPrice: null,
+    sellPrice: 800,
+    growthDays: null,
+    regrowDays: null,
+    obtainMethod: 'ขุดดินชั้นลึก (ชั้น 3–4) ในเหมืองฤดูหนาวบนภูเขา',
+    description:
+      'รากสมุนไพรหายากจากเหมืองฤดูหนาว ขายได้สูงถึง 800G และเป็นของโปรดของเจ้าของร้านขายยาสมุนไพร!',
+  },
+  {
     slug: 'rare-metal',
     nameTh: 'โลหะหายาก',
     nameEn: 'Rare Metal',

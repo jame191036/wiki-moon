@@ -183,13 +183,13 @@ export default async function HomePage() {
                   className="group bg-[#fffaf0] rounded-2xl border-2 border-[#5c3d22] p-3.5 text-center hover:-translate-y-1 transition-all"
                   style={{ boxShadow: '4px 4px 0px #b89468' }}
                 >
-                  <div className="h-20 rounded-xl bg-gradient-to-br from-[#fde7ee] via-[#fef4d8] to-[#e6f3d8] border-2 border-[#d8be98] flex items-center justify-center mb-3 text-[#7b4f2b] group-hover:scale-[1.02] transition-transform overflow-hidden">
+                  <div className="aspect-square rounded-xl bg-gradient-to-br from-[#fde7ee] via-[#fef4d8] to-[#e6f3d8] border-2 border-[#d8be98] flex items-center justify-center mb-3 text-[#7b4f2b] group-hover:scale-[1.02] transition-transform overflow-hidden">
                     {npc.imageUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={npc.imageUrl}
                         alt={npc.nameTh}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                       />
                     ) : (
                       <div className="w-12 h-12 rounded-xl bg-[#fffaf0] border-2 border-[#5c3d22] flex items-center justify-center text-[#9b2c4e]">
@@ -243,7 +243,7 @@ export default async function HomePage() {
                 className="almanac-card-deep overflow-hidden flex flex-col"
               >
                 {game.coverImage && (
-                  <div className="h-36 w-full overflow-hidden border-b-2 border-[#4c2e16] bg-[#5c3d22]">
+                  <div className="h-44 sm:h-48 w-full overflow-hidden border-b-2 border-[#4c2e16] bg-[#5c3d22]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={game.coverImage}

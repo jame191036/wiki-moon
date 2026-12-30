@@ -16,6 +16,7 @@ export interface NpcSeed {
   nameTh: string;
   nameEn: string;
   role: NpcRole;
+  imageUrl?: string;
   birthdaySeason: Season | null;
   birthdayDay: number | null;
   location: string;
@@ -36,6 +37,7 @@ export const HM64_NPCS: NpcSeed[] = [
     nameTh: 'มาเรีย',
     nameEn: 'Maria',
     role: NpcRole.BACHELORETTE,
+    imageUrl: '/images/wiki/npc-maria.jpg',
     birthdaySeason: Season.WINTER,
     birthdayDay: 11,
     location: 'ห้องสมุด (Library) / บ้านนายกเทศมนตรี',
@@ -80,6 +82,7 @@ export const HM64_NPCS: NpcSeed[] = [
     nameTh: 'โปปุริ',
     nameEn: 'Popuri',
     role: NpcRole.BACHELORETTE,
+    imageUrl: '/images/wiki/npc-popuri.jpg',
     birthdaySeason: Season.SPRING,
     birthdayDay: 22,
     location: 'ร้านดอกไม้ (Flower Shop)',
@@ -125,6 +128,7 @@ export const HM64_NPCS: NpcSeed[] = [
     nameTh: 'เอลลี่',
     nameEn: 'Elli',
     role: NpcRole.BACHELORETTE,
+    imageUrl: '/images/wiki/npc-elli.jpg',
     birthdaySeason: Season.FALL,
     birthdayDay: 1,
     location: 'ร้านเบเกอรี่ (Bakery)',
@@ -166,6 +170,7 @@ export const HM64_NPCS: NpcSeed[] = [
     nameTh: 'แอน',
     nameEn: 'Ann',
     role: NpcRole.BACHELORETTE,
+    imageUrl: '/images/wiki/npc-ann.jpg',
     birthdaySeason: Season.SUMMER,
     birthdayDay: 14,
     location: 'ฟาร์มสัตว์ Green Ranch',
@@ -205,6 +210,7 @@ export const HM64_NPCS: NpcSeed[] = [
     nameTh: 'คาเรน',
     nameEn: 'Karen',
     role: NpcRole.BACHELORETTE,
+    imageUrl: '/images/wiki/npc-karen.jpg',
     birthdaySeason: Season.WINTER,
     birthdayDay: 29,
     location: 'ไร่องุ่น (Vineyard) / บาร์ / ชายหาด',

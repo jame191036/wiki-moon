@@ -101,6 +101,14 @@ async function runSeed() {
     description:
       'คู่มือและบทสรุปเกม Harvest Moon 64 ภาษาไทยครบทุกหมวดหมู่ — ตั้งแต่เริ่มเกม การปลูกผัก การเลี้ยงสัตว์ ตำราอาหาร สถานที่เปิด-ปิด ตารางไอเทม NPC ของที่ชอบ ปฏิทิน 18 เทศกาล อัลบั้มรูปครบ 16 ใบ Power Berry ครบ 10+1 ลูก วิธีจีบสาว และเทคนิคลับ',
     accentColor: '#4e8d32',
+    coverImage:
+      game?.coverImage && !game.coverImage.startsWith('/images/wiki/')
+        ? game.coverImage
+        : '/images/wiki/hm64-banner.jpg',
+    bannerImage:
+      game?.bannerImage && !game.bannerImage.startsWith('/images/wiki/')
+        ? game.bannerImage
+        : '/images/wiki/hm64-banner.jpg',
     isPublished: true,
     metadata: {
       village: 'Flower Bud Village (หมู่บ้านฟลาวเวอร์บัด)',
@@ -160,9 +168,20 @@ async function runSeed() {
   const npcsToSave = HM64_NPCS.map(({ preferences: _p, ...npcFields }) => {
     const existing = npcMap.get(npcFields.slug);
     if (existing) {
-      return Object.assign(existing, npcFields);
+      const preservedCustomImage =
+        existing.imageUrl && !existing.imageUrl.startsWith('/images/wiki/')
+          ? existing.imageUrl
+          : (npcFields.imageUrl ?? existing.imageUrl ?? null);
+      return Object.assign(existing, {
+        ...npcFields,
+        imageUrl: preservedCustomImage,
+      });
     }
-    return npcRepo.create({ ...npcFields, gameId: game.id });
+    return npcRepo.create({
+      ...npcFields,
+      imageUrl: npcFields.imageUrl ?? null,
+      gameId: game.id,
+    });
   });
   const savedNpcs = await npcRepo.save(npcsToSave);
   const npcBySlug = new Map(savedNpcs.map((n) => [n.slug, n]));
@@ -325,11 +344,22 @@ async function runSeed() {
   // GAME #2: Harvest Moon: Back to Nature (PS1 — Mineral Town)
   // =========================================================================
   let btnGame = await gameRepo.findOne({ where: { slug: HMBTN_GAME.slug } });
+  const btnGameData = {
+    ...HMBTN_GAME,
+    coverImage:
+      btnGame?.coverImage && !btnGame.coverImage.startsWith('/images/wiki/')
+        ? btnGame.coverImage
+        : HMBTN_GAME.coverImage,
+    bannerImage:
+      btnGame?.bannerImage && !btnGame.bannerImage.startsWith('/images/wiki/')
+        ? btnGame.bannerImage
+        : HMBTN_GAME.bannerImage,
+  };
   if (btnGame) {
-    Object.assign(btnGame, HMBTN_GAME);
+    Object.assign(btnGame, btnGameData);
     btnGame = await gameRepo.save(btnGame);
   } else {
-    btnGame = await gameRepo.save(gameRepo.create(HMBTN_GAME));
+    btnGame = await gameRepo.save(gameRepo.create(btnGameData));
   }
   console.log(`🌾 Seeded Game #2: ${btnGame.titleEn}`);
 

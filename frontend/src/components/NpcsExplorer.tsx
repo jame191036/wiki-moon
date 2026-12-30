@@ -134,13 +134,13 @@ export function NpcsExplorer({ gameSlug, npcs }: NpcsExplorerProps) {
               className="group almanac-card p-5 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4"
             >
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#fde7ee] via-[#fef4d8] to-[#e6f3d8] border-2 border-[#5c3d22] flex items-center justify-center text-[#7b4f2b] shrink-0 overflow-hidden">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#fde7ee] via-[#fef4d8] to-[#e6f3d8] border-2 border-[#5c3d22] flex items-center justify-center text-[#7b4f2b] shrink-0 overflow-hidden">
                   {npc.imageUrl ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
                       src={npc.imageUrl}
                       alt={npc.nameTh}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   ) : (
                     <NpcEmblemIcon slug={npc.slug} role={npc.role} className="w-6 h-6" />

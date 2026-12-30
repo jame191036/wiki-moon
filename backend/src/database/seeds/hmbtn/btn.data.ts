@@ -26,6 +26,8 @@ export const HMBTN_GAME = {
   description:
     'บทสรุปเกมระดับตำนานยุค PS1 แห่งเมืองมิเนรัล (Mineral Town) — ครบทั้งพืชทำเงิน 3 ฤดู สับปะรด มันเทศ วิธีจีบ 5 สาวมิเนรัลทาวน์ ระบบจ้าง 7 ภูติเก็บเกี่ยวช่วยรดน้ำเก็บผัก เทศกาลสำคัญ ร้านค้าเปิด-ปิด และสูตรอาหารยอดนิยม',
   accentColor: '#2f6f9f',
+  coverImage: '/images/wiki/hmbtn-banner.jpg',
+  bannerImage: '/images/wiki/hmbtn-banner.jpg',
   isPublished: true,
   metadata: {
     village: 'Mineral Town (เมืองมิเนรัล)',
