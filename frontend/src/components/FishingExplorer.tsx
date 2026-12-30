@@ -10,6 +10,7 @@ import {
   Compass,
   Crown,
   Fish,
+  Gamepad2,
   Gift,
   MapPin,
   RotateCcw,
@@ -152,38 +153,76 @@ export function FishingExplorer({
     <div className="space-y-6">
       {/* Game-Specific Fishing Essentials */}
       {isHm64 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="almanac-card p-5 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-sm text-[#3b2614]">
-              <Wrench className="w-4 h-4 text-[#4e8d32]" />
-              <span>วิธีรับเบ็ดตกปลาฟรี (วันแรก!)</span>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="almanac-card p-5 space-y-2">
+              <div className="flex items-center gap-2 font-bold text-sm text-[#3b2614]">
+                <Wrench className="w-4 h-4 text-[#4e8d32]" />
+                <span>วิธีรับเบ็ดตกปลาฟรี (เบ็ดระดับเดียว)</span>
+              </div>
+              <p className="text-xs text-[#5c3d22] leading-relaxed">
+                เดินขึ้นภูเขาไปคุยกับ <strong>เกร็ก (ชาวประมง)</strong> ที่เต็นท์ริมบึง
+                เขาจะมอบ <strong>Fishing Rod</strong> ให้ฟรีทันที!{' '}
+                <strong className="text-[#9b2c4e]">
+                  ระวัง: เกร็กไม่อยู่ในฤดูหนาว (Winter)
+                </strong>{' '}
+                ต้องรีบรับในใบไม้ผลิ–ใบไม้ร่วง และเบ็ดในภาคนี้มี{' '}
+                <strong>คันเดียว ไม่มีการอัปเกรดเป็นเงิน/ทอง</strong>
+              </p>
             </div>
-            <p className="text-xs text-[#5c3d22] leading-relaxed">
-              เดินขึ้นภูเขาไปคุยกับ <strong>เกร็ก (ชาวประมง)</strong> ที่เต็นท์ริมบึง
-              เขาจะมอบเบ็ดตกปลาให้ฟรีทันที ไม่ต้องซื้อหรืออัปเกรดเพิ่ม
-            </p>
+            <div className="almanac-card p-5 space-y-2">
+              <div className="flex items-center gap-2 font-bold text-sm text-[#3b2614]">
+                <Waves className="w-4 h-4 text-[#1d5478]" />
+                <span>จุดตกปลา & ฤดูหนาว</span>
+              </div>
+              <p className="text-xs text-[#5c3d22] leading-relaxed">
+                ตกได้ที่ <strong>ท่าเรือชายหาด</strong>, <strong>แม่น้ำบนภูเขา</strong>, และ{' '}
+                <strong>บึงข้างเต็นท์</strong> — ฤดูหนาวบึงบนภูเขาจะแข็งเป็นน้ำแข็ง
+                ให้มาตกที่ <strong>ท่าเรือชายหาด</strong> (และสุ่มตกได้ Power Berry #3 ที่นี่ที่เดียว!)
+              </p>
+            </div>
+            <div className="almanac-card p-5 space-y-2">
+              <div className="flex items-center gap-2 font-bold text-sm text-[#3b2614]">
+                <Sparkles className="w-4 h-4 text-[#8f4f05]" />
+                <span>เวลาเรียกกัปปะ (Kappa)</span>
+              </div>
+              <p className="text-xs text-[#5c3d22] leading-relaxed">
+                ยืนริมบึงข้างเต็นท์ชาวประมงใน <strong>วันแดดออก เวลา 09:00–17:00 น.</strong>{' '}
+                โยน <strong>ปลาเล็ก/กลาง</strong> รับ <strong>Blue Power Berry</strong> และโยน{' '}
+                <strong>ปลาใหญ่</strong> รับ <strong>Power Berry #10</strong>!
+              </p>
+            </div>
           </div>
-          <div className="almanac-card p-5 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-sm text-[#3b2614]">
-              <Waves className="w-4 h-4 text-[#1d5478]" />
-              <span>จุดตกปลา & ฤดูหนาว</span>
+
+          {/* HM64 Rod Controls & Emulator Tip */}
+          <div className="almanac-card p-5 bg-[#fef9ec] border-[#cfb289]">
+            <div className="flex items-center gap-2 font-bold text-sm text-[#3b2614] mb-3">
+              <Gamepad2 className="w-4 h-4 text-[#4e8d32]" />
+              <span>วิธีบังคับเบ็ดตกปลา (N64 Controls & ทริค Emulator)</span>
             </div>
-            <p className="text-xs text-[#5c3d22] leading-relaxed">
-              ตกได้ที่ <strong>ท่าเรือชายหาด</strong>, <strong>แม่น้ำบนภูเขา</strong>, และ{' '}
-              <strong>บึงข้างเต็นท์</strong> — ฤดูหนาวบึงบนภูเขาจะแข็งเป็นน้ำแข็ง
-              ให้มาตกที่ <strong>ท่าเรือชายหาด</strong> (และสุ่มตกได้ Power Berry #3 ที่นี่ที่เดียว!)
-            </p>
-          </div>
-          <div className="almanac-card p-5 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-sm text-[#3b2614]">
-              <Sparkles className="w-4 h-4 text-[#8f4f05]" />
-              <span>เวลาเรียกกัปปะ (Kappa)</span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[#5c3d22] leading-relaxed">
+              <div className="rounded-xl bg-[#fffaf0] border border-[#e3cfa8] p-3">
+                <div className="font-bold text-[#3b2614] mb-1">1. กดปุ่ม B ค้าง เพื่อเหวี่ยงสาย</div>
+                <p>
+                  ยืนชิดขอบน้ำหันหน้าเข้าหาน้ำแล้ว <strong>กดปุ่ม B ค้างไว้</strong>{' '}
+                  (ถ้ายืนผิดตำแหน่ง ตัวละครจะเหวี่ยงแล้วเก็บสายกลับทันที)
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#fffaf0] border border-[#e3cfa8] p-3">
+                <div className="font-bold text-[#3b2614] mb-1">2. ปล่อยปุ่ม B ทันทีเมื่อน้ำกระเพื่อม</div>
+                <p>
+                  จังหวะปลากินเบ็ดใน HM64 <strong>สั้นมาก</strong> — ทันทีที่เห็นทุ่นจมหรือน้ำกระเพื่อม
+                  ให้รีบ <strong>ปล่อยปุ่ม B</strong> เพื่อดึงปลาขึ้นฝั่ง
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#fffaf0] border border-[#e3cfa8] p-3">
+                <div className="font-bold text-[#3b2614] mb-1">3. ทริคแก้ดีเลย์บน Emulator / จอสมัยใหม่</div>
+                <p>
+                  หากภาพดีเลย์กะจังหวะไม่ทัน ให้ใช้วิธีนับจังหวะ: <strong>กด B ค้าง 2–3 วินาทีแล้วปล่อย</strong>{' '}
+                  ทำซ้ำเรื่อยๆ จะช่วยให้ติดปลาได้ง่ายกว่าการรอเห็นภาพทุ่นจม
+                </p>
+              </div>
             </div>
-            <p className="text-xs text-[#5c3d22] leading-relaxed">
-              ยืนริมบึงข้างเต็นท์ชาวประมงใน <strong>วันแดดออก เวลา 09:00–17:00 น.</strong>{' '}
-              โยน <strong>ปลาเล็ก/กลาง</strong> รับ <strong>Blue Power Berry</strong> และโยน{' '}
-              <strong>ปลาใหญ่</strong> รับ <strong>Power Berry #10</strong>!
-            </p>
           </div>
         </div>
       )}

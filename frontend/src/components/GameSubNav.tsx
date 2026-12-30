@@ -8,6 +8,8 @@ import {
   Calendar,
   Fish,
   Gamepad2,
+  HeartHandshake,
+  Map as MapIcon,
   MapPin,
   Package,
   Trophy,
@@ -40,6 +42,22 @@ export function GameSubNav({ gameSlug, gameTitle, counts }: GameSubNavProps) {
       icon: Calendar,
       isActive: pathname.startsWith(`${base}/calendar`),
     },
+    ...(gameSlug === 'harvest-moon-64'
+      ? [
+          {
+            href: `${base}/map`,
+            label: 'แผนที่หมู่บ้าน',
+            icon: MapIcon,
+            isActive: pathname.startsWith(`${base}/map`),
+          },
+          {
+            href: `${base}/animals`,
+            label: 'สัตว์เลี้ยง',
+            icon: HeartHandshake,
+            isActive: pathname.startsWith(`${base}/animals`),
+          },
+        ]
+      : []),
     {
       href: `${base}/items`,
       label: 'ตารางไอเทม',

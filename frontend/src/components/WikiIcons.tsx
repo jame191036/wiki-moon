@@ -188,6 +188,7 @@ export function NpcEmblemIcon({
       return <HeartHandshake className={className} />;
     case 'mayor-thomas':
       return <Crown className={className} />;
+    case 'fisherman-greg':
     case 'greg-fisherman':
       return <Fish className={className} />;
     case 'harvest-sprites':

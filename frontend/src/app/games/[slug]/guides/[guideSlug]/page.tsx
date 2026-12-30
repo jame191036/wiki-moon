@@ -21,6 +21,10 @@ const ROUTE_CTA_LABELS: Record<string, string> = {
   quests: 'เปิดตารางเควสต์ เทศกาล และ Checklist Power Berry',
   locations: 'เปิดตารางสถานที่และเวลาเปิด-ปิดร้าน',
   recipes: 'เปิดตารางตำราอาหารทั้งหมด',
+  animals: 'เปิดคู่มือสัตว์เลี้ยง ลูกวัว ม้า & เครื่องคำนวณ',
+  map: 'เปิดแผนที่หมู่บ้านฟลาวเวอร์บัด (Interactive)',
+  fishing: 'เปิดคู่มือตกปลา & ตารางปลาทั้งหมด',
+  tools: 'เปิดเครื่องมือคำนวณ & Checklist',
 };
 
 export default async function GuideDetailPage({

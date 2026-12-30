@@ -7,6 +7,8 @@ import {
   ExternalLink,
   Fish,
   Gamepad2,
+  HeartHandshake,
+  Map as MapIcon,
   MapPin,
   Package,
   Sprout,
@@ -106,6 +108,28 @@ export default async function GameDashboardPage({
       icon: Fish,
       badge: 'bg-[#e3f1fa] text-[#1d5478] border-[#9ec5df]',
     },
+    ...(game.slug === 'harvest-moon-64'
+      ? [
+          {
+            href: `/games/${game.slug}/map`,
+            title: 'แผนที่หมู่บ้านฟลาวเวอร์บัด (Interactive)',
+            desc: 'คลิกดูจุดสำคัญ เช็กร้านเปิด-ปิดตามวัน/ฤดู จุดเก็บ Power Berry และ 5 สาว',
+            count: null,
+            countUnit: 'แผนที่',
+            icon: MapIcon,
+            badge: 'bg-[#e6f3d8] text-[#2f5414] border-[#9fc478]',
+          },
+          {
+            href: `/games/${game.slug}/animals`,
+            title: 'คู่มือสัตว์เลี้ยง ลูกวัว ม้า & สุนัข',
+            desc: 'ระยะโต วันตั้งท้อง 21 วัน เกรดนม S/M/L/G พร้อมเครื่องคำนวณวันคลอดและรายได้',
+            count: 5,
+            countUnit: 'ชนิด',
+            icon: HeartHandshake,
+            badge: 'bg-[#fde7ee] text-[#9b2c4e] border-[#e8a8bd]',
+          },
+        ]
+      : []),
     {
       href: `/games/${game.slug}/tools`,
       title: 'เครื่องมือคำนวณ & สำรองข้อมูล',
